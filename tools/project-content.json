@@ -141,11 +141,11 @@
     "links": [
       {
         "label": "Read the original study",
-        "url": "https://cercit.github.io/upi-wrong-payment-recovery/"
+        "url": "https://samsm.vercel.app/upi-wrong-payment-recovery/"
       },
       {
         "label": "Try the prototype",
-        "url": "https://cercit.github.io/upi-wrong-payment-recovery/app/"
+        "url": "https://samsm.vercel.app/upi-wrong-payment-recovery/app/"
       },
       {
         "label": "View project files",

@@ -100,7 +100,6 @@ html, body { overflow-x: clip; }
 .h-ai-grid .h-link { margin-top: 16px; }
 
 /* Footer, home only: the orbit button is gone, so the copy takes the width */
-.contact-top { display: flex; }
 
 @media (max-width: 1100px) {
   .h-hero { gap: 40px; }

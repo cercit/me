@@ -185,6 +185,21 @@ main .tile img,[data-theme=dark] main .tile img,main .tile img:hover,[data-theme
 .eyebrow{text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)}
 html,body{overflow-x:clip}
 
-/* footer: links fill the right column that the old arrow circle used to hold */
-.contact-top{align-items:flex-start;gap:48px}.contact-links{display:flex;flex-direction:column;gap:12px;min-width:180px;padding-top:12px}.contact-links-label{font-size:14px;color:var(--muted)}.contact-links a{font-size:20px;font-weight:600;width:fit-content}.contact-links a:hover{color:var(--green)}
-@media(max-width:640px){.contact-top{flex-direction:column;gap:24px}.contact-links{flex-direction:row;flex-wrap:wrap;gap:10px 22px;padding-top:0;min-width:0}.contact-links-label{width:100%}.contact-links a{font-size:17px}}
+/* footer: pitch + email | divider | 2x2 link grid, fine print under one rule */
+.contact-footer .contact-top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:stretch;padding-bottom:56px;border-bottom:1px solid var(--line)}
+.contact-main{display:flex;flex-direction:column;padding-right:64px;border-right:1px solid var(--line)}
+.contact-main h2{margin-top:0}
+.contact-main p{max-width:620px}
+.contact-main .email-group{margin-top:auto;padding-top:36px;gap:28px}
+.contact-main .email-plain{font-size:18px;color:var(--ink)}
+.contact-links{display:grid;grid-template-columns:1fr 1fr;align-content:start;padding-left:64px}
+.contact-links-label{grid-column:1/-1;font-size:16px;color:var(--muted);padding:6px 0 28px}
+.contact-links a{position:relative;padding:22px 0;font-size:24px;font-weight:700;transition:color .2s}
+.contact-links a:nth-of-type(odd)::after{content:"";position:absolute;right:0;top:16px;bottom:16px;width:1px;background:var(--line)}
+.contact-links a:nth-of-type(even){padding-left:40px}
+.contact-links a:nth-of-type(-n+2){border-bottom:1px solid var(--line)}
+.contact-links a:hover{color:var(--green)}
+.contact-links a:active{opacity:.7}
+.contact-footer .footer-fine{padding-top:24px}
+@media(max-width:900px){.contact-main{padding-right:36px}.contact-links{padding-left:36px}.contact-links a{font-size:20px}.contact-links a:nth-of-type(even){padding-left:24px}}
+@media(max-width:640px){.contact-footer .contact-top{grid-template-columns:1fr;padding-bottom:32px}.contact-main{padding:0 0 32px;border-right:0;border-bottom:1px solid var(--line)}.contact-main .email-group{padding-top:28px;gap:16px}.contact-links{padding:24px 0 0}.contact-links-label{padding:0 0 12px}.contact-links a{font-size:18px;padding:16px 0}.contact-links a:nth-of-type(even){padding-left:20px}}

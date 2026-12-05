@@ -84,7 +84,7 @@
     {
       "name": "DealerFinance, car-loan journey for showrooms",
       "meta": "FinStack hackathon, Oct 2026",
-      "url": "https://cercit.github.io/finstack/",
+      "url": "https://samsm.vercel.app/finstack/",
       "bullets": [
         "With one teammate, built a car-loan journey for Kia showrooms on FinStack's no-code platform: enquiry, KYC with consent, customer details, lender routing, approval and settlement. Demoed it end to end to the FinStack team on 13 Oct.",
         "Wrote the PRD, sprint plan and launch plan, and published the full record with personal data removed. Fixing two cases found in testing: buyers with no credit history, and purchases without a vehicle exchange."
@@ -101,7 +101,7 @@
     {
       "name": "SamsMind, personal knowledge assistant",
       "meta": "2026",
-      "url": "https://cercit.github.io/samsmind",
+      "url": "https://samsm.vercel.app/samsmind",
       "bullets": [
         "A notes app that answers questions with citations to the source notes. Personal notes are processed only by a model on the device. 47 approved notes are public as a searchable map."
       ]

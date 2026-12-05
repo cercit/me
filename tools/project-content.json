@@ -82,7 +82,7 @@
     "role": "",
     "image": "finstack.jpg",
     "alt": "DealerFinance loan journey, step 3: price, on-road cost, loan value and exchange value, with invented test values",
-    "external": "https://cercit.github.io/finstack/",
+    "external": "https://samsm.vercel.app/finstack/",
     "links": [],
     "facts": [],
     "intro": "",
@@ -101,7 +101,7 @@
     "role": "",
     "image": "ownly-together.jpg",
     "alt": "Ownly Together case study: order together, pay your share, no more chasing, with the live prototype's order confirmation and map",
-    "external": "https://cercit.github.io/ownly-together/",
+    "external": "https://samsm.vercel.app/ownly-together/",
     "links": [],
     "facts": [],
     "intro": "",
@@ -119,7 +119,7 @@
     "role": "",
     "image": "gtavi.jpg",
     "alt": "9 Rockstar products: the series home page, with the GTA VI artwork and the countdown to launch",
-    "external": "https://cercit.github.io/GTAVI/",
+    "external": "https://samsm.vercel.app/GTAVI/",
     "links": [],
     "facts": [],
     "intro": "",
@@ -218,15 +218,15 @@
     "links": [
       {
         "label": "Read the strategy",
-        "url": "https://cercit.github.io/hiremate-survey/"
+        "url": "https://samsm.vercel.app/hiremate-survey/"
       },
       {
         "label": "Try the prototype",
-        "url": "https://cercit.github.io/hiremate-survey/demo/"
+        "url": "https://samsm.vercel.app/hiremate-survey/demo/"
       },
       {
         "label": "Read the launch plan",
-        "url": "https://cercit.github.io/hiremate-survey/HireMate-Launch-Strategy.pdf"
+        "url": "https://samsm.vercel.app/hiremate-survey/HireMate-Launch-Strategy.pdf"
       },
       {
         "label": "View project files",
@@ -361,7 +361,7 @@
     "links": [
       {
         "label": "Open the notes map",
-        "url": "https://cercit.github.io/samsmind/"
+        "url": "https://samsm.vercel.app/samsmind/"
       },
       {
         "label": "View code",
@@ -429,7 +429,7 @@
     "links": [
       {
         "label": "Browse the collection",
-        "url": "https://cercit.github.io/coins/"
+        "url": "https://samsm.vercel.app/coins/"
       },
       {
         "label": "View code",
@@ -570,7 +570,7 @@
     "image": "iitr.jpg",
     "image_dark": "iitr-dark.jpg",
     "alt": "Course tracker home page: Learning product management, in public, with the module timeline",
-    "external": "https://cercit.github.io/IITR/",
+    "external": "https://samsm.vercel.app/IITR/",
     "links": [],
     "facts": [],
     "intro": "",
@@ -590,7 +590,7 @@
     "links": [
       {
         "label": "See the class work",
-        "url": "https://cercit.github.io/IITR/roadmap.html"
+        "url": "https://samsm.vercel.app/IITR/roadmap.html"
       },
       {
         "label": "View on GitHub",

@@ -1,0 +1,108 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/GTAVI",
+      "destination": "/GTAVI/",
+      "permanent": true
+    },
+    {
+      "source": "/gtavi/:path*",
+      "destination": "/GTAVI/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/gtavi",
+      "destination": "/GTAVI/",
+      "permanent": true
+    },
+    {
+      "source": "/IITR",
+      "destination": "/IITR/",
+      "permanent": true
+    },
+    {
+      "source": "/iitr/:path*",
+      "destination": "/IITR/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/iitr",
+      "destination": "/IITR/",
+      "permanent": true
+    },
+    {
+      "source": "/coins",
+      "destination": "/coins/",
+      "permanent": true
+    },
+    {
+      "source": "/finstack",
+      "destination": "/finstack/",
+      "permanent": true
+    },
+    {
+      "source": "/hiremate-survey",
+      "destination": "/hiremate-survey/",
+      "permanent": true
+    },
+    {
+      "source": "/masai-pm-mock-eval",
+      "destination": "/masai-pm-mock-eval/",
+      "permanent": true
+    },
+    {
+      "source": "/ownly-together",
+      "destination": "/ownly-together/",
+      "permanent": true
+    },
+    {
+      "source": "/pm-module4-prep",
+      "destination": "/pm-module4-prep/",
+      "permanent": true
+    },
+    {
+      "source": "/samsmind",
+      "destination": "/samsmind/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/GTAVI/:path*",
+      "destination": "https://samsm-gtavi.vercel.app/:path*"
+    },
+    {
+      "source": "/IITR/:path*",
+      "destination": "https://samsm-iitr.vercel.app/:path*"
+    },
+    {
+      "source": "/coins/:path*",
+      "destination": "https://samsm-coins.vercel.app/:path*"
+    },
+    {
+      "source": "/finstack/:path*",
+      "destination": "https://samsm-finstack.vercel.app/:path*"
+    },
+    {
+      "source": "/hiremate-survey/:path*",
+      "destination": "https://samsm-hiremate-survey.vercel.app/:path*"
+    },
+    {
+      "source": "/masai-pm-mock-eval/:path*",
+      "destination": "https://samsm-masai-pm-mock-eval.vercel.app/:path*"
+    },
+    {
+      "source": "/ownly-together/:path*",
+      "destination": "https://samsm-ownly-together.vercel.app/:path*"
+    },
+    {
+      "source": "/pm-module4-prep/:path*",
+      "destination": "https://samsm-pm-module4-prep.vercel.app/:path*"
+    },
+    {
+      "source": "/samsmind/:path*",
+      "destination": "https://samsm-samsmind.vercel.app/:path*"
+    }
+  ]
+}

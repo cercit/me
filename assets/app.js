@@ -340,6 +340,7 @@
     const targets = [...document.querySelectorAll([
       '.selected-work .section-heading', '.selected-work .project-card', '.tile-grid .tile',
       '.ai-section .section-heading', '.ai-grid article',
+      '.h-work .h-head', '.h-story-intro', '.h-roles li', '.h-ai .h-head', '.h-ai-grid article',
       '.about-preview', '.career-section .section-heading', '.career-grid article',
       '.about-section', '.approach-section', '.offscreen', '.education',
       '.work-grid .project-card', '.case-facts', '.case-section', '.next-project',

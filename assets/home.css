@@ -1,0 +1,128 @@
+/* Hallmark · shape: Index-First (work, then story, then tools) · genre: editorial · theme: brand (DM Sans, amber on ink, kept from style.css) · redesign: full · job: hire · hero: Split, name and one line beside the portrait · nav: kept, three links and Resume · footer: kept, without the orbit and eyebrow · imagery: photographs (the portrait) and the six illustrated tiles · signature: the six project tiles on the second screen
+ * axes: light+dark · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V3 · weakest: V, the tiles and type are the old site's on purpose; the change is order, one telling of the career and no template openers */
+/* Hallmark · waive 24b · spacing in style.css predates this file · home.css uses the 4px scale; the shared sheet is left for a site-wide pass */
+
+:root {
+  --h-font: var(--font);
+  --h-accent: var(--green);
+  --h-ink: var(--ink);
+  --h-muted: var(--muted);
+  --h-line: var(--line);
+  --h-gap: 32px;
+  --h-section: 96px;
+}
+
+html, body { overflow-x: clip; }
+
+/* Shared bits for the home page */
+.h-link {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-family: var(--h-font); font-size: 16px; font-weight: 600; color: var(--h-ink);
+  text-decoration: underline; text-decoration-color: var(--h-line);
+  text-decoration-thickness: 2px; text-underline-offset: 6px;
+  transition: text-decoration-color .2s ease, color .2s ease;
+}
+.h-link:hover { text-decoration-color: var(--h-accent); }
+.h-link:active { color: var(--h-accent); }
+.h-link:focus-visible { outline: 3px solid var(--h-accent); outline-offset: 4px; transition: none; }
+
+.h-head h2, .h-story-intro h2, .h-ai h2 {
+  font-family: var(--h-font); font-size: 44px; line-height: 1.12;
+  text-wrap: balance; overflow-wrap: break-word; min-width: 0;
+}
+
+/* 1. Hero: the name, one line, two actions, the portrait */
+.h-hero {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 64px; align-items: center; padding-block: 72px 88px;
+}
+.h-hero h1 {
+  font-family: var(--h-font); font-size: clamp(48px, 5.6vw, 80px); line-height: 1.04;
+  letter-spacing: -.05em; text-wrap: balance; overflow-wrap: break-word; min-width: 0;
+}
+.h-hero-line {
+  margin-top: 28px; font-size: 28px; font-weight: 500; line-height: 1.36;
+  letter-spacing: -.02em; color: var(--h-ink);
+}
+.h-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin-top: 40px; }
+.h-actions .button:active { transform: translateY(0); }
+.h-actions .button:focus-visible { outline: 3px solid var(--h-accent); outline-offset: 4px; transition: none; }
+.h-portrait { justify-self: end; width: 100%; max-width: 380px; }
+.h-portrait img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+.h-portrait figcaption { margin-top: 12px; font-size: 15px; color: var(--h-muted); }
+
+/* 2. Selected work: heading row, then the six tiles */
+.h-work { padding-block: var(--h-section); border-top: 1px solid var(--h-line); }
+.h-work .h-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--h-gap);
+  align-items: end; margin-bottom: 48px;
+}
+.h-work .h-head h2 { grid-column: 1; }
+.h-work .h-head p { grid-column: 1; max-width: 640px; margin-top: 16px; font-size: 18px; line-height: 1.6; color: var(--h-muted); }
+.h-work .h-head .h-link { grid-column: 2; grid-row: 1 / span 2; align-self: end; }
+.tile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tile h3 { margin-top: 20px; }
+.tile-meta { margin-top: 12px; text-transform: none; letter-spacing: 0; font-size: 15px; }
+@media (max-width: 900px) { .tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .tile-grid { grid-template-columns: minmax(0, 1fr); } }
+.tile-link:hover .tile-art img { transform: none; }
+.tile-link h3 { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px; transition: text-decoration-color .2s ease; }
+.tile-link:hover h3 { text-decoration-color: var(--h-accent); }
+.tile-link:focus-visible { outline: none; }
+
+/* 3. Story: the why on the left (sticky), the four roles on the right */
+.h-story {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 80px; padding-block: var(--h-section); border-top: 1px solid var(--h-line);
+}
+.h-story-intro { align-self: start; position: sticky; top: 32px; }
+.h-story-intro p { margin-top: 20px; font-size: 18px; line-height: 1.7; color: var(--h-muted); }
+.h-story-intro h2 + p { margin-top: 24px; }
+.h-links { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 28px; }
+.h-roles { list-style: none; margin: 0; padding: 0; }
+.h-roles li { padding-block: 28px 32px; border-top: 1px solid var(--h-line); }
+.h-roles li:first-child { border-top: 0; padding-top: 4px; }
+.h-when { font-size: 15px; color: var(--h-accent); }
+.h-roles h3 { margin-top: 8px; font-size: 24px; line-height: 1.3; letter-spacing: -.02em; }
+.h-roles li > p:last-child { margin-top: 12px; font-size: 18px; line-height: 1.6; color: var(--h-muted); max-width: 620px; }
+
+/* 4. AI tools */
+.h-ai { padding-block: var(--h-section); border-top: 1px solid var(--h-line); }
+.h-ai .h-head { max-width: 720px; margin-bottom: 40px; }
+.h-ai .h-head p { margin-top: 16px; font-size: 18px; line-height: 1.6; color: var(--h-muted); }
+.h-ai .h-head .h-link { margin-top: 12px; }
+.h-ai-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--h-gap); }
+.h-ai-grid article { display: flex; flex-direction: column; padding-top: 24px; border-top: 1px solid var(--h-line); }
+.h-count { font-size: 15px; color: var(--h-accent); }
+.h-ai-grid h3 { margin-top: 8px; font-size: 24px; }
+.h-ai-grid article > p:not(.h-count) { margin-top: 12px; font-size: 17px; line-height: 1.6; color: var(--h-muted); flex: 1; }
+.h-ai-grid .h-link { margin-top: 16px; }
+
+/* Footer, home only: the orbit button is gone, so the copy takes the width */
+.contact-top { display: block; }
+
+@media (max-width: 1100px) {
+  .h-hero { gap: 40px; }
+  .h-story { gap: 48px; }
+}
+@media (max-width: 900px) {
+  .h-hero { grid-template-columns: minmax(0, 1fr); padding-block: 48px 64px; }
+  .h-portrait { justify-self: start; max-width: 280px; order: -1; }
+  .h-hero-line { font-size: 24px; }
+  .h-story { grid-template-columns: minmax(0, 1fr); }
+  .h-story-intro { position: static; }
+  .h-ai-grid { grid-template-columns: minmax(0, 1fr); }
+  .h-work .h-head { grid-template-columns: minmax(0, 1fr); }
+  .h-work .h-head .h-link { grid-column: 1; grid-row: auto; margin-top: 12px; }
+  .h-head h2, .h-story-intro h2, .h-ai h2 { font-size: 36px; }
+  :root { --h-section: 72px; }
+}
+@media (max-width: 600px) {
+  .h-portrait { max-width: 200px; }
+  .h-head h2, .h-story-intro h2, .h-ai h2 { font-size: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .h-link, .tile-link h3 { transition: none; }
+}

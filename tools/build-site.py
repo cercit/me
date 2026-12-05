@@ -17,6 +17,12 @@ def actions(items, cls='text-link'):
 LOADER = '<div class="loader" id="loader" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false"><circle class="coin-ring" cx="50" cy="50" r="44" pathLength="1"/><text class="coin-letter" x="50" y="53" text-anchor="middle" dominant-baseline="central">S</text></svg></div><script>try{if(sessionStorage.getItem(\'sIntro\'))document.getElementById(\'loader\').remove();else sessionStorage.setItem(\'sIntro\',\'1\')}catch(e){}</script>'
 
 ORIGIN = 'https://samsm.vercel.app/'
+GTM_ID = 'GTM-PLPQ33M5'
+GTM_HEAD = ("<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});"
+            "var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;"
+            "j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);"
+            f"}})(window,document,'script','dataLayer','{GTM_ID}');</script>")
+GTM_BODY = f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>'
 PAGES = []
 
 def page(title, desc, body, active='', prefix='', base='', path=None):
@@ -34,13 +40,13 @@ def page(title, desc, body, active='', prefix='', base='', path=None):
         schema = '<script type="application/ld+json">'+json.dumps(person,ensure_ascii=False)+'</script>'
     return f'''<!doctype html>
 <html lang="en" data-theme="dark">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{base_tag}
+<head>{GTM_HEAD}<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{base_tag}
 <title>{e(title)} | Sameer Mittimani</title><meta name="description" content="{e(desc)}">
 <meta name="author" content="Sameer Shreenivas Mittimani">
 <meta name="theme-color" content="#0a0a0f"><meta property="og:title" content="{e(title)} | Sameer Mittimani"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website">
 {canon}<meta property="og:image" content="{ORIGIN}assets/images/sameer.jpg"><meta property="og:image:width" content="900"><meta property="og:image:height" content="900"><meta property="og:image:alt" content="Sameer Shreenivas Mittimani"><meta name="twitter:card" content="summary_large_image">{schema}
 <script>try{{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}}catch(e){{}}</script><link rel="icon" type="image/svg+xml" href="{prefix}assets/favicon.svg"><link rel="stylesheet" href="{prefix}assets/fonts.css"><link rel="stylesheet" href="{prefix}assets/style.css?v=21">{'<link rel="stylesheet" href="assets/home.css?v=21">' if active == 'home' else ''}<script defer src="{prefix}assets/app.js?v=21"></script></head>
-<body>{LOADER if active == 'home' else ''}<a class="skip-link" href="#main">Skip to content</a>
+<body>{GTM_BODY}{LOADER if active == 'home' else ''}<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header wrap"><a class="brand" href="{prefix}index.html" aria-label="Sameer Mittimani, home"><span class="monogram" aria-hidden="true"><span>S</span>ameer</span></a><nav class="desktop-nav" aria-label="Main navigation">{navlinks()}<a class="resume-link" href="{prefix}assets/Resume_Sameer_Mittimani_PM.pdf">Resume {ARROW}<span class="sr-only"> (PDF)</span></a></nav><div class="header-tools"><button class="icon-button theme-button" data-theme-toggle aria-label="Switch to light theme"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button id="menuToggle" class="menu-toggle" aria-controls="menuDialog" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button></div></header>
 <dialog id="menuDialog" aria-label="Navigation"><div class="dialog-top"><span class="eyebrow">Navigation</span><button id="menuClose" class="icon-button" aria-label="Close menu">×</button></div><nav aria-label="Mobile navigation">{navlinks()}<a href="{prefix}assets/Resume_Sameer_Mittimani_PM.pdf">Resume (PDF) {ARROW}</a></nav><p>Chennai, India</p></dialog>
 <main id="main">{body}</main>

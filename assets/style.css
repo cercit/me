@@ -184,3 +184,7 @@ main .tile img,[data-theme=dark] main .tile img,main .tile img:hover,[data-theme
 /* Dec 2026, site-wide: labels in sentence case, untracked (Hallmark 54/67); clip, not hidden, for sideways overflow (Hallmark 34) */
 .eyebrow{text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)}
 html,body{overflow-x:clip}
+
+/* footer: links fill the right column that the old arrow circle used to hold */
+.contact-top{align-items:flex-start;gap:48px}.contact-links{display:flex;flex-direction:column;gap:12px;min-width:180px;padding-top:12px}.contact-links-label{font-size:14px;color:var(--muted)}.contact-links a{font-size:20px;font-weight:600;width:fit-content}.contact-links a:hover{color:var(--green)}
+@media(max-width:640px){.contact-top{flex-direction:column;gap:24px}.contact-links{flex-direction:row;flex-wrap:wrap;gap:10px 22px;padding-top:0;min-width:0}.contact-links-label{width:100%}.contact-links a{font-size:17px}}

@@ -25,6 +25,28 @@ GTM_HEAD = ("<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':n
 GTM_BODY = f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>'
 PAGES = []
 
+# SEO audit 6 Dec 2026: page titles for project pages (h1 stays p['title'])
+SEO_TITLES = {'cercit': 'cercit: AI loan-review demo for car loans', 'coins': 'World of Coins: interactive coin catalogue', 'hiremate': 'HireMate: mock-interview concept for banking jobs', 'pagefit': 'pagefit: PDF page-fit tool', 'pm-portfolio': 'PM Portfolio: course deliverables', 'samsmind': 'SamsMind: public notes map', 'upi-recovery': 'Wrong UPI payment recovery project', 'wpl': 'WPL data and analytics on Kaggle'}
+def short_desc(p):
+    s = p['summary']
+    if len(s) <= 160:
+        return s
+    first = s.split('. ')[0].rstrip('.') + '.'
+    return first if len(first) <= 160 else s[:157].rsplit(' ', 1)[0] + '...'
+
+# Sub-site pages listed in sitemap.xml (canonical addresses; noindexed pages left out)
+SUBSITE_URLS = [
+    'IITR/', 'IITR/roadmap.html', 'IITR/projects.html',
+    'GTAVI/'] + [f'GTAVI/day-{i:02}.html' for i in range(1, 10)] + [
+    'finstack/', 'finstack/about/', 'finstack/selection/', 'finstack/launch/',
+    'finstack/built/', 'finstack/built/idea-and-market.html', 'finstack/built/prd.html', 'finstack/built/sprint-plan.html', 'finstack/built/wireframe.html', 'finstack/built/decisions-log.html',
+    'finstack/learned/', 'finstack/learned/day-1.html', 'finstack/learned/day-2.html', 'finstack/learned/days-3-to-5.html', 'finstack/learned/fintech-apis.html', 'finstack/learned/no-code-platform.html', 'finstack/learned/consent-and-rules.html', 'finstack/learned/learned-to-used.html',
+    'finstack/tested/', 'finstack/tested/failures-and-fixes.html', 'finstack/tested/live-demo-lessons.html',
+    'coins/', 'coins/india.html', 'coins/china.html', 'coins/timeline.html',
+    'samsmind/', 'resume-rag/', 'upi-wrong-payment-recovery/',
+    'ownly.food/', 'ownly-together/', 'hiremate-survey/',
+]
+
 def page(title, desc, body, active='', prefix='', base='', path=None):
     canon = ''
     if path is not None:
@@ -33,17 +55,18 @@ def page(title, desc, body, active='', prefix='', base='', path=None):
     def navlinks():
         items = [('work', ('#selected-work' if active == 'home' else prefix+'work.html'), 'Work'), ('journey', ('#journey' if active == 'home' else (prefix or './')+'#journey'), 'Story'), ('contact', '#contact', 'Contact')]
         return ''.join(f'<a href="{url}"'+(' aria-current="page"' if active == name else '')+f'>{label}</a>' for name,url,label in items)
+    full_title = title if 'Sameer Mittimani' in title else f'{title} | Sameer Mittimani'
     schema = ''
-    base_tag = f'<base href="{base}">' if base else ''
+    base_tag =f'<base href="{base}">' if base else ''
     if active in ('about', 'home'):
-        person = {'@context': 'https://schema.org', '@type': 'Person', 'name': 'Sameer Shreenivas Mittimani', 'url': ORIGIN, 'image': ORIGIN + 'assets/images/sameer.jpg', 'alternateName': 'Sameer Mittimani', 'jobTitle': 'Deputy Manager, Auto, National Retail Team', 'worksFor': {'@type': 'Organization', 'name': 'Sundaram Finance'}, 'email': 'mailto:samsm@outlook.in', 'homeLocation': {'@type': 'Place', 'name': 'Chennai, India'}, 'sameAs': ['https://www.linkedin.com/in/sameersm', 'https://github.com/cercit', 'https://www.kaggle.com/cercit']}
+        person = {'@context': 'https://schema.org', '@type': 'Person', '@id': ORIGIN + '#person', 'name': 'Sameer Shreenivas Mittimani', 'url': ORIGIN, 'image': ORIGIN + 'assets/images/sameer.jpg', 'alternateName': 'Sameer Mittimani', 'jobTitle': 'Deputy Manager, Auto, National Retail Team', 'worksFor': {'@type': 'Organization', 'name': 'Sundaram Finance'}, 'email': 'mailto:samsm@outlook.in', 'homeLocation': {'@type': 'Place', 'name': 'Chennai, India'}, 'sameAs': ['https://www.linkedin.com/in/sameersm', 'https://github.com/cercit', 'https://www.kaggle.com/cercit']}
         schema = '<script type="application/ld+json">'+json.dumps(person,ensure_ascii=False)+'</script>'
     return f'''<!doctype html>
 <html lang="en" data-theme="dark">
 <head>{GTM_HEAD}<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{base_tag}
-<title>{e(title)} | Sameer Mittimani</title><meta name="description" content="{e(desc)}">
+<title>{e(full_title)}</title><meta name="description" content="{e(desc)}">
 <meta name="author" content="Sameer Shreenivas Mittimani">
-<meta name="theme-color" content="#0a0a0f"><meta property="og:title" content="{e(title)} | Sameer Mittimani"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0a0f"><meta property="og:title" content="{e(full_title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website">
 {canon}<meta property="og:image" content="{ORIGIN}assets/images/sameer.jpg"><meta property="og:image:width" content="900"><meta property="og:image:height" content="900"><meta property="og:image:alt" content="Sameer Shreenivas Mittimani"><meta name="twitter:card" content="summary_large_image">{schema}
 <script>try{{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}}catch(e){{}}</script><link rel="icon" type="image/svg+xml" href="{prefix}assets/favicon.svg"><link rel="stylesheet" href="{prefix}assets/fonts.css"><link rel="stylesheet" href="{prefix}assets/style.css?v=25">{'<link rel="stylesheet" href="assets/home.css?v=25">' if active == 'home' else ''}<script defer src="{prefix}assets/app.js?v=25"></script></head>
 <body>{GTM_BODY}{LOADER if active == 'home' else ''}<a class="skip-link" href="#main">Skip to content</a>
@@ -97,12 +120,12 @@ home = '''<section class="h-hero wrap"><div class="h-hero-copy"><h1>Sameer Shree
 <section class="h-work wrap" id="selected-work"><div class="h-head"><h2>What I've been building.</h2><p>Two lending builds, a live group-ordering prototype, two product concepts and a GTA VI product series. Open one to see the decisions behind it.</p><a class="h-link" href="work.html">All @@N@@ projects</a></div>''' + '<div class="tile-grid">'+''.join(h_tile(P[s], a) for s, a in [('cercit', 'cercit'), ('finstack', 'dealerfinance'), ('ownly-together', 'ownly'), ('upi-recovery', 'upi'), ('hiremate', 'hiremate'), ('gtavi', 'gtavi')])+'</div></section>' + '''
 <section class="h-story wrap" id="journey"><div class="h-story-intro"><h2>From a branch counter to product.</h2><p>I'm a Deputy Manager at Sundaram Finance. I started at a branch counter in 2014 and now work in national auto retail analytics.</p><p>Those roles made me interested in how the process itself is designed: what information someone needs, where a file gets stuck, and what would help them take the next step.</p><p>I'm studying Product Management with Applied AI through Masai and iHUB DivyaSampark, IIT Roorkee. The projects here are how I'm putting that experience into product work.</p><div class="h-links"><a class="h-link" href="about.html">More about me</a><a class="h-link" href="resume.html">Read my resume</a></div></div><ol class="h-roles" id="career" aria-label="Roles at Sundaram Finance">''' + ROLE_LIS + '</ol></section>' + AI
 home = home.replace('@@N@@', str(len(PROJECTS)))
-(SITE / 'index.html').write_text(page('Vehicle finance and product work',"Sameer Shreenivas Mittimani: Deputy Manager at Sundaram Finance, building toward product management. Career, working demos and product case studies.",home,'home',path=''),encoding='utf-8')
+(SITE / 'index.html').write_text(page('Sameer Mittimani | Vehicle finance to product management portfolio',"Sameer Shreenivas Mittimani: Deputy Manager at Sundaram Finance, building toward product management. Career, working demos and product case studies.",home,'home',path=''),encoding='utf-8')
 
 filters = '<div class="work-controls" data-filters hidden><div class="filter-buttons" role="group" aria-label="Filter projects">'+''.join(f'<button data-filter="{value}" aria-pressed="{str(value == "all").lower()}">{label}</button>' for value,label in [('all','All work'),('product','Product'),('tools','Tools'),('analytics','Analytics'),('personal','Personal')])+'</div><label class="search-label"><span class="sr-only">Search projects</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="workSearch" type="search" placeholder="Search projects" autocomplete="off"></label></div>'
 work = '<section class="page-intro wrap"><p class="eyebrow">Products, tools and side projects</p><h1>My work.</h1><p>Some of these projects run today. Others are concepts or builds in progress. Each one explains the problem, what I did and where the work stands.</p></section><section class="work-index wrap" aria-label="All projects">'+filters+'<div class="work-count"><span id="projectCount" role="status" aria-live="polite">'+str(len(PROJECTS))+' projects</span></div><div class="work-grid">'+''.join(card(p) for p in PROJECTS)+'</div><div id="noResults" class="empty-state" hidden><h2>No projects match that search.</h2><p>Try another word or clear the filters.</p><button id="clearFilters" class="button">Clear filters</button></div></section>'
 
-(SITE / 'work.html').write_text(page('Work', 'Product projects, tools and analytics by Sameer Mittimani. Read the decisions, evidence and honest limitations behind each project.',work,'work',path='work.html'),encoding='utf-8')
+(SITE / 'work.html').write_text(page('Product projects and case studies', 'Product projects, tools and analytics by Sameer Mittimani. Read the decisions, evidence and honest limitations behind each project.',work,'work',path='work.html'),encoding='utf-8')
 
 about = '''<section class="about-hero wrap"><div><p class="eyebrow">About me</p><h1>I'm Sameer.</h1><p class="lede">I work in vehicle finance and I'm making the move toward product management.</p><p>I joined Sundaram Finance in 2014. Since then, I've worked in customer support, branch accounts, working capital finance and national retail analytics. Today I'm a Deputy Manager on the Auto National Retail Team in Chennai.</p><p>Loan operations gave me plenty of questions about how products are designed. I'm now working through some of those questions by building my own, alongside studying Product Management with Applied AI.</p><a class="button" href="assets/Resume_Sameer_Mittimani_PM.pdf">Read my resume (PDF) <span aria-hidden="true">↗</span></a></div><figure class="portrait"><img src="assets/images/sameer.jpg" alt="Sameer Shreenivas Mittimani" width="900" height="900"><figcaption>Sameer Shreenivas Mittimani<br><span>Chennai, India · Originally from Dharwad</span></figcaption></figure></section>
 <section class="about-section wrap"><div><p class="eyebrow">What I bring to product work</p><h2>I've worked with the people using the process.</h2></div><div class="career-list"><article><div><h3>Customer and branch experience</h3><p>In Shahpur and Bijapur, I worked on documentation, loan processing and customer follow-up. I know how much depends on having the right information at the right step.</p></div></article><article><div><h3>Experience rolling out a lending product</h3><p>In working capital finance, I worked with branches and channel partners on product rollout. That meant working through how the product would be explained and used in the field.</p></div></article><article><div><h3>A view across the retail business</h3><p>Since April 2024, my work has included enquiry analytics, market analysis and dashboards for the national team. I use data to connect individual branch activity with a wider business picture.</p></div></article><a class="text-link" href="./#career">See my career timeline <span aria-hidden="true">→</span></a></div></section>
@@ -110,7 +133,7 @@ about = '''<section class="about-hero wrap"><div><p class="eyebrow">About me</p>
 <section class="about-section wrap"><div><p class="eyebrow">Education</p><h2>What I'm learning.</h2></div><div class="education"><h3>Product Management with Applied AI</h3><p>Masai and iHUB DivyaSampark, IIT Roorkee</p><p>I'm applying the coursework through research, product strategy, requirements and prototypes.</p><a class="text-link" href="https://samsm.vercel.app/IITR/">Follow the course, class by class <span aria-hidden="true">↗</span></a><div class="education-history"><p><strong>MBA, Finance</strong><br>KLE's IMSR, Hubli · 2012–2014</p><p><strong>B.Com.</strong><br>Karnataka Arts & Commerce College, Dharwad · 2009–2012</p></div></div></section>
 <section class="offscreen wrap"><p class="eyebrow">Outside work</p><h2>I collect world coins.</h2><p>I catalogue my collection on Numista and built World of Coins to browse it by country, issuer and series. Collecting gives me another reason to build useful software, and plenty of details to get lost in.</p><p>When I'm not cataloguing coins, I'm usually gaming.</p><a class="text-link" href="projects/coins.html">See World of Coins <span aria-hidden="true">↗</span></a></section>'''
 
-(SITE / 'about.html').write_text(page('About', 'Sameer Shreenivas Mittimani: twelve years in vehicle finance, now building toward product management. Background, approach and learning.',about,'about',path='about.html'),encoding='utf-8')
+(SITE / 'about.html').write_text(page('About Sameer Mittimani | Twelve years in vehicle finance', 'Sameer Shreenivas Mittimani: twelve years in vehicle finance, now building toward product management. Background, approach and learning.',about,'about',path='about.html'),encoding='utf-8')
 
 LOCAL = [x for x in PROJECTS if not x.get('external')]
 for n,p in enumerate(LOCAL):
@@ -124,7 +147,7 @@ for n,p in enumerate(LOCAL):
     if p['slug'] == 'hiremate':
         supplemental = '<figure class="supplemental-image"><img src="../assets/images/hiremate-prototype.png" alt="HireMate interview practice prototype" loading="lazy" width="1092" height="1259"><figcaption>The clickable practice prototype. This is a concept, with demand and pricing still to validate.</figcaption></figure>'
     body = f'''<section class="case-hero wrap"><a class="back-link" href="../work.html"><span aria-hidden="true">←</span> All work</a><div class="project-meta"><span>{p['category']} / case study</span><span class="status{' status-wip' if p['status']=='In progress' else ''}">{p['status']}</span></div><h1>{e(p['title'])}</h1><p class="case-deck">{e(p['kicker'])}</p><p class="case-summary">{e(p['summary'])}</p>{source_note}<div class="case-actions">{links}</div></section><div class="case-cover wrap">{visual(p,'../','case-visual')}</div><section class="case-facts wrap" aria-label="Project facts"><dl>{facts}</dl></section><div class="case-layout wrap"><aside class="case-sidebar"><p class="eyebrow">Inside the project</p><nav aria-label="On this page">{toc}</nav><a class="text-link" href="../work.html">All projects <span aria-hidden="true">↗</span></a></aside><article class="case-story"><p class="case-intro">{e(p['intro'])}</p><div class="contribution"><h2>My contribution</h2><p>{e(p['role'])}</p></div>{sections}{supplemental}</article></div><section class="next-project wrap"><div><p class="eyebrow">Up next</p><h2><a href="{nextp['slug']}.html">{e(nextp['title'])} <span aria-hidden="true">↗</span></a></h2><p>{e(nextp['kicker'])}</p></div><a class="text-link" href="../work.html">Back to all work <span aria-hidden="true">→</span></a></section>'''
-    (SITE / 'projects' / f'{p["slug"]}.html').write_text(page(p['title'],p['summary'],body,'work','../',path=f"projects/{p['slug']}.html"),encoding='utf-8')
+    (SITE / 'projects' / f'{p["slug"]}.html').write_text(page(SEO_TITLES.get(p['slug'], p['title']),short_desc(p),body,'work','../',path=f"projects/{p['slug']}.html"),encoding='utf-8')
 
 error = '<section class="not-found wrap"><p class="eyebrow">404</p><h1>Page not found.</h1><p>Check the address, or head back to the projects.</p><div class="hero-actions"><a class="button" href="./">Go home <span aria-hidden="true">→</span></a><a class="text-link" href="work.html">Browse all work <span aria-hidden="true">↗</span></a></div></section>'
 # ---- Resume page, built from tools/resume-content.json (the same file builds the PDF) ----
@@ -145,12 +168,12 @@ rb += '<h2>Portfolio</h2>'
 for x in R['portfolio']:
     rb += f'<h3>{e(x["name"])}</h3><p class="r-meta">{e(x["meta"])} · <a href="{e(x["url"])}">{e(x["url"].replace("https://",""))}</a></p>'+_ul(x['bullets'])
 rb += f'<h2>Certifications</h2><p>{e(R["certifications"])}</p><h2>Languages</h2><p>{e(R["languages"])}</p><h2>Hobbies</h2><p>{e(R["hobbies"])}</p></article>'
-(SITE / 'resume.html').write_text(page('Resume', 'Resume of Sameer Shreenivas Mittimani: twelve years at Sundaram Finance, now moving into product ownership.', rb, 'resume', path='resume.html'), encoding='utf-8')
+(SITE / 'resume.html').write_text(page('Resume | Sameer Mittimani, Deputy Manager, Auto National Retail', 'Resume of Sameer Shreenivas Mittimani: twelve years at Sundaram Finance, now moving into product ownership.', rb, 'resume', path='resume.html'), encoding='utf-8')
 
 (SITE / '404.html').write_text(page('Page not found','Find your way back to the portfolio of Sameer Mittimani.',error,base='https://samsm.vercel.app/'),encoding='utf-8')
 (SITE / 'assets' / 'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0a0a0f"/><text x="8" y="44" font-family="Arial,sans-serif" font-size="36" fill="#f59e0b">sm</text><circle cx="55" cy="45" r="3" fill="#f59e0b"/></svg>',encoding='utf-8')
 print(f'Built {len(PROJECTS)+4} pages in {SITE}')
 
 # sitemap and robots: every page built with a path above
-(SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{ORIGIN}{u}</loc></url>\n' for u in PAGES) + '</urlset>\n', encoding='utf-8')
+(SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{ORIGIN}{u}</loc></url>\n' for u in PAGES + SUBSITE_URLS) + '</urlset>\n', encoding='utf-8')
 (SITE / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {ORIGIN}sitemap.xml\n', encoding='utf-8')

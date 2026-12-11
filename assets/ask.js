@@ -10,17 +10,27 @@
     '#cws-btn{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;border:0;border-radius:999px;background:#0a84ff;color:#fff;font:600 17px/1.2 var(--font,"DM Sans",Arial,sans-serif);box-shadow:0 10px 30px #0006;cursor:pointer;transition:transform .2s}' +
     '#cws-btn:hover{transform:translateY(-2px)}#cws-btn img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 30%;border:2px solid #fff}' +
     '#cws-btn[aria-expanded=true]{display:none}' +
-    '#cws{--cws-bg:#000;--cws-head:rgba(28,28,30,.94);--cws-ink:#f5f5f7;--cws-muted:#98989f;--cws-line:#2c2c2e;--cws-them:#26252a;--cws-field:#1c1c1e;' +
+    '#cws{--cws-bg:#000;--cws-head:rgba(28,28,30,.94);--cws-ink:#f5f5f7;--cws-muted:#98989f;--cws-line:#2c2c2e;--cws-them:#26252a;--cws-field:#1c1c1e;--cws-glass:rgba(255,255,255,.1);--cws-pill:rgba(70,70,74,.85);' +
       'position:fixed;right:22px;bottom:22px;z-index:91;width:420px;height:min(660px,calc(100vh - 44px));display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--cws-bg);color:var(--cws-ink);box-shadow:0 24px 70px #0008;border:1px solid var(--cws-line);font-family:var(--font,"DM Sans",Arial,sans-serif)}' +
-    '[data-theme=light] #cws{--cws-bg:#fff;--cws-head:rgba(246,246,246,.96);--cws-ink:#111;--cws-muted:#6e6e73;--cws-line:#e0e0e4;--cws-them:#e9e9eb;--cws-field:#fff}' +
+    '[data-theme=light] #cws{--cws-bg:#fff;--cws-head:rgba(246,246,246,.96);--cws-ink:#111;--cws-muted:#6e6e73;--cws-line:#e0e0e4;--cws-them:#e9e9eb;--cws-field:#fff;--cws-glass:rgba(0,0,0,.06);--cws-pill:rgba(232,232,236,.95)}' +
     '#cws[hidden]{display:none}' +
     '#cws.cws-full{right:0;bottom:0;width:100%;height:100%;border-radius:0;border:0}' +
     '#cws.cws-full .cws-log,#cws.cws-full .cws-form{width:min(820px,100%);margin-inline:auto}' +
-    '.cws-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:12px 12px 10px;background:var(--cws-head);border-bottom:1px solid var(--cws-line)}' +
-    '.cws-ic{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#0a84ff;display:grid;place-items:center;cursor:pointer}.cws-ic:hover{background:var(--cws-line)}' +
-    '.cws-id{display:flex;flex-direction:column;align-items:center;gap:4px}' +
-    '.cws-id img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 30%}' +
-    '.cws-id b{font-size:14px;font-weight:600;line-height:1.2}' +
+    '#cws{position:fixed}#cws>.cws-card{border-radius:inherit}' +
+    '.cws-top{position:relative;display:flex;justify-content:space-between;align-items:flex-start;padding:14px 14px 12px;background:var(--cws-head);border-bottom:1px solid var(--cws-line)}' +
+    '.cws-ic{width:44px;height:44px;border:0;border-radius:50%;background:var(--cws-glass);color:var(--cws-ink);display:grid;place-items:center;cursor:pointer;flex:none}.cws-ic:hover{filter:brightness(1.25)}' +
+    '.cws-id{display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;color:var(--cws-ink);cursor:pointer;font:inherit}' +
+    '.cws-id img{width:68px;height:68px;border-radius:50%;object-fit:cover;object-position:center 30%}' +
+    '.cws-pill{margin-top:-10px;display:inline-flex;align-items:center;gap:4px;padding:5px 14px;border-radius:999px;background:var(--cws-pill);backdrop-filter:blur(10px);font-size:17px;font-weight:700;position:relative}' +
+    '.cws-pill i{font-style:normal;color:var(--cws-muted);font-weight:400}' +
+    '.cws-card{position:absolute;inset:0;z-index:2;background:var(--cws-bg);overflow-y:auto;padding:16px 18px 24px;display:flex;flex-direction:column;align-items:center}' +
+    '.cws-card[hidden]{display:none}.cws-card .cws-ic{align-self:flex-start}' +
+    '.cws-card img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:center 30%;margin-top:-20px}' +
+    '.cws-card h3{font-size:30px;font-weight:700;margin:14px 0 18px;letter-spacing:-.02em}' +
+    '.cws-acts{display:flex;gap:14px;margin-bottom:22px}.cws-acts a{width:58px;height:58px;border-radius:50%;background:var(--cws-glass);color:var(--cws-ink);display:grid;place-items:center}' +
+    '.cws-rows{width:100%;background:var(--cws-them);border-radius:18px;overflow:hidden}' +
+    '.cws-rows a{display:block;padding:12px 18px;color:var(--cws-ink);text-decoration:none;border-bottom:1px solid var(--cws-line)}.cws-rows a:last-child{border:0}' +
+    '.cws-rows small{display:block;font-size:13px;color:var(--cws-muted)}.cws-rows span{display:block;font-size:17px;word-break:break-all}' +
     '.cws-log{flex:1;overflow-y:auto;padding:18px 14px 8px;display:flex;flex-direction:column;gap:4px;overscroll-behavior:contain}' +
     '.cws-m{max-width:80%;padding:10px 15px;border-radius:20px;font-size:17px;line-height:1.45;word-wrap:break-word}' +
     '.cws-m p{margin:0}.cws-m p+p{margin-top:10px}' +
@@ -42,6 +52,17 @@
   var ICON_X = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   var ICON_FULL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
   var ICON_SMALL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7"/></svg>';
+  var ICON_BACK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  var ICON_MAIL = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.3V17h16V7.3l-8 5.4-8-5.4zM5.6 7l6.4 4.3L18.4 7H5.6z"/></svg>';
+  var ICON_IN = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3v-11zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6v5.4h-4v-4.8c0-1.2 0-2.7-1.6-2.7s-1.9 1.3-1.9 2.6v4.9h-4v-11z"/></svg>';
+  var ICON_GH = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>';
+  var ICON_WEB = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>';
+  var LINKS = [
+    ['email', 'samsm@outlook.in', 'mailto:samsm@outlook.in'],
+    ['website', 'samsm.vercel.app', 'https://samsm.vercel.app'],
+    ['GitHub', 'github.com/cercit', 'https://github.com/cercit'],
+    ['LinkedIn', 'linkedin.com/in/sameersm', 'https://www.linkedin.com/in/sameersm']
+  ];
   var TICK2 = '<svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6.5l3.5 3.5L12 2.5M8 9.5l.5.5L16 2.5"/></svg>';
 
   var btn = document.createElement('button');
@@ -53,8 +74,12 @@
   box.id = 'cws'; box.hidden = true; box.setAttribute('aria-label', 'Chat with Sameer');
   box.innerHTML =
     '<div class="cws-top"><button class="cws-ic cws-x" type="button" aria-label="Close chat">' + ICON_X + '</button>' +
-    '<div class="cws-id"><img src="' + PHOTO + '" alt="" width="52" height="52"><b>Sameer</b></div>' +
+    '<button class="cws-id" type="button" aria-label="Contact details for Sameer"><img src="' + PHOTO + '" alt="" width="68" height="68"><span class="cws-pill">Sameer <i>&rsaquo;</i></span></button>' +
     '<button class="cws-ic cws-full-btn" type="button" aria-label="Full screen">' + ICON_FULL + '</button></div>' +
+    '<div class="cws-card" hidden><button class="cws-ic cws-back" type="button" aria-label="Back to chat">' + ICON_BACK + '</button>' +
+    '<img src="' + PHOTO + '" alt="Sameer Mittimani" width="120" height="120"><h3>Sameer Mittimani</h3>' +
+    '<div class="cws-acts"><a href="mailto:samsm@outlook.in" aria-label="Email">' + ICON_MAIL + '</a><a href="https://www.linkedin.com/in/sameersm" target="_blank" rel="noopener" aria-label="LinkedIn">' + ICON_IN + '</a><a href="https://github.com/cercit" target="_blank" rel="noopener" aria-label="GitHub">' + ICON_GH + '</a><a href="https://samsm.vercel.app" target="_blank" rel="noopener" aria-label="Website">' + ICON_WEB + '</a></div>' +
+    '<div class="cws-rows">' + LINKS.map(function (l) { return '<a href="' + l[2] + '"' + (l[2].indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + '><small>' + l[0] + '</small><span>' + l[1] + '</span></a>'; }).join('') + '</div></div>' +
     '<div class="cws-log" aria-live="polite"></div>' +
     '<form class="cws-form"><label class="sr-only" for="cws-q">Message</label><textarea id="cws-q" rows="1" maxlength="500" placeholder="Message"></textarea>' +
     '<button class="cws-send" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>';
@@ -79,11 +104,14 @@
     fullBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
   }
   function open() { box.hidden = false; btn.setAttribute('aria-expanded', 'true'); if (!lockIfDone()) input.focus(); }
-  function close() { box.hidden = true; setFull(false); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+  function close() { card.hidden = true; box.hidden = true; setFull(false); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+  var card = box.querySelector('.cws-card');
+  box.querySelector('.cws-id').addEventListener('click', function () { card.hidden = false; card.querySelector('.cws-back').focus(); });
+  card.querySelector('.cws-back').addEventListener('click', function () { card.hidden = true; input.focus(); });
   btn.addEventListener('click', open);
   box.querySelector('.cws-x').addEventListener('click', close);
   fullBtn.addEventListener('click', function () { setFull(!box.classList.contains('cws-full')); scroll(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) { if (!card.hidden) card.hidden = true; else close(); } });
 
   function scroll() { log.scrollTop = log.scrollHeight; }
   function add(role, text) {

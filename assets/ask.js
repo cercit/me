@@ -131,10 +131,14 @@
   }
   function grow() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; }
 
+  var pending = null; // a request in progress: {stage: 'reason'|'email', req: {...}, message, reason}
+  var EMAIL = /[^\s@]+@[^\s@]+\.[^\s@]+/;
+
   function ask(q) {
     q = q.trim();
-    if (!q || busy || lockIfDone()) return;
-    bump();
+    if (!q || busy) return;
+    var local = pending && (pending.stage === 'reason' || (pending.stage === 'email' && !EMAIL.test(q)));
+    if (!local && lockIfDone()) return;
     busy = true; send.disabled = true;
     var bub = add('you', q);
     var st = document.createElement('span'); bub.lastChild.appendChild(st); status(st, 'sent');
@@ -146,7 +150,7 @@
       dots.className = 'cws-m cws-me cws-dots'; dots.innerHTML = '<i></i><i></i><i></i>';
       dots.setAttribute('aria-label', 'Sameer is typing');
       log.appendChild(dots); scroll();
-    }, 2000);
+    }, local ? 200 : 2000);
     var tSlow = setTimeout(function () {
       if (done) return;
       slow = document.createElement('div'); slow.className = 'cws-slow';
@@ -157,20 +161,53 @@
       done = true; clearTimeout(tTyping); clearTimeout(tSlow);
       if (dots) dots.remove(); if (slow) slow.remove();
     }
-    fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question: q, history: history.slice(-4) }) })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        finish(); status(st, 'read');
-        add('me', d.answer || d.error || 'Something went wrong. Try again.');
-        if (d.answer && !d.limited) history.push({ role: 'user', content: q }, { role: 'assistant', content: d.answer });
-      })
-      .catch(function () { finish(); status(st, 'fail'); var er = document.createElement('div'); er.className = 'cws-err'; er.textContent = 'Not delivered. Try again.'; log.appendChild(er); scroll(); })
-      .then(function () {
-        busy = false; send.disabled = false;
-        if (used() >= LIMIT) { add('me', "That's 25 questions for this chat, thanks for talking. If you want more, email me at samsm@outlook.in or find me on LinkedIn."); lockIfDone(); }
-        else input.focus();
-      });
+    function reply(text) { finish(); status(st, 'read'); add('me', text); }
+    function release() {
+      busy = false; send.disabled = false;
+      if (used() >= LIMIT && !pending) { add('me', "That's 25 questions for this chat, thanks for talking. If you want more, email me at samsm@outlook.in or find me on LinkedIn."); lockIfDone(); }
+      else input.focus();
+    }
+    function later(text) { setTimeout(function () { reply(text); release(); }, 900); }
+    function post(payload, onData) {
+      bump();
+      fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { onData(d); })
+        .catch(function () {
+          finish(); status(st, 'fail');
+          var er = document.createElement('div'); er.className = 'cws-err'; er.textContent = 'Not delivered. Try again.';
+          log.appendChild(er); scroll();
+        })
+        .then(release);
+    }
+    function submit() {
+      var r = pending.req;
+      post({ question: q, submit: { message: pending.message, action: r.action, what: r.what, how: r.how, contact: r.contact, reason: pending.reason } },
+        function (d) {
+          if (d.saved) pending = null;
+          reply(d.answer || d.error || 'Something went wrong. Try again.');
+        });
+    }
+
+    // A request in progress: ask why, then for an email, then send it to the real me.
+    if (pending && pending.stage === 'reason') {
+      pending.reason = q;
+      if (pending.req.contact) return submit();
+      pending.stage = 'email';
+      return later("Thanks. What's your email id, so I can reach you?");
+    }
+    if (pending && pending.stage === 'email') {
+      var m = q.match(EMAIL);
+      if (!m) return later("That doesn't look like an email id. Can you check it once?");
+      pending.req.contact = m[0];
+      return submit();
+    }
+
+    post({ question: q, history: history.slice(-4) }, function (d) {
+      reply(d.answer || d.error || 'Something went wrong. Try again.');
+      if (d.request) pending = { stage: 'reason', req: d.request, message: q };
+      else if (d.answer && !d.limited) history.push({ role: 'user', content: q }, { role: 'assistant', content: d.answer });
+    });
   }
 
   form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });

@@ -125,3 +125,25 @@ html, body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .h-link, .tile-link h3 { transition: none; }
 }
+
+/* Ask Sameer chat */
+.h-ask { padding-block: var(--h-section); border-top: 1px solid var(--h-line); }
+.h-ask .h-head { max-width: 720px; margin-bottom: 32px; }
+.h-ask .h-head p { margin-top: 16px; font-size: 18px; line-height: 1.6; color: var(--h-muted); }
+.ask-log { max-width: 760px; max-height: 520px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
+.ask-msg { padding: 16px 20px; border-radius: 12px; font-size: 17px; line-height: 1.6; }
+.ask-msg p + p { margin-top: 12px; }
+.ask-you { align-self: flex-end; max-width: 80%; background: var(--surface); border: 1px solid var(--h-line); }
+.ask-me { align-self: flex-start; max-width: 92%; border-left: 3px solid var(--h-accent); padding-left: 17px; }
+.ask-wait { color: var(--h-muted); }
+.ask-chips { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.ask-chips button, .ask-form button { font: inherit; cursor: pointer; border-radius: 999px; }
+.ask-chips button { padding: 8px 16px; font-size: 15px; color: var(--h-ink); background: transparent; border: 1px solid var(--h-line); }
+.ask-chips button:hover { border-color: var(--h-accent); }
+.ask-form { display: flex; gap: 12px; max-width: 760px; align-items: flex-end; }
+.ask-form textarea { flex: 1; font: inherit; font-size: 17px; padding: 12px 16px; color: var(--h-ink); background: var(--surface); border: 1px solid var(--h-line); border-radius: 12px; resize: vertical; min-height: 52px; }
+.ask-form textarea:focus-visible, .ask-chips button:focus-visible, .ask-form button:focus-visible { outline: 3px solid var(--h-accent); outline-offset: 2px; }
+.ask-form button { padding: 12px 24px; font-size: 16px; font-weight: 600; color: var(--canvas); background: var(--h-accent); border: 0; }
+.ask-form button:disabled { opacity: .5; cursor: wait; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 640px) { .ask-form { flex-direction: column; align-items: stretch; } .ask-you, .ask-me { max-width: 100%; } }

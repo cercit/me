@@ -3,92 +3,146 @@
 (function () {
   var URL_ = 'https://brliajwgrhsnbgxaucsu.supabase.co/functions/v1/ask-sameer';
   if (document.getElementById('cws')) return;
+  var me = document.currentScript && document.currentScript.src;
+  var PHOTO = me ? me.replace(/ask\.js.*$/, 'images/sameer.jpg') : 'assets/images/sameer.jpg';
 
   var css = '' +
-    '#cws-btn{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;align-items:center;gap:10px;padding:12px 18px 12px 14px;border:0;border-radius:999px;background:#0a84ff;color:#fff;font:600 16px/1.2 var(--font,"DM Sans",Arial,sans-serif);box-shadow:0 10px 30px #0006;cursor:pointer;transition:transform .2s}' +
-    '#cws-btn:hover{transform:translateY(-2px)}#cws-btn svg{flex:none}' +
+    '#cws-btn{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;border:0;border-radius:999px;background:#0a84ff;color:#fff;font:600 17px/1.2 var(--font,"DM Sans",Arial,sans-serif);box-shadow:0 10px 30px #0006;cursor:pointer;transition:transform .2s}' +
+    '#cws-btn:hover{transform:translateY(-2px)}#cws-btn img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 30%;border:2px solid #fff}' +
     '#cws-btn[aria-expanded=true]{display:none}' +
-    '#cws{position:fixed;right:22px;bottom:22px;z-index:91;width:380px;height:min(600px,calc(100vh - 44px));display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--cws-bg);color:var(--cws-ink);box-shadow:0 24px 70px #0008;border:1px solid var(--cws-line);font-family:var(--font,"DM Sans",Arial,sans-serif)}' +
+    '#cws{--cws-bg:#000;--cws-head:rgba(28,28,30,.94);--cws-ink:#f5f5f7;--cws-muted:#98989f;--cws-line:#2c2c2e;--cws-them:#26252a;--cws-field:#1c1c1e;' +
+      'position:fixed;right:22px;bottom:22px;z-index:91;width:420px;height:min(660px,calc(100vh - 44px));display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--cws-bg);color:var(--cws-ink);box-shadow:0 24px 70px #0008;border:1px solid var(--cws-line);font-family:var(--font,"DM Sans",Arial,sans-serif)}' +
+    '[data-theme=light] #cws{--cws-bg:#fff;--cws-head:rgba(246,246,246,.96);--cws-ink:#111;--cws-muted:#6e6e73;--cws-line:#e0e0e4;--cws-them:#e9e9eb;--cws-field:#fff}' +
     '#cws[hidden]{display:none}' +
-    '#cws{--cws-bg:#000;--cws-head:#1c1c1e;--cws-ink:#f5f5f7;--cws-muted:#98989f;--cws-line:#2c2c2e;--cws-them:#26252a;--cws-field:#1c1c1e}' +
-    '[data-theme=light] #cws{--cws-bg:#fff;--cws-head:#f6f6f6;--cws-ink:#111;--cws-muted:#6e6e73;--cws-line:#e3e3e6;--cws-them:#e9e9eb;--cws-field:#fff}' +
-    '.cws-top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--cws-head);border-bottom:1px solid var(--cws-line)}' +
-    '.cws-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#a2a2a8,#7d7d84);color:#fff;font-weight:600;font-size:16px;flex:none}' +
-    '.cws-who{flex:1;min-width:0}.cws-who b{display:block;font-size:16px;font-weight:600;line-height:1.2}.cws-who small{display:block;font-size:12px;color:var(--cws-muted);line-height:1.4}' +
-    '.cws-x{width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--cws-muted);font-size:22px;line-height:1;cursor:pointer}.cws-x:hover{background:var(--cws-line)}' +
-    '.cws-log{flex:1;overflow-y:auto;padding:16px 12px 8px;display:flex;flex-direction:column;gap:4px;overscroll-behavior:contain}' +
-    '.cws-m{max-width:78%;padding:8px 13px;border-radius:19px;font-size:15px;line-height:1.4;word-wrap:break-word;white-space:pre-wrap}' +
-    '.cws-m p{margin:0}.cws-m p+p{margin-top:8px}' +
-    '.cws-you{align-self:flex-end;background:#0a84ff;color:#fff;border-bottom-right-radius:6px}' +
+    '#cws.cws-full{right:0;bottom:0;width:100%;height:100%;border-radius:0;border:0}' +
+    '#cws.cws-full .cws-log,#cws.cws-full .cws-form{width:min(820px,100%);margin-inline:auto}' +
+    '.cws-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:12px 12px 10px;background:var(--cws-head);border-bottom:1px solid var(--cws-line)}' +
+    '.cws-ic{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#0a84ff;display:grid;place-items:center;cursor:pointer}.cws-ic:hover{background:var(--cws-line)}' +
+    '.cws-id{display:flex;flex-direction:column;align-items:center;gap:4px}' +
+    '.cws-id img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 30%}' +
+    '.cws-id b{font-size:14px;font-weight:600;line-height:1.2}' +
+    '.cws-log{flex:1;overflow-y:auto;padding:18px 14px 8px;display:flex;flex-direction:column;gap:4px;overscroll-behavior:contain}' +
+    '.cws-m{max-width:80%;padding:10px 15px;border-radius:20px;font-size:17px;line-height:1.45;word-wrap:break-word}' +
+    '.cws-m p{margin:0}.cws-m p+p{margin-top:10px}' +
+    '.cws-you{align-self:flex-end;background:#0b5cad;color:#fff;border-bottom-right-radius:6px}' +
+    '.cws-tk{display:inline-flex;vertical-align:-1px;margin-left:8px;color:rgba(255,255,255,.55)}.cws-tk.cws-read{color:#7fd4ff}.cws-tk.cws-fail{color:#ff8a80}' +
+    '.cws-err{align-self:flex-end;font-size:12px;color:#ff6b60;padding:2px 4px 0}' +
     '.cws-me{align-self:flex-start;background:var(--cws-them);color:var(--cws-ink);border-bottom-left-radius:6px}' +
-    '.cws-you+.cws-me,.cws-me+.cws-you{margin-top:8px}' +
-    '.cws-dots{display:flex;gap:4px;padding:12px 14px}.cws-dots i{width:7px;height:7px;border-radius:50%;background:var(--cws-muted);animation:cws-b 1.2s infinite}.cws-dots i:nth-child(2){animation-delay:.15s}.cws-dots i:nth-child(3){animation-delay:.3s}' +
+    '.cws-you+.cws-me,.cws-me+.cws-you,.cws-err+.cws-you{margin-top:10px}' +
+    '.cws-dots{display:flex;gap:5px;padding:14px 16px}.cws-dots i{width:8px;height:8px;border-radius:50%;background:var(--cws-muted);animation:cws-b 1.2s infinite}.cws-dots i:nth-child(2){animation-delay:.15s}.cws-dots i:nth-child(3){animation-delay:.3s}' +
     '@keyframes cws-b{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}' +
-    '.cws-note{text-align:center;font-size:11px;color:var(--cws-muted);padding:2px 16px 6px}' +
-    '.cws-form{display:flex;align-items:flex-end;gap:8px;padding:8px 10px 12px;border-top:1px solid var(--cws-line)}' +
-    '.cws-form textarea{flex:1;resize:none;max-height:110px;min-height:36px;padding:8px 14px;border:1px solid var(--cws-line);border-radius:18px;background:var(--cws-field);color:var(--cws-ink);font-size:15px;line-height:1.35;font-family:inherit;outline:none;overflow:hidden}' +
+    '.cws-slow{align-self:flex-start;font-size:13px;color:var(--cws-muted);padding:4px 6px 0}' +
+    '.cws-form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px 14px;border-top:1px solid var(--cws-line);box-sizing:border-box}' +
+    '.cws-form textarea{flex:1;resize:none;max-height:120px;min-height:40px;padding:9px 16px;border:1px solid var(--cws-line);border-radius:20px;background:var(--cws-field);color:var(--cws-ink);font-size:17px;line-height:1.35;font-family:inherit;outline:none;overflow:hidden}' +
     '.cws-form textarea:focus{border-color:#0a84ff}' +
-    '.cws-send{width:34px;height:34px;flex:none;border:0;border-radius:50%;background:#0a84ff;color:#fff;display:grid;place-items:center;cursor:pointer}.cws-send:disabled{opacity:.4;cursor:default}' +
-    '@media (max-width:520px){#cws{right:0;bottom:0;width:100%;height:100%;border-radius:0;border:0}#cws-btn{right:14px;bottom:14px}}';
+    '.cws-send{width:38px;height:38px;flex:none;border:0;border-radius:50%;background:#0a84ff;color:#fff;display:grid;place-items:center;cursor:pointer}.cws-send:disabled{opacity:.4;cursor:default}' +
+    '@media (max-width:520px){#cws{right:0;bottom:0;width:100%;height:100%;border-radius:0;border:0}#cws-btn{right:14px;bottom:14px}.cws-full-btn{visibility:hidden}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
-  var bubble = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6.1-.2 1.4-.9 2.7-1.9 3.6 2 0 3.9-.7 5.3-1.8.9.2 2 .3 3.2.3 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>';
+  var ICON_X = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var ICON_FULL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
+  var ICON_SMALL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7"/></svg>';
+  var TICK2 = '<svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6.5l3.5 3.5L12 2.5M8 9.5l.5.5L16 2.5"/></svg>';
+
   var btn = document.createElement('button');
   btn.id = 'cws-btn'; btn.type = 'button';
   btn.setAttribute('aria-controls', 'cws'); btn.setAttribute('aria-expanded', 'false');
-  btn.innerHTML = bubble + '<span>Chat with Sameer</span>';
+  btn.innerHTML = '<img src="' + PHOTO + '" alt="" width="38" height="38"><span>Chat with Sameer</span>';
 
   var box = document.createElement('section');
   box.id = 'cws'; box.hidden = true; box.setAttribute('aria-label', 'Chat with Sameer');
   box.innerHTML =
-    '<div class="cws-top"><span class="cws-av" aria-hidden="true">S</span><div class="cws-who"><b>Sameer</b><small>Answers from my public notes. Can be wrong.</small></div><button class="cws-x" type="button" aria-label="Close chat">&times;</button></div>' +
+    '<div class="cws-top"><button class="cws-ic cws-x" type="button" aria-label="Close chat">' + ICON_X + '</button>' +
+    '<div class="cws-id"><img src="' + PHOTO + '" alt="" width="52" height="52"><b>Sameer</b></div>' +
+    '<button class="cws-ic cws-full-btn" type="button" aria-label="Full screen">' + ICON_FULL + '</button></div>' +
     '<div class="cws-log" aria-live="polite"></div>' +
     '<form class="cws-form"><label class="sr-only" for="cws-q">Message</label><textarea id="cws-q" rows="1" maxlength="500" placeholder="Message"></textarea>' +
-    '<button class="cws-send" type="submit" aria-label="Send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>';
+    '<button class="cws-send" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>';
 
   document.body.appendChild(btn); document.body.appendChild(box);
 
   var log = box.querySelector('.cws-log'), form = box.querySelector('form'),
-      input = box.querySelector('textarea'), send = box.querySelector('.cws-send');
-  var history = [], busy = false;
+      input = box.querySelector('textarea'), send = box.querySelector('.cws-send'),
+      fullBtn = box.querySelector('.cws-full-btn');
+  var history = [], busy = false, LIMIT = 25;
+  function used() { try { return +sessionStorage.getItem('cws-n') || 0; } catch (e) { return 0; } }
+  function bump() { try { sessionStorage.setItem('cws-n', used() + 1); } catch (e) {} }
+  function lockIfDone() {
+    if (used() < LIMIT) return false;
+    input.disabled = true; send.disabled = true; input.placeholder = 'Chat limit reached';
+    return true;
+  }
 
-  function open() { box.hidden = false; btn.setAttribute('aria-expanded', 'true'); input.focus(); }
-  function close() { box.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+  function setFull(on) {
+    box.classList.toggle('cws-full', on);
+    fullBtn.innerHTML = on ? ICON_SMALL : ICON_FULL;
+    fullBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+  }
+  function open() { box.hidden = false; btn.setAttribute('aria-expanded', 'true'); if (!lockIfDone()) input.focus(); }
+  function close() { box.hidden = true; setFull(false); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
   btn.addEventListener('click', open);
   box.querySelector('.cws-x').addEventListener('click', close);
+  fullBtn.addEventListener('click', function () { setFull(!box.classList.contains('cws-full')); scroll(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
 
+  function scroll() { log.scrollTop = log.scrollHeight; }
   function add(role, text) {
     var m = document.createElement('div');
     m.className = 'cws-m cws-' + role;
     String(text).split(/\n\s*\n/).forEach(function (para) {
       var p = document.createElement('p'); p.textContent = para.trim(); m.appendChild(p);
     });
-    log.appendChild(m); log.scrollTop = log.scrollHeight;
+    log.appendChild(m); scroll();
     return m;
   }
-  function grow() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 110) + 'px'; }
+  function status(el, state) {
+    // grey double tick = sent; blue double tick = read (reply arrived); red ! = not delivered
+    el.className = 'cws-tk' + (state === 'read' ? ' cws-read' : state === 'fail' ? ' cws-fail' : '');
+    el.innerHTML = state === 'fail' ? '<b aria-hidden="true">!</b>' : TICK2;
+    el.setAttribute('aria-label', state === 'read' ? 'Read' : state === 'fail' ? 'Not delivered' : 'Sent');
+  }
+  function grow() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; }
 
   function ask(q) {
     q = q.trim();
-    if (!q || busy) return;
+    if (!q || busy || lockIfDone()) return;
+    bump();
     busy = true; send.disabled = true;
-    add('you', q);
+    var bub = add('you', q);
+    var st = document.createElement('span'); bub.lastChild.appendChild(st); status(st, 'sent');
     input.value = ''; grow();
-    var dots = document.createElement('div');
-    dots.className = 'cws-m cws-me cws-dots'; dots.innerHTML = '<i></i><i></i><i></i>';
-    dots.setAttribute('aria-label', 'Sameer is typing');
-    log.appendChild(dots); log.scrollTop = log.scrollHeight;
+    var dots = null, slow = null, done = false;
+    var tTyping = setTimeout(function () {
+      if (done) return;
+      dots = document.createElement('div');
+      dots.className = 'cws-m cws-me cws-dots'; dots.innerHTML = '<i></i><i></i><i></i>';
+      dots.setAttribute('aria-label', 'Sameer is typing');
+      log.appendChild(dots); scroll();
+    }, 2000);
+    var tSlow = setTimeout(function () {
+      if (done) return;
+      slow = document.createElement('div'); slow.className = 'cws-slow';
+      slow.textContent = 'Still typing, give me a few more seconds...';
+      log.appendChild(slow); scroll();
+    }, 12000);
+    function finish() {
+      done = true; clearTimeout(tTyping); clearTimeout(tSlow);
+      if (dots) dots.remove(); if (slow) slow.remove();
+    }
     fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ question: q, history: history.slice(-4) }) })
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        dots.remove();
+        finish(); status(st, 'read');
         add('me', d.answer || d.error || 'Something went wrong. Try again.');
         if (d.answer && !d.limited) history.push({ role: 'user', content: q }, { role: 'assistant', content: d.answer });
       })
-      .catch(function () { dots.remove(); add('me', 'Chat is down for a bit. Try again later.'); })
-      .then(function () { busy = false; send.disabled = false; input.focus(); });
+      .catch(function () { finish(); status(st, 'fail'); var er = document.createElement('div'); er.className = 'cws-err'; er.textContent = 'Not delivered. Try again.'; log.appendChild(er); scroll(); })
+      .then(function () {
+        busy = false; send.disabled = false;
+        if (used() >= LIMIT) { add('me', "That's 25 questions for this chat, thanks for talking. If you want more, email me at samsm@outlook.in or find me on LinkedIn."); lockIfDone(); }
+        else input.focus();
+      });
   }
 
   form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });

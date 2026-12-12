@@ -70,7 +70,14 @@
       }
     ],
     "featured": true,
-    "tile_text": "I turned my vehicle-finance experience into a working loan-review demo. It checks documents and lending rules, explains why, and leaves the final call with a credit officer."
+    "tile_text": "I turned my vehicle-finance experience into a working loan-review demo. It checks documents and lending rules, explains why, and leaves the final call with a credit officer.",
+    "repo": "https://github.com/cercit/CERCIT_autoloan",
+    "try": [
+      {
+        "label": "Run it on your computer (Node.js 20+). Add your own Supabase URL and anon key to .env.",
+        "code": "git clone https://github.com/cercit/CERCIT_autoloan.git\ncd CERCIT_autoloan\nnpm install\ncp .env.example .env\nnpm run dev"
+      }
+    ]
   },
   {
     "slug": "finstack",
@@ -83,13 +90,19 @@
     "image": "finstack.jpg",
     "alt": "DealerFinance loan journey, step 3: price, on-road cost, loan value and exchange value, with invented test values",
     "external": "https://samsm.vercel.app/finstack/",
-    "links": [],
+    "links": [
+      {
+        "label": "Code on GitHub",
+        "url": "https://github.com/cercit/finstack"
+      }
+    ],
     "facts": [],
     "intro": "",
     "sections": [],
     "featured": false,
     "tile_text": "In a five-day fintech cohort I planned, built and live-tested a dealer loan journey on a no-code lending platform. At the demo two cases hit dead ends, so I fixed both.",
-    "tile_title": "FinStack cohort"
+    "tile_title": "FinStack cohort",
+    "repo": "https://github.com/cercit/finstack"
   },
   {
     "slug": "ownly-together",
@@ -102,12 +115,18 @@
     "image": "ownly-together.jpg",
     "alt": "Ownly Together case study: order together, pay your share, no more chasing, with the live prototype's order confirmation and map",
     "external": "https://samsm.vercel.app/ownly-together/",
-    "links": [],
+    "links": [
+      {
+        "label": "Code on GitHub",
+        "url": "https://github.com/cercit/ownly-together"
+      }
+    ],
     "facts": [],
     "intro": "",
     "sections": [],
     "featured": true,
-    "tile_text": "A group-ordering concept for Rapido's zero-commission food app. One link brings the group in, each person pays only their share, and I took it to a live, tested prototype."
+    "tile_text": "A group-ordering concept for Rapido's zero-commission food app. One link brings the group in, each person pays only their share, and I took it to a live, tested prototype.",
+    "repo": "https://github.com/cercit/ownly-together"
   },
   {
     "slug": "gtavi",
@@ -120,26 +139,37 @@
     "image": "gtavi.jpg",
     "alt": "9 Rockstar products: the series home page, with the GTA VI artwork and the countdown to launch",
     "external": "https://samsm.vercel.app/GTAVI/",
-    "links": [],
+    "links": [
+      {
+        "label": "Code on GitHub",
+        "url": "https://github.com/cercit/GTAVI"
+      }
+    ],
     "facts": [],
     "intro": "",
     "sections": [],
     "featured": true,
     "tile_title": "9 Rockstar products",
-    "tile_text": "A countdown to GTA VI: one Rockstar product a day, broken down as a product manager would, each with its own design and one PM concept."
+    "tile_text": "A countdown to GTA VI: one Rockstar product a day, broken down as a product manager would, each with its own design and one PM concept.",
+    "repo": "https://github.com/cercit/GTAVI"
   },
   {
     "slug": "my-money",
     "title": "My Money",
     "category": "product",
-    "status": "Private beta",
+    "status": "Open source",
     "kicker": "A passbook that explains itself",
-    "summary": "My own money app. Every morning it reads my bank statements, card alerts and payslips from email, gives each payment a reason in a passbook, and tells me at 6 AM when I break one of my own rules. I am now packaging it so other people can install it.",
+    "summary": "My own money app. Every morning it reads my bank statements, card alerts and payslips from email, gives each payment a reason in a passbook, and tells me at 6 AM when I break one of my own rules. The code is now public, so anyone can install it.",
     "role": "I designed it and built it with Claude Code: the email pipeline, the spending rules, the locked phone page, the daily schedule and the installable skill. AI tools helped write and test the code.",
     "image": "my-money.jpg",
     "alt": "My Money demo screens with a made-up person, Lucia: a 6 AM recap flagging a broken food-delivery rule, and her net worth",
     "external": "",
-    "links": [],
+    "links": [
+      {
+        "label": "Code on GitHub",
+        "url": "https://github.com/cercit/my-money-skill"
+      }
+    ],
     "facts": [
       {
         "label": "Runs",
@@ -185,12 +215,27 @@
         "title": "Packaging it for other people",
         "paragraphs": [
           "Setup is an interview, not a form: it asks what you want from the app and switches features on or off to match. Three made-up test people run through the full new-user path, and their budgets have to match to the rupee.",
-          "It installs as a skill for Claude Code, Codex and Antigravity on Windows and Mac. The code stays private while the first tester tries it."
+          "It installs as a skill for Claude Code, Codex and Antigravity on Windows and Mac. The code is public on GitHub under the MIT licence, so anyone can install it and try the demo."
         ]
       }
     ],
     "featured": true,
-    "tile_text": "My own money app. It reads my statements and alerts from email every morning, gives each payment a reason and flags the rules I break, without me typing an expense."
+    "tile_text": "My own money app. It reads my statements and alerts from email every morning, gives each payment a reason and flags the rules I break, without me typing an expense.",
+    "repo": "https://github.com/cercit/my-money-skill",
+    "try": [
+      {
+        "label": "Windows (PowerShell). Needs Python 3, GitHub CLI and one of Claude Code, Codex or Antigravity.",
+        "code": "gh repo clone cercit/my-money-skill \"$HOME\\my-money\"; python \"$HOME\\my-money\\scripts\\setup.py\""
+      },
+      {
+        "label": "Mac (Terminal)",
+        "code": "gh repo clone cercit/my-money-skill ~/my-money && python3 ~/my-money/scripts/setup.py"
+      },
+      {
+        "label": "Then, in Claude Code: see the demo first, or start your own setup interview",
+        "code": "/money demo\n/money setup"
+      }
+    ]
   },
   {
     "slug": "upi-recovery",
@@ -266,7 +311,14 @@
       }
     ],
     "featured": true,
-    "tile_text": "After a wrong UPI payment, the sender needs a clear way to act. I designed a recovery request on the receipt, a return flow for the recipient and a status tracker."
+    "tile_text": "After a wrong UPI payment, the sender needs a clear way to act. I designed a recovery request on the receipt, a return flow for the recipient and a status tracker.",
+    "repo": "https://github.com/cercit/upi-wrong-payment-recovery",
+    "try": [
+      {
+        "label": "Run the prototype (Node.js 20+)",
+        "code": "git clone https://github.com/cercit/upi-wrong-payment-recovery.git\ncd upi-wrong-payment-recovery\nnpm install\nnpm run dev"
+      }
+    ]
   },
   {
     "slug": "hiremate",
@@ -347,7 +399,14 @@
       }
     ],
     "featured": true,
-    "tile_text": "A mock-interview concept for freshers and career switchers going into banking jobs. I made role-specific questions, a small survey, a clickable prototype and a launch plan."
+    "tile_text": "A mock-interview concept for freshers and career switchers going into banking jobs. I made role-specific questions, a small survey, a clickable prototype and a launch plan.",
+    "repo": "https://github.com/cercit/hiremate-survey",
+    "try": [
+      {
+        "label": "Static site: clone and serve it, then open http://localhost:8000",
+        "code": "git clone https://github.com/cercit/hiremate-survey.git\ncd hiremate-survey\npython -m http.server 8000"
+      }
+    ]
   },
   {
     "slug": "pagefit",
@@ -409,7 +468,18 @@
         ]
       }
     ],
-    "featured": false
+    "featured": false,
+    "repo": "https://github.com/cercit/pagefit",
+    "try": [
+      {
+        "label": "Install and turn a markdown file into a well-filled PDF",
+        "code": "git clone https://github.com/cercit/pagefit.git\ncd pagefit\npython -m pip install typst pymupdf\npython src/pagefit/render.py notes.md -o notes.pdf --title \"My notes\""
+      },
+      {
+        "label": "Optional: print a web page instead",
+        "code": "python -m playwright install chromium\npython src/pagefit/web.py https://example.com -o out.pdf --selector main"
+      }
+    ]
   },
   {
     "slug": "samsmind",
@@ -477,7 +547,14 @@
         ]
       }
     ],
-    "featured": false
+    "featured": false,
+    "repo": "https://github.com/cercit/samsmind",
+    "try": [
+      {
+        "label": "Static site: clone and serve it, then open http://localhost:8000",
+        "code": "git clone https://github.com/cercit/samsmind.git\ncd samsmind\npython -m http.server 8000"
+      }
+    ]
   },
   {
     "slug": "coins",
@@ -546,7 +623,14 @@
       }
     ],
     "featured": false,
-    "tile_text": "My coin collection as an interactive catalogue. A map and flag grid lead to each country, then its issuers and coins, with notes where my coin differs from the catalogue."
+    "tile_text": "My coin collection as an interactive catalogue. A map and flag grid lead to each country, then its issuers and coins, with notes where my coin differs from the catalogue.",
+    "repo": "https://github.com/cercit/coins",
+    "try": [
+      {
+        "label": "Run the site, then open http://localhost:4321",
+        "code": "git clone https://github.com/cercit/coins.git\ncd coins\nnpm install\nnpm run serve"
+      }
+    ]
   },
   {
     "slug": "wpl",
@@ -621,7 +705,13 @@
         ]
       }
     ],
-    "featured": false
+    "featured": false,
+    "try": [
+      {
+        "label": "Download the dataset with the Kaggle CLI (needs a free Kaggle API token)",
+        "code": "pip install kaggle\nkaggle datasets download cercit/womens-premier-league-complete-dataset-20232026 --unzip"
+      }
+    ]
   },
   {
     "slug": "iitr",
@@ -635,11 +725,17 @@
     "image_dark": "iitr-dark.jpg",
     "alt": "Course tracker home page: Learning product management, in public, with the module timeline",
     "external": "https://samsm.vercel.app/IITR/",
-    "links": [],
+    "links": [
+      {
+        "label": "Code on GitHub",
+        "url": "https://github.com/cercit/IITR"
+      }
+    ],
     "facts": [],
     "intro": "",
     "sections": [],
-    "featured": false
+    "featured": false,
+    "repo": "https://github.com/cercit/IITR"
   },
   {
     "slug": "pm-portfolio",
@@ -710,6 +806,13 @@
         ]
       }
     ],
-    "featured": false
+    "featured": false,
+    "repo": "https://github.com/cercit/IITR",
+    "try": [
+      {
+        "label": "Static site: clone and serve it, then open http://localhost:8000",
+        "code": "git clone https://github.com/cercit/IITR.git\ncd IITR\npython -m http.server 8000"
+      }
+    ]
   }
 ]

@@ -37,6 +37,7 @@
     '.cws-you{align-self:flex-end;background:#0b5cad;color:#fff;border-bottom-right-radius:6px}' +
     '.cws-tk{display:inline-flex;vertical-align:-1px;margin-left:8px;color:rgba(255,255,255,.55)}.cws-tk.cws-read{color:#7fd4ff}.cws-tk.cws-fail{color:#ff8a80}' +
     '.cws-err{align-self:flex-end;font-size:12px;color:#ff6b60;padding:2px 4px 0}' +
+    '.cws-links{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 4px}.cws-link{font:inherit;font-size:13px;color:var(--cws-ink);background:var(--cws-glass);border-radius:14px;padding:5px 11px;text-decoration:none}.cws-link:hover{filter:brightness(1.25)}' +
     '.cws-me{align-self:flex-start;background:var(--cws-them);color:var(--cws-ink);border-bottom-left-radius:6px}' +
     '.cws-you+.cws-me,.cws-me+.cws-you,.cws-err+.cws-you{margin-top:10px}' +
     '.cws-dots{display:flex;gap:5px;padding:14px 16px}.cws-dots i{width:8px;height:8px;border-radius:50%;background:var(--cws-muted);animation:cws-b 1.2s infinite}.cws-dots i:nth-child(2){animation-delay:.15s}.cws-dots i:nth-child(3){animation-delay:.3s}' +
@@ -128,6 +129,20 @@
     log.appendChild(m); scroll();
     return m;
   }
+  function addLinks(links) {
+    var ok = (links || []).filter(function (l) {
+      return l && typeof l.url === 'string' && /^https:\/\/(samsm\.vercel\.app|github\.com\/cercit)(\/|$|#)/.test(l.url);
+    }).slice(0, 3);
+    if (!ok.length) return;
+    var row = document.createElement('div'); row.className = 'cws-links';
+    ok.forEach(function (l) {
+      var a = document.createElement('a');
+      a.className = 'cws-link'; a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.textContent = 'Open ' + String(l.label || 'page') + ' \u2192';
+      row.appendChild(a);
+    });
+    log.appendChild(row); scroll();
+  }
   function status(el, state) {
     // grey double tick = sent; blue double tick = read (reply arrived); red ! = not delivered
     el.className = 'cws-tk' + (state === 'read' ? ' cws-read' : state === 'fail' ? ' cws-fail' : '');
@@ -211,6 +226,7 @@
 
     post({ question: q, history: history.slice(-4) }, function (d) {
       reply(d.answer || d.error || 'Something went wrong. Try again.');
+      if (d.links) addLinks(d.links);
       if (d.request) pending = { stage: 'reason', req: d.request, message: q };
       else if (d.answer && !d.limited) history.push({ role: 'user', content: q }, { role: 'assistant', content: d.answer });
     });

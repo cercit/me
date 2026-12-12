@@ -46,6 +46,10 @@ SUBSITE_URLS = [
     'samsmind/', 'resume-rag/', 'upi-wrong-payment-recovery/',
     'ownly.food/', 'ownly-together/', 'hiremate-survey/',
 ]
+# Static pages built on the sub-sites (Pack C: IITR class notes, coins countries, SamsMind notes), one path per line
+_extra = Path(__file__).with_name('subsite-urls.txt')
+if _extra.exists():
+    SUBSITE_URLS += [u.strip() for u in _extra.read_text(encoding='utf-8').splitlines() if u.strip() and u.strip() not in SUBSITE_URLS]
 
 def page(title, desc, body, active='', prefix='', base='', path=None):
     canon = ''

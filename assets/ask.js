@@ -92,6 +92,11 @@
   var history = [], busy = false, LIMIT = 25;
   function used() { try { return +sessionStorage.getItem('cws-n') || 0; } catch (e) { return 0; } }
   function bump() { try { sessionStorage.setItem('cws-n', used() + 1); } catch (e) {} }
+  // Chat-window id: the server counts 25 per window with it, so clearing the counter above doesn't reset the cap.
+  function sid() {
+    try { var v = sessionStorage.getItem('cws-sid'); if (!v) { v = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); sessionStorage.setItem('cws-sid', v); } return v; }
+    catch (e) { return ''; }
+  }
   function lockIfDone() {
     if (used() < LIMIT) return false;
     input.disabled = true; send.disabled = true; input.placeholder = 'Chat limit reached';
@@ -170,6 +175,7 @@
     function later(text) { setTimeout(function () { reply(text); release(); }, 900); }
     function post(payload, onData) {
       bump();
+      var id = sid(); if (id) payload.session = id;
       fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
         .then(function (r) { return r.json(); })
         .then(function (d) { onData(d); })

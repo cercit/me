@@ -129,6 +129,70 @@
     "tile_text": "A countdown to GTA VI: one Rockstar product a day, broken down as a product manager would, each with its own design and one PM concept."
   },
   {
+    "slug": "my-money",
+    "title": "My Money",
+    "category": "product",
+    "status": "Private beta",
+    "kicker": "A passbook that explains itself",
+    "summary": "My own money app. Every morning it reads my bank statements, card alerts and payslips from email, gives each payment a reason in a passbook, and tells me at 6 AM when I break one of my own rules. I am now packaging it so other people can install it.",
+    "role": "I designed it and built it with Claude Code: the email pipeline, the spending rules, the locked phone page, the daily schedule and the installable skill. AI tools helped write and test the code.",
+    "image": "my-money.jpg",
+    "alt": "My Money demo screens with a made-up person, Lucia: a 6 AM recap flagging a broken food-delivery rule, and her net worth",
+    "external": "",
+    "links": [],
+    "facts": [
+      {
+        "label": "Runs",
+        "value": "Every morning, 5:45 and 6:00"
+      },
+      {
+        "label": "Data",
+        "value": "Stays on my laptop"
+      },
+      {
+        "label": "Tests",
+        "value": "99 passing"
+      },
+      {
+        "label": "Installs in",
+        "value": "Claude Code, Codex, Antigravity"
+      }
+    ],
+    "intro": "Bank apps list transactions. They don't say why the money went, whether it broke a rule I set, or what is due next week. My Money fills that gap from the emails I already get, without me typing a single expense.",
+    "sections": [
+      {
+        "title": "How a morning works",
+        "paragraphs": [
+          "At 5:45 it opens my email read-only and collects new bank statements, card alerts, payslips and fund-house mails, including password-locked PDFs.",
+          "At 6:00 it tags every payment with a reason, updates the passbook, checks the passbook balance against the bank's own figure and sends a short recap to my phone. If the two balances differ, it shows the gap instead of hiding it."
+        ]
+      },
+      {
+        "title": "What it keeps track of",
+        "paragraphs": [
+          "Monthly budget and weekly allowance, my own spending rules, bills and their due dates, loans and EMIs, savings goals, credit score, mutual fund SIPs and net worth.",
+          "A refund is matched to the purchase it reverses, so it is not counted as income or as spending."
+        ]
+      },
+      {
+        "title": "Keeping it private",
+        "paragraphs": [
+          "Everything runs on my laptop. The app only reads email, never sends it. The phone page is locked, and statement passwords are typed by me, never stored in a file.",
+          "The screens on this page use a made-up person, Lucia, with demo numbers. None of my own figures are shown."
+        ]
+      },
+      {
+        "title": "Packaging it for other people",
+        "paragraphs": [
+          "Setup is an interview, not a form: it asks what you want from the app and switches features on or off to match. Three made-up test people run through the full new-user path, and their budgets have to match to the rupee.",
+          "It installs as a skill for Claude Code, Codex and Antigravity on Windows and Mac. The code stays private while the first tester tries it."
+        ]
+      }
+    ],
+    "featured": true,
+    "tile_text": "My own money app. It reads my statements and alerts from email every morning, gives each payment a reason and flags the rules I break, without me typing an expense."
+  },
+  {
     "slug": "upi-recovery",
     "title": "Wrong UPI payment recovery",
     "category": "product",

@@ -37,7 +37,7 @@
     '.cws-you{align-self:flex-end;background:#0b5cad;color:#fff;border-bottom-right-radius:6px}' +
     '.cws-tk{display:inline-flex;vertical-align:-1px;margin-left:8px;color:rgba(255,255,255,.55)}.cws-tk.cws-read{color:#7fd4ff}.cws-tk.cws-fail{color:#ff8a80}' +
     '.cws-err{align-self:flex-end;font-size:12px;color:#ff6b60;padding:2px 4px 0}' +
-    '.cws-links{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 4px}.cws-link{font:inherit;font-size:13px;color:var(--cws-ink);background:var(--cws-glass);border-radius:14px;padding:5px 11px;text-decoration:none}.cws-link:hover{filter:brightness(1.25)}' +
+    '.cws-links{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 4px}.cws-link{font:inherit;font-size:13px;color:var(--cws-ink);background:var(--cws-glass);border-radius:14px;padding:5px 11px;text-decoration:none}.cws-link:hover{filter:brightness(1.25)}.cws-inl{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}' +
     '.cws-me{align-self:flex-start;background:var(--cws-them);color:var(--cws-ink);border-bottom-left-radius:6px}' +
     '.cws-you+.cws-me,.cws-me+.cws-you,.cws-err+.cws-you{margin-top:10px}' +
     '.cws-dots{display:flex;gap:5px;padding:14px 16px}.cws-dots i{width:8px;height:8px;border-radius:50%;background:var(--cws-muted);animation:cws-b 1.2s infinite}.cws-dots i:nth-child(2){animation-delay:.15s}.cws-dots i:nth-child(3){animation-delay:.3s}' +
@@ -124,10 +124,26 @@
     var m = document.createElement('div');
     m.className = 'cws-m cws-' + role;
     String(text).split(/\n\s*\n/).forEach(function (para) {
-      var p = document.createElement('p'); p.textContent = para.trim(); m.appendChild(p);
+      var p = document.createElement('p');
+      if (role === 'me') linkify(p, para.trim()); else p.textContent = para.trim();
+      m.appendChild(p);
     });
     log.appendChild(m); scroll();
     return m;
+  }
+  // Only my own site and my GitHub become links, shown as a short word, never the full address.
+  function linkify(p, t) {
+    var re = /(https?:\/\/)?(samsm\.vercel\.app|github\.com\/cercit)([\/#][^\s,;)]*)?/g, last = 0, mt;
+    while ((mt = re.exec(t))) {
+      var raw = mt[0].replace(/[.!?:]+$/, '');
+      p.appendChild(document.createTextNode(t.slice(last, mt.index)));
+      var a = document.createElement('a');
+      a.className = 'cws-inl'; a.href = 'https://' + raw.replace(/^https?:\/\//, ''); a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.textContent = /github\.com/.test(raw) ? 'GitHub' : 'click here';
+      p.appendChild(a);
+      last = mt.index + raw.length; re.lastIndex = last;
+    }
+    p.appendChild(document.createTextNode(t.slice(last)));
   }
   function addLinks(links) {
     var ok = (links || []).filter(function (l) {

@@ -141,7 +141,7 @@
       p.appendChild(document.createTextNode(t.slice(last, mt.index)));
       var a = document.createElement('a');
       a.className = 'cws-inl'; a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      a.textContent = host === 'samsm.vercel.app' ? 'click here' : host === 'github.com' ? 'GitHub' : host;
+      a.textContent = host === 'samsm.vercel.app' ? (/^\/?$/.test(new URL(url).pathname) ? 'my site' : 'click here') : host === 'github.com' ? 'GitHub' : host;
       p.appendChild(a);
       last = mt.index + raw.length; re.lastIndex = last;
     }

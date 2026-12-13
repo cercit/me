@@ -131,15 +131,17 @@
     log.appendChild(m); scroll();
     return m;
   }
-  // Only my own site and my GitHub become links, shown as a short word, never the full address.
+  // Any web address in an answer becomes a short link, never the full address: my site = "click here",
+  // GitHub = "GitHub", anything else = its site name. Only http(s), so nothing else can be run from a link.
   function linkify(p, t) {
-    var re = /(https?:\/\/)?(samsm\.vercel\.app|github\.com\/cercit)([\/#][^\s,;)]*)?/g, last = 0, mt;
+    var re = /(https?:\/\/[^\s<>"'`)\]]+|(?:samsm\.vercel\.app|github\.com\/cercit|cercit\.github\.io)(?:[\/#][^\s,;)<>"'`\]]*)?)/g, last = 0, mt;
     while ((mt = re.exec(t))) {
-      var raw = mt[0].replace(/[.!?:]+$/, '');
+      var raw = mt[0].replace(/[.,;:!?]+$/, ''), url = /^https?:\/\//.test(raw) ? raw : 'https://' + raw, host;
+      try { host = new URL(url).hostname.replace(/^www\./, ''); } catch (e) { continue; }
       p.appendChild(document.createTextNode(t.slice(last, mt.index)));
       var a = document.createElement('a');
-      a.className = 'cws-inl'; a.href = 'https://' + raw.replace(/^https?:\/\//, ''); a.target = '_blank'; a.rel = 'noopener noreferrer';
-      a.textContent = /github\.com/.test(raw) ? 'GitHub' : 'click here';
+      a.className = 'cws-inl'; a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.textContent = host === 'samsm.vercel.app' ? 'click here' : host === 'github.com' ? 'GitHub' : host;
       p.appendChild(a);
       last = mt.index + raw.length; re.lastIndex = last;
     }

@@ -72,6 +72,11 @@
       "permanent": true
     },
     {
+      "source": "/samsmind/:path*/",
+      "destination": "/projects/samsmind.html",
+      "permanent": true
+    },
+    {
       "source": "/samsmind/:path*",
       "destination": "/projects/samsmind.html",
       "permanent": true

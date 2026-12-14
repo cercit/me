@@ -40,9 +40,8 @@
     '.cws-links{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 4px}.cws-link{font:inherit;font-size:13px;color:var(--cws-ink);background:var(--cws-glass);border-radius:14px;padding:5px 11px;text-decoration:none}.cws-link:hover{filter:brightness(1.25)}.cws-inl{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}' +
     '.cws-me{align-self:flex-start;background:var(--cws-them);color:var(--cws-ink);border-bottom-left-radius:6px}' +
     '.cws-you+.cws-me,.cws-me+.cws-you,.cws-err+.cws-you{margin-top:10px}' +
-    '.cws-dots{display:flex;gap:5px;padding:14px 16px}.cws-dots i{width:8px;height:8px;border-radius:50%;background:var(--cws-muted);animation:cws-b 1.2s infinite}.cws-dots i:nth-child(2){animation-delay:.15s}.cws-dots i:nth-child(3){animation-delay:.3s}' +
+    '.cws-dots{display:flex;align-items:center;gap:5px;padding:12px 16px;min-height:20px}.cws-dots span{font-size:15px;color:var(--cws-muted);animation:cws-in .35s ease-out}.cws-dots span:not(:empty){margin-left:6px}@keyframes cws-in{from{opacity:0;transform:translateY(4px)}}.cws-dots i{width:8px;height:8px;border-radius:50%;background:var(--cws-muted);animation:cws-b 1.2s infinite}.cws-dots i:nth-child(2){animation-delay:.15s}.cws-dots i:nth-child(3){animation-delay:.3s}' +
     '@keyframes cws-b{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}' +
-    '.cws-slow{align-self:flex-start;font-size:13px;color:var(--cws-muted);padding:4px 6px 0}' +
     '.cws-form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px 14px;border-top:1px solid var(--cws-line);box-sizing:border-box}' +
     '.cws-form textarea{flex:1;resize:none;max-height:120px;min-height:40px;padding:9px 16px;border:1px solid var(--cws-line);border-radius:20px;background:var(--cws-field);color:var(--cws-ink);font-size:17px;line-height:1.35;font-family:inherit;outline:none;overflow:hidden}' +
     '.cws-form textarea:focus{border-color:#0a84ff}' +
@@ -104,12 +103,22 @@
     return true;
   }
 
+  // On a phone the keyboard covers the page instead of shrinking it, so a full-height chat box ends up half
+  // hidden. Keep the box exactly on the part of the screen that is visible.
+  var TOUCH = window.matchMedia('(pointer:coarse)').matches, vv = window.visualViewport;
+  function fit() {
+    var on = vv && TOUCH && !box.hidden && vv.scale < 1.05 && (window.innerWidth <= 520 || box.classList.contains('cws-full'));
+    box.style.top = on ? vv.offsetTop + 'px' : ''; box.style.bottom = on ? 'auto' : ''; box.style.height = on ? vv.height + 'px' : '';
+  }
+  if (vv) { vv.addEventListener('resize', function () { fit(); scroll(); }); vv.addEventListener('scroll', fit); }
+
   function setFull(on) {
     box.classList.toggle('cws-full', on);
     fullBtn.innerHTML = on ? ICON_SMALL : ICON_FULL;
     fullBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+    fit();
   }
-  function open() { box.hidden = false; btn.setAttribute('aria-expanded', 'true'); if (!lockIfDone()) input.focus(); }
+  function open() { box.hidden = false; fit(); btn.setAttribute('aria-expanded', 'true'); if (!lockIfDone()) input.focus(); }
   function close() { card.hidden = true; box.hidden = true; setFull(false); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
   var card = box.querySelector('.cws-card');
   box.querySelector('.cws-id').addEventListener('click', function () { card.hidden = false; card.querySelector('.cws-back').focus(); });
@@ -169,6 +178,16 @@
   }
   function grow() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; }
 
+  // What the typing bubble says while the answer is on its way (usually 10 to 15 seconds), in milliseconds from Send.
+  var WAIT = [
+    [800, 'Reading your question'],
+    [3000, 'Digging through my notes'],
+    [6000, 'Thinking how to put it'],
+    [9500, 'Typing it out'],
+    [13500, 'Checking the links'],
+    [17000, 'Almost done'],
+    [25000, 'Okay, this one made me think. Still here']
+  ];
   var pending = null; // a request in progress: {stage: 'reason'|'email', req: {...}, message, reason}
   var EMAIL = /[^\s@]+@[^\s@]+\.[^\s@]+/;
 
@@ -181,29 +200,31 @@
     var bub = add('you', q);
     var st = document.createElement('span'); bub.lastChild.appendChild(st); status(st, 'sent');
     input.value = ''; grow();
-    var dots = null, slow = null, done = false;
-    var tTyping = setTimeout(function () {
-      if (done) return;
+    if (TOUCH) input.blur(); // close the keyboard so the chat is readable
+    var dots = null, timers = [], done = false;
+    function wait(ms, fn) { timers.push(setTimeout(function () { if (!done) fn(); }, ms)); }
+    wait(local ? 200 : 700, function () {
       dots = document.createElement('div');
-      dots.className = 'cws-m cws-me cws-dots'; dots.innerHTML = '<i></i><i></i><i></i>';
+      dots.className = 'cws-m cws-me cws-dots'; dots.innerHTML = '<i></i><i></i><i></i><span aria-hidden="true"></span>';
       dots.setAttribute('aria-label', 'Sameer is typing');
       log.appendChild(dots); scroll();
-    }, local ? 200 : 2000);
-    var tSlow = setTimeout(function () {
-      if (done) return;
-      slow = document.createElement('div'); slow.className = 'cws-slow';
-      slow.textContent = 'Still typing, give me a few more seconds...';
-      log.appendChild(slow); scroll();
-    }, 12000);
+    });
+    if (!local) WAIT.forEach(function (w) {
+      wait(w[0], function () {
+        var s = dots.querySelector('span'); s.textContent = w[1];
+        s.style.animation = 'none'; void s.offsetWidth; s.style.animation = ''; // replay the fade for each line
+        scroll();
+      });
+    });
     function finish() {
-      done = true; clearTimeout(tTyping); clearTimeout(tSlow);
-      if (dots) dots.remove(); if (slow) slow.remove();
+      done = true; timers.forEach(clearTimeout);
+      if (dots) dots.remove();
     }
     function reply(text) { finish(); status(st, 'read'); add('me', text); }
     function release() {
       busy = false; send.disabled = false;
       if (used() >= LIMIT && !pending) { add('me', "That's 25 questions for this chat, thanks for talking. If you want more, email me at samsm@outlook.in or find me on LinkedIn."); lockIfDone(); }
-      else input.focus();
+      else if (!TOUCH) input.focus();
     }
     function later(text) { setTimeout(function () { reply(text); release(); }, 900); }
     function post(payload, onData) {

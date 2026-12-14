@@ -559,7 +559,7 @@
           "My notes, class notes and public repos are too much for anyone to read. So I put a chat on this site. You ask a question and an AI version of me answers, only from what is already public. Ask to talk to me or for my resume, and it passes the message to me.",
           "A question first goes through a gate that limits use and blanks out phone numbers before anything is saved. The chat then searches my notes by meaning and by keyword, and a free AI model writes the answer from what it found. If that model is busy, a backup takes over.",
           "A last check asks for a rewrite when the answer sounds like AI, and removes any link to my site or GitHub that isn't on my approved list. Most of the product work was here: deciding what the chat must refuse, such as guessed links, private repos and work numbers.",
-          "I test it with 43 fixed questions. On the last full run, 43 of 43 passed. A smaller set of 15 runs every Sunday after my notes are updated.",
+          "I test it with 43 fixed questions. All 43 run against the live chat every Sunday, after my notes are updated, and every link it gives has to open.",
           "It is built with gte-small embeddings, Supabase (pgvector, keyword search and an Edge Function) and free models on OpenRouter. To try it, use the chat button at the bottom right of this page."
         ],
         "video": {

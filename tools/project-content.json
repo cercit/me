@@ -483,84 +483,48 @@
   },
   {
     "slug": "samsmind",
-    "title": "SamsMind",
+    "title": "Ask Sameer",
     "home_tile": {
       "title": "Ask Sameer",
       "text": "A chatbot on this site that answers questions about my work from my own public notes, then gives a button to the right page. It runs on free AI models.",
-      "status": "Live chatbot",
-      "anchor": "#ask-sameer"
+      "status": "Live chatbot"
     },
     "category": "tools",
-    "status": "Live site",
-    "kicker": "A public map of notes from my second brain",
-    "summary": "I built a personal system to capture notes, file them and ask questions of them. A public slice of 47 notes I chose to share is live as a map you can search and read.",
-    "role": "I defined the note workflow, privacy rules and filing areas, chose which notes to share, then reviewed the implementation built with AI tools.",
-    "image": "samsmind.jpg",
-    "image_dark": "samsmind-dark.jpg",
-    "alt": "SamsMind public notes shown as a map of connected dots, coloured by Projects, Areas, Resources and Archives",
+    "status": "Live chatbot",
+    "kicker": "A chatbot on this site that answers questions about my work",
+    "summary": "Ask about my work and get an answer from my 162 public notes, my bio and my project pages, with a button to the right page. It runs on free AI models.",
+    "role": "I decided what the chat can answer, what it must refuse and how it is tested, then reviewed the implementation built with AI tools.",
+    "image": "ask-sameer.jpg",
+    "image_dark": "ask-sameer-dark.jpg",
+    "alt": "The chat window on this site, answering a question about cercit with a button to the cercit project page",
     "links": [
       {
-        "label": "Open the notes map",
-        "url": "https://samsm.vercel.app/samsmind/"
-      },
-      {
-        "label": "View code",
-        "url": "https://github.com/cercit/samsmind"
+        "label": "Watch the 67-second video",
+        "url": "#ask-sameer"
       }
     ],
     "facts": [
       {
-        "label": "Public notes",
-        "value": "47, chosen by me"
+        "label": "Answers from",
+        "value": "162 public notes, my bio and project pages"
       },
       {
-        "label": "Shown as",
-        "value": "A searchable map"
+        "label": "Runs on",
+        "value": "Free AI models"
       },
       {
-        "label": "Private app",
-        "value": "Runs on my laptop"
+        "label": "Tested with",
+        "value": "43 fixed questions, every week"
       }
     ],
-    "intro": "SamsMind brings capture, filing, search and questions into one workflow on my laptop. The public site shows only the notes I approved for sharing.",
+    "intro": "My notes, class notes and public repos are too much for anyone to read. So I put a chat on this site. You ask a question and an AI version of me answers, only from what is already public.",
     "sections": [
       {
-        "title": "Use the areas I already have",
-        "paragraphs": [
-          "A saved note receives an ID and timestamp. The filing step chooses from my existing areas (Projects, Areas, Resources, Archives) instead of creating new categories each time.",
-          "I can find a note through search or a map of connected notes. Both open the same saved material."
-        ]
-      },
-      {
-        "title": "Answer with the source attached",
-        "paragraphs": [
-          "The question feature cites the notes used in its answer. A notes-only setting tells it to say when the answer is missing.",
-          "If an answer includes general knowledge, that part is labelled separately so I can tell it apart from my saved notes."
-        ]
-      },
-      {
-        "title": "Decide where the data goes",
-        "paragraphs": [
-          "Personal notes use local processing. If that route is unavailable, they wait rather than being sent to a cloud model.",
-          "The public site is a separate export of notes I marked shareable. The private collection and the app itself stay on my laptop."
-        ]
-      },
-      {
-        "title": "The public map",
-        "paragraphs": [
-          "Each dot is a note and lines join related notes. You can hover to preview, click to read, or search.",
-          "It is read-only. Capture, sorting and linking run only in the private app."
-        ]
-      },
-      {
         "id": "ask-sameer",
-        "title": "Ask Sameer, the chatbot",
+        "title": "What it does",
         "paragraphs": [
-          "My notes, class notes and public repos are too much for anyone to read. So I put a chat on this site. You ask a question and an AI version of me answers, only from what is already public. Ask to talk to me or for my resume, and it passes the message to me.",
-          "A question first goes through a gate that limits use and blanks out phone numbers before anything is saved. The chat then searches my notes by meaning and by keyword, and a free AI model writes the answer from what it found. If that model is busy, a backup takes over.",
-          "A last check asks for a rewrite when the answer sounds like AI, and removes any link to my site or GitHub that isn't on my approved list. Most of the product work was here: deciding what the chat must refuse, such as guessed links, private repos and work numbers.",
-          "I test it with 43 fixed questions. All 43 run against the live chat every Sunday, after my notes are updated, and every link it gives has to open.",
-          "It is built with gte-small embeddings, Supabase (pgvector, keyword search and an Edge Function) and free models on OpenRouter. To try it, use the chat button at the bottom right of this page."
+          "Ask about a project, a skill or my background, and it answers in my voice with a button to the page that has more. Ask to talk to me or for my resume, and it passes the message to me.",
+          "To try it, use the chat button at the bottom right of this page."
         ],
         "video": {
           "src": "ask-sameer.mp4",
@@ -568,16 +532,34 @@
           "label": "Video: how the Ask Sameer chatbot works",
           "caption": "How Ask Sameer works, in 67 seconds."
         }
+      },
+      {
+        "title": "How an answer is made",
+        "paragraphs": [
+          "A question first goes through a gate that limits use and blanks out phone numbers before anything is saved. The chat then searches my notes by meaning and by keyword, and a free AI model writes the answer from what it found. If that model is busy, a backup takes over.",
+          "It is built with gte-small embeddings, Supabase (pgvector, keyword search and an Edge Function) and free models on OpenRouter."
+        ]
+      },
+      {
+        "title": "What it must refuse",
+        "paragraphs": [
+          "A last check asks for a rewrite when the answer sounds like AI, and removes any link to my site or GitHub that isn't on my approved list. Most of the product work was here: deciding what the chat must refuse, such as guessed links, private repos and work numbers."
+        ]
+      },
+      {
+        "title": "How I test it",
+        "paragraphs": [
+          "I test it with 43 fixed questions. All 43 run against the live chat every Sunday, after my notes are updated, and every link it gives has to open."
+        ]
+      },
+      {
+        "title": "Where it came from",
+        "paragraphs": [
+          "It grew out of SamsMind, a notes app I built for myself, with a public map of 47 notes. In December 2026 I retired the app and the map, and kept the part that runs this chat."
+        ]
       }
     ],
-    "featured": false,
-    "repo": "https://github.com/cercit/samsmind",
-    "try": [
-      {
-        "label": "Static site: clone and serve it, then open http://localhost:8000",
-        "code": "git clone https://github.com/cercit/samsmind.git\ncd samsmind\npython -m http.server 8000"
-      }
-    ]
+    "featured": false
   },
   {
     "slug": "coins",

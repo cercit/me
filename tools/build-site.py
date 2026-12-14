@@ -26,7 +26,7 @@ GTM_BODY = f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=
 PAGES = []
 
 # SEO audit 6 Dec 2026: page titles for project pages (h1 stays p['title'])
-SEO_TITLES = {'my-money': 'My Money: a passbook that explains itself', 'cercit': 'cercit: AI loan-review demo for car loans', 'coins': 'World of Coins: interactive coin catalogue', 'hiremate': 'HireMate: mock-interview concept for banking jobs', 'pagefit': 'pagefit: PDF page-fit tool', 'pm-portfolio': 'PM Portfolio: course deliverables', 'samsmind': 'SamsMind: public notes map', 'upi-recovery': 'Wrong UPI payment recovery project', 'wpl': 'WPL data and analytics on Kaggle'}
+SEO_TITLES = {'my-money': 'My Money: a passbook that explains itself', 'cercit': 'cercit: AI loan-review demo for car loans', 'coins': 'World of Coins: interactive coin catalogue', 'hiremate': 'HireMate: mock-interview concept for banking jobs', 'pagefit': 'pagefit: PDF page-fit tool', 'pm-portfolio': 'PM Portfolio: course deliverables', 'samsmind': 'Ask Sameer: a chatbot that answers about my work', 'upi-recovery': 'Wrong UPI payment recovery project', 'wpl': 'WPL data and analytics on Kaggle'}
 def short_desc(p):
     s = p['summary']
     if len(s) <= 160:
@@ -43,10 +43,10 @@ SUBSITE_URLS = [
     'finstack/learned/', 'finstack/learned/day-1.html', 'finstack/learned/day-2.html', 'finstack/learned/days-3-to-5.html', 'finstack/learned/fintech-apis.html', 'finstack/learned/no-code-platform.html', 'finstack/learned/consent-and-rules.html', 'finstack/learned/learned-to-used.html',
     'finstack/tested/', 'finstack/tested/failures-and-fixes.html', 'finstack/tested/live-demo-lessons.html',
     'coins/', 'coins/india.html', 'coins/china.html', 'coins/timeline.html',
-    'samsmind/', 'resume-rag/', 'upi-wrong-payment-recovery/',
+    'resume-rag/', 'upi-wrong-payment-recovery/',
     'ownly.food/', 'ownly-together/', 'hiremate-survey/',
 ]
-# Static pages built on the sub-sites (Pack C: IITR class notes, coins countries, SamsMind notes), one path per line
+# Static pages built on the sub-sites (Pack C: IITR class notes, coins countries), one path per line
 _extra = Path(__file__).with_name('subsite-urls.txt')
 if _extra.exists():
     SUBSITE_URLS += [u.strip() for u in _extra.read_text(encoding='utf-8').splitlines() if u.strip() and u.strip() not in SUBSITE_URLS]
@@ -84,7 +84,7 @@ def visual(p, prefix='', mode=''):
     if p.get('image'):
         if slug == 'upi-recovery':
             return f'<div class="project-visual visual-upi {mode}"><span class="visual-label">Report a wrong UPI payment</span><img src="{prefix}assets/images/{p["image"]}" alt="{e(p["alt"])}" loading="lazy" width="572" height="1600"><span class="visual-foot">Independent product concept</span></div>'
-        labels = {'cercit': ('cercit / credit review', 'Working demo · synthetic customer data'), 'hiremate': ('hiremate / role-specific practice', 'Strategy and clickable prototype'), 'coins': ('world of coins / collection catalogue', 'The public collection catalogue'), 'samsmind': ('samsmind / public notes', 'Live site · notes I chose to share'), 'finstack': ('dealerfinance / loan journey', 'Cohort project · invented test values'), 'iitr': ('masai classes / course tracker', 'Live site · updated as the course runs'), 'ownly-together': ('ownly together / group ordering', 'Live prototype · concept, not an official Rapido product'), 'gtavi': ('9 rockstar products / gta vi countdown', 'Live series · independent, not a Rockstar site')}
+        labels = {'cercit': ('cercit / credit review', 'Working demo · synthetic customer data'), 'hiremate': ('hiremate / role-specific practice', 'Strategy and clickable prototype'), 'coins': ('world of coins / collection catalogue', 'The public collection catalogue'), 'samsmind': ('samsm.vercel.app / chat', 'Live chatbot · a real answer'), 'finstack': ('dealerfinance / loan journey', 'Cohort project · invented test values'), 'iitr': ('masai classes / course tracker', 'Live site · updated as the course runs'), 'ownly-together': ('ownly together / group ordering', 'Live prototype · concept, not an official Rapido product'), 'gtavi': ('9 rockstar products / gta vi countdown', 'Live series · independent, not a Rockstar site')}
         bar, caption = labels.get(slug, (p['title'], p['status']))
         width, height = {'cercit': (1265, 712), 'hiremate': (1920, 1140), 'coins': (1265, 712), 'samsmind': (1265, 712), 'finstack': (1265, 712), 'iitr': (1265, 712), 'ownly-together': (1265, 712), 'gtavi': (1265, 712)}.get(slug, (1600, 950))
         dark = f'<img class="img-dark" src="{prefix}assets/images/{p["image_dark"]}" alt="{e(p["alt"])}" loading="lazy" width="{width}" height="{height}">' if p.get('image_dark') else ''
@@ -110,7 +110,7 @@ def card(p, number='', feature=False):
 
 # ---- Home, Hallmark redesign (Dec 2026): work first, the career told once, no eyebrows or emoji. Styles in assets/home.css ----
 def h_tile(p, art):
-    h = p.get('home_tile', {})  # home card can differ from the project page (SamsMind shows as Ask Sameer)
+    h = p.get('home_tile', {})  # home card can differ from the project page
     href = p.get('external') or f"projects/{p['slug']}.html{h.get('anchor', '')}"
     return f'''<article class="tile"><a class="tile-link" href="{href}"><div class="tile-art"><img src="assets/tiles/tile-{art}.jpg" alt="" loading="lazy" width="900" height="900"></div><h3>{e(h.get('title') or p.get('tile_title') or p['title'])}</h3><p class="tile-text">{e(h.get('text') or p.get('tile_text') or p['summary'])}</p><p class="tile-meta">{e(h.get('status') or p['status'])}</p></a></article>'''
 ROLES = [

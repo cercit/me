@@ -63,7 +63,17 @@
     },
     {
       "source": "/samsmind",
-      "destination": "/samsmind/",
+      "destination": "/projects/samsmind.html",
+      "permanent": true
+    },
+    {
+      "source": "/samsmind/",
+      "destination": "/projects/samsmind.html",
+      "permanent": true
+    },
+    {
+      "source": "/samsmind/:path*",
+      "destination": "/projects/samsmind.html",
       "permanent": true
     },
     {
@@ -178,18 +188,6 @@
     {
       "source": "/pm-module4-prep/:path*",
       "destination": "https://samsm-pm-module4-prep.vercel.app/:path*"
-    },
-    {
-      "source": "/samsmind/",
-      "destination": "https://samsm-samsmind.vercel.app/"
-    },
-    {
-      "source": "/samsmind/:path*/",
-      "destination": "https://samsm-samsmind.vercel.app/:path*/"
-    },
-    {
-      "source": "/samsmind/:path*",
-      "destination": "https://samsm-samsmind.vercel.app/:path*"
     },
     {
       "source": "/resume-rag/",

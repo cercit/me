@@ -99,11 +99,11 @@
       ]
     },
     {
-      "name": "SamsMind, personal knowledge assistant",
+      "name": "Ask Sameer, AI chatbot on my website",
       "meta": "2026",
-      "url": "https://samsm.vercel.app/samsmind",
+      "url": "https://samsm.vercel.app/projects/samsmind.html",
       "bullets": [
-        "A notes app that answers questions with citations to the source notes. Personal notes are processed only by a model on the device. 47 approved notes are public as a searchable map."
+        "Built a chatbot that answers visitors' questions about my work from 162 public notes, my bio and project pages. It runs on free AI models, with usage limits, blocked private topics and only approved links. 43 fixed questions run against it every week."
       ]
     }
   ],

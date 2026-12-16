@@ -40,8 +40,12 @@
     '.cws-links{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 4px}.cws-link{font:inherit;font-size:13px;color:var(--cws-ink);background:var(--cws-glass);border-radius:14px;padding:5px 11px;text-decoration:none}.cws-link:hover{filter:brightness(1.25)}.cws-inl{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}' +
     '.cws-me{align-self:flex-start;background:var(--cws-them);color:var(--cws-ink);border-bottom-left-radius:6px}' +
     '.cws-you+.cws-me,.cws-me+.cws-you,.cws-err+.cws-you{margin-top:10px}' +
-    '.cws-dots{display:flex;align-items:center;gap:5px;padding:12px 16px;min-height:20px}.cws-dots span{font-size:15px;color:var(--cws-muted);animation:cws-in .35s ease-out}.cws-dots span:not(:empty){margin-left:6px}@keyframes cws-in{from{opacity:0;transform:translateY(4px)}}.cws-dots i{width:8px;height:8px;border-radius:50%;background:var(--cws-muted);animation:cws-b 1.2s infinite}.cws-dots i:nth-child(2){animation-delay:.15s}.cws-dots i:nth-child(3){animation-delay:.3s}' +
+    '.cws-dots{display:flex;align-items:center;gap:5px;padding:12px 16px;min-height:20px}.cws-dots span{font-size:15px;color:var(--cws-muted);white-space:nowrap;animation:cws-in .35s ease-out}.cws-dots span:not(:empty){margin-left:6px}@keyframes cws-in{from{opacity:0;transform:translateY(4px)}}.cws-dots i{width:8px;height:8px;border-radius:50%;background:var(--cws-muted);animation:cws-b 1.2s infinite}.cws-dots i:nth-child(2){animation-delay:.15s}.cws-dots i:nth-child(3){animation-delay:.3s}' +
     '@keyframes cws-b{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}' +
+    '.cws-tools{display:flex;justify-content:center;gap:18px;padding:6px 12px 0;border-top:1px solid var(--cws-line)}.cws-tools[hidden]{display:none}' +
+    '.cws-tools button{font:inherit;font-size:13px;color:var(--cws-muted);background:none;border:0;padding:4px 2px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}.cws-tools button:hover{color:var(--cws-ink)}' +
+    '.cws-tools+.cws-form{border-top:0}' +
+    '.cws-rate{align-self:flex-start;display:flex;gap:8px;margin:2px 0 6px}.cws-rate button{font:inherit;font-size:15px;color:var(--cws-ink);background:var(--cws-glass);border:1px solid var(--cws-line);border-radius:16px;padding:6px 14px;cursor:pointer}.cws-rate button:hover:not(:disabled){filter:brightness(1.25)}.cws-rate button:disabled{opacity:.45;cursor:default}.cws-rate button.cws-on{opacity:1;border-color:#0a84ff}' +
     '.cws-form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px 14px;border-top:1px solid var(--cws-line);box-sizing:border-box}' +
     '.cws-form textarea{flex:1;resize:none;max-height:120px;min-height:40px;padding:9px 16px;border:1px solid var(--cws-line);border-radius:20px;background:var(--cws-field);color:var(--cws-ink);font-size:17px;line-height:1.35;font-family:inherit;outline:none;overflow:hidden}' +
     '.cws-form textarea:focus{border-color:#0a84ff}' +
@@ -63,7 +67,9 @@
     ['GitHub', 'github.com/cercit', 'https://github.com/cercit'],
     ['LinkedIn', 'linkedin.com/in/sameersm', 'https://www.linkedin.com/in/sameersm']
   ];
-  var TICK2 = '<svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6.5l3.5 3.5L12 2.5M8 9.5l.5.5L16 2.5"/></svg>';
+  var ICON_DL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+  var ICON_FB = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9h3zm0 0l4-7c1.5 0 2.5 1 2.2 2.6L12.6 10H19a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/></svg>';
+  var TICK2 ='<svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6.5l3.5 3.5L12 2.5M8 9.5l.5.5L16 2.5"/></svg>';
 
   var btn = document.createElement('button');
   btn.id = 'cws-btn'; btn.type = 'button';
@@ -81,6 +87,7 @@
     '<div class="cws-acts"><a href="mailto:samsm@outlook.in" aria-label="Email">' + ICON_MAIL + '</a><a href="https://www.linkedin.com/in/sameersm" target="_blank" rel="noopener" aria-label="LinkedIn">' + ICON_IN + '</a><a href="https://github.com/cercit" target="_blank" rel="noopener" aria-label="GitHub">' + ICON_GH + '</a><a href="https://samsm.vercel.app" target="_blank" rel="noopener" aria-label="Website">' + ICON_WEB + '</a></div>' +
     '<div class="cws-rows">' + LINKS.map(function (l) { return '<a href="' + l[2] + '"' + (l[2].indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + '><small>' + l[0] + '</small><span>' + l[1] + '</span></a>'; }).join('') + '</div></div>' +
     '<div class="cws-log" aria-live="polite"></div>' +
+    '<div class="cws-tools" hidden><button type="button" class="cws-dl">' + ICON_DL + 'Download chat</button><button type="button" class="cws-fb">' + ICON_FB + 'Give feedback</button></div>' +
     '<form class="cws-form"><label class="sr-only" for="cws-q">Message</label><textarea id="cws-q" rows="1" maxlength="500" placeholder="Message"></textarea>' +
     '<button class="cws-send" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>';
 
@@ -90,6 +97,9 @@
       input = box.querySelector('textarea'), send = box.querySelector('.cws-send'),
       fullBtn = box.querySelector('.cws-full-btn');
   var history = [], busy = false, LIMIT = 25;
+  var tools = box.querySelector('.cws-tools');
+  // Every message with its time, kept only in this browser tab, for "Download chat".
+  var transcript = [], rated = false, fb = null; // fb: {rating} while waiting for the typed feedback
   function used() { try { return +sessionStorage.getItem('cws-n') || 0; } catch (e) { return 0; } }
   function bump() { try { sessionStorage.setItem('cws-n', used() + 1); } catch (e) {} }
   // Chat-window id: the server counts 25 per window with it, so clearing the counter above doesn't reset the cap.
@@ -138,8 +148,44 @@
       m.appendChild(p);
     });
     log.appendChild(m); scroll();
+    transcript.push({ who: role === 'you' ? 'Query' : 'Response', t: new Date(), text: String(text).trim() });
+    tools.hidden = false;
     return m;
   }
+  function stamp(d) {
+    var M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return p(d.getDate()) + ' ' + M[d.getMonth()] + ' ' + d.getFullYear() + ', ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+  // Built in the browser from this tab's messages; nothing is fetched from the server.
+  function download() {
+    var now = new Date(), out = ['Chat with Sameer (samsm.vercel.app)', 'Downloaded <' + stamp(now) + '>', ''];
+    transcript.forEach(function (m) { out.push(m.who + ' <' + stamp(m.t) + '> ' + m.text.replace(/\s*\n\s*/g, ' '), ''); });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([out.join('\r\n')], { type: 'text/plain;charset=utf-8' }));
+    a.download = 'chat-with-sameer-' + stamp(now).replace(/[ ,:]+/g, '-') + '.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  // Feedback: thumbs up or down, then the visitor types a line, which is saved for the real me.
+  function askRating() {
+    if (fb) return;
+    add('me', 'How would you rate this chat?');
+    var row = document.createElement('div'); row.className = 'cws-rate';
+    [['up', '👍 Good'], ['down', '👎 Not good']].forEach(function (r) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = r[1];
+      b.addEventListener('click', function () {
+        row.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+        b.classList.add('cws-on'); rated = true; fb = { rating: r[0] };
+        transcript.push({ who: 'Query', t: new Date(), text: 'Rated: ' + (r[0] === 'up' ? 'thumbs up' : 'thumbs down') });
+        add('me', "Please type your feedback, it'll help me improve. Or say skip.");
+        if (!TOUCH) input.focus();
+      });
+      row.appendChild(b);
+    });
+    log.appendChild(row); scroll();
+  }
+  tools.querySelector('.cws-dl').addEventListener('click', download);
+  tools.querySelector('.cws-fb').addEventListener('click', function () { if (!busy) askRating(); });
   // Any web address in an answer becomes a short link, never the full address: my site = "click here",
   // GitHub = "GitHub", anything else = its site name. Only http(s), so nothing else can be run from a link.
   function linkify(p, t) {
@@ -168,6 +214,8 @@
       a.textContent = 'Open ' + String(l.label || 'page') + ' \u2192';
       row.appendChild(a);
     });
+    var last = transcript[transcript.length - 1];
+    if (last && last.who === 'Response') last.text += ' (Links: ' + ok.map(function (l) { return String(l.label || 'page') + ' ' + l.url; }).join(', ') + ')';
     log.appendChild(row); scroll();
   }
   function status(el, state) {
@@ -178,23 +226,32 @@
   }
   function grow() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; }
 
-  // What the typing bubble says while the answer is on its way (usually 10 to 15 seconds), in milliseconds from Send.
+  // What the typing bubble says while the answer is on its way (often 20 to 50 seconds on the free models),
+  // in milliseconds from Send. Short lines only, so each fits on one line even on a phone.
   var WAIT = [
     [800, 'Reading your question'],
-    [3000, 'Digging through my notes'],
-    [6000, 'Thinking how to put it'],
-    [9500, 'Typing it out'],
-    [13500, 'Checking the links'],
-    [17000, 'Almost done'],
-    [25000, 'Okay, this one made me think. Still here']
+    [3500, 'Searching my notes'],
+    [8000, 'Found a few things'],
+    [13000, 'Thinking it through'],
+    [19000, 'Writing the answer'],
+    [26000, 'Checking the links'],
+    [34000, 'Still writing'],
+    [43000, 'Nearly there'],
+    [53000, 'Taking a bit longer'],
+    [64000, 'Almost done']
   ];
-  var pending = null; // a request in progress: {stage: 'reason'|'email', req: {...}, message, reason}
+  var pending = null; // a request in progress: {stage: 'reason'|'email', req: {...}, message, reason, miss}
   var EMAIL = /[^\s@]+@[^\s@]+\.[^\s@]+/;
+  var CANCEL = /^(no|nope|nah|skip|cancel|stop|never\s?mind|nothing|leave it|not now|no thanks?|forget it)\b/i;
+  var QUESTION = /\?|^(what|how|why|who|whom|where|when|which|tell|show|explain|can|could|do|does|did|is|are|have|has)\b/i;
+  var THANKS = /\b(thanks|thank\s?you|thx|thanku|tq|ty)\b/i;
 
   function ask(q) {
     q = q.trim();
     if (!q || busy) return;
-    var local = pending && (pending.stage === 'reason' || (pending.stage === 'email' && !EMAIL.test(q)));
+    // The email step must never trap a visitor: a real question, or a second miss, drops the request.
+    if (pending && pending.stage === 'email' && !EMAIL.test(q) && !CANCEL.test(q) && (pending.miss || QUESTION.test(q))) pending = null;
+    var local = (fb && CANCEL.test(q)) || (pending && (pending.stage === 'reason' || (pending.stage === 'email' && !EMAIL.test(q))));
     if (!local && lockIfDone()) return;
     busy = true; send.disabled = true;
     var bub = add('you', q);
@@ -249,7 +306,23 @@
         });
     }
 
-    // A request in progress: ask why, then for an email, then send it to the real me.
+    // Typed feedback after a thumbs up/down.
+    if (fb) {
+      var f = fb; fb = null;
+      if (CANCEL.test(q)) {
+        post({ question: '(rating only)', feedback: { rating: f.rating, text: '' } }, function () { reply('No problem. Thanks for rating.'); });
+        return;
+      }
+      return post({ question: q, feedback: { rating: f.rating, text: q } }, function (d) {
+        reply(d.answer || d.error || 'Something went wrong. Try again.');
+      });
+    }
+
+    // A request in progress: ask why, then for an email, then send it to the real me. "No" or "skip" drops it.
+    if (pending && CANCEL.test(q)) {
+      pending = null;
+      return later("No problem, I won't pass it on. Ask me anything else.");
+    }
     if (pending && pending.stage === 'reason') {
       pending.reason = q;
       if (pending.req.contact) return submit();
@@ -258,7 +331,7 @@
     }
     if (pending && pending.stage === 'email') {
       var m = q.match(EMAIL);
-      if (!m) return later("That doesn't look like an email id. Can you check it once?");
+      if (!m) { pending.miss = 1; return later("That doesn't look like an email id. Type it again, or say skip and I'll drop the request."); }
       pending.req.contact = m[0];
       return submit();
     }
@@ -268,6 +341,7 @@
       if (d.links) addLinks(d.links);
       if (d.request) pending = { stage: 'reason', req: d.request, message: q };
       else if (d.answer && !d.limited) history.push({ role: 'user', content: q }, { role: 'assistant', content: d.answer });
+      if (THANKS.test(q) && !rated && !d.request && !d.limited) setTimeout(askRating, 600);
     });
   }
 

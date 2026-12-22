@@ -280,21 +280,18 @@ html,body{overflow-x:clip}
 .about-hero .portrait{width:100%;max-width:400px;justify-self:end;text-align:center}
 .about-hero .portrait figcaption{margin-top:28px;padding:0}
 
-/* A quiet grey coin at the right of the page titles. No lines.
-   --rx and --ry are its centre, --rs its size. */
+/* A quiet grey coin at the right of the page titles. No lines. It is painted in a box that stops at the edge of the
+   screen, so the page never becomes wider than the screen. --cx, --cy: centre, --r: radius. */
 :root{--coin:#1b1e29;--rim:#12141c}
 [data-theme=light]{--coin:#e4e8f0;--rim:#edf0f5}
-.page-intro,.case-hero{position:relative;isolation:isolate}
-.page-intro,.case-hero{clip-path:inset(0 -100vw)}
-.page-intro::before,.case-hero::before{content:"";position:absolute;z-index:-1;left:calc(var(--rx) - var(--rs)/2);top:calc(var(--ry) - var(--rs)/2);width:var(--rs);height:var(--rs);border-radius:50%;background:radial-gradient(closest-side,var(--coin) 0 78%,var(--rim) 78.4% 99.4%,transparent 100%);pointer-events:none}
-.page-intro{--rx:100%;--ry:50%;--rs:290px}
-.case-hero{--rx:100%;--ry:50%;--rs:370px}
+.page-intro,.case-hero{position:relative;isolation:isolate;--cx:calc(100% - 52px);--cy:50%;--r:145px}
+.case-hero{--r:185px}
+.page-intro::before,.case-hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:calc((100% - 100vw)/2);width:min(300px,60vw);background:radial-gradient(circle at var(--cx) var(--cy),var(--coin) 0 calc(var(--r)*.78),var(--rim) calc(var(--r)*.78 + .6px) calc(var(--r) - .6px),transparent var(--r));pointer-events:none}
 @media(max-width:900px){.about-hero .portrait{justify-self:start;max-width:300px}}
-@media(max-width:700px){.page-intro,.case-hero{--ry:0%;--rs:240px}.h-portrait{padding:5px}.h-portrait img{box-shadow:0 0 0 3px var(--canvas),0 0 0 5px var(--green)}}
+@media(max-width:700px){.page-intro,.case-hero{--cx:calc(100% - 20px);--cy:0%;--r:120px}.h-portrait{padding:5px}.h-portrait img{box-shadow:0 0 0 3px var(--canvas),0 0 0 5px var(--green)}}
 
 /* Top bar: away while scrolling down, back while scrolling up (assets/app.js, initTopBar) */
-.enhanced .site-header{position:sticky;top:0;z-index:40;transition:transform .28s ease}
-.enhanced .site-header::before{content:"";position:absolute;z-index:-1;inset:0 -50vw;background:var(--canvas)}
+.enhanced .site-header{position:sticky;top:0;z-index:40;background:var(--canvas);box-shadow:0 0 0 100vmax var(--canvas);clip-path:inset(0 -100vmax);transition:transform .28s ease}
 .enhanced .site-header.is-away{transform:translateY(-102%)}
 @media(min-width:901px){.case-sidebar{transition:top .28s ease}.bar-over-page .case-sidebar{top:120px}}
 @media(prefers-reduced-motion:reduce){.enhanced .site-header,.case-sidebar{transition:none}}

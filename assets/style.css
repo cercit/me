@@ -146,8 +146,6 @@ main .about-image img:hover,main .about-image img.img-reveal{filter:none}
 [data-theme=dark] main .about-image img:hover,[data-theme=dark] main .about-image img.img-reveal{filter:brightness(.82) contrast(1.04)}
 
 /* Contact: one Email me button, address shown once as plain text for anyone without a mail app */
-.email-group{flex-wrap:wrap;gap:16px}
-.email-plain{font-size:15px;color:var(--muted);user-select:all}
 
 /* Home: four equal project cards in a 2x2 grid, one column on phones */
 .secondary-projects.home-grid{grid-template-columns:1fr 1fr;row-gap:56px}
@@ -189,24 +187,28 @@ main .tile img,[data-theme=dark] main .tile img,main .tile img:hover,[data-theme
 .eyebrow{text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)}
 html,body{overflow-x:clip}
 
-/* footer: pitch + email | divider | 2x2 link grid, fine print under one rule */
-.contact-footer .contact-top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:stretch;padding-bottom:56px;border-bottom:1px solid var(--line)}
-.contact-main{display:flex;flex-direction:column;padding-right:64px;border-right:1px solid var(--line)}
-.contact-main h2{margin-top:0}
-.contact-main p{max-width:620px}
-.contact-main .email-group{margin-top:auto;padding-top:36px;gap:28px}
-.contact-main .email-plain{font-size:18px;color:var(--ink)}
-.contact-links{display:grid;grid-template-columns:1fr 1fr;align-content:start;padding-left:64px}
-.contact-links-label{grid-column:1/-1;font-size:16px;color:var(--muted);padding:6px 0 28px}
-.contact-links a{position:relative;padding:22px 0;font-size:24px;font-weight:700;transition:color .2s}
-.contact-links a:nth-of-type(odd)::after{content:"";position:absolute;right:0;top:16px;bottom:16px;width:1px;background:var(--line)}
-.contact-links a:nth-of-type(even){padding-left:40px}
-.contact-links a:nth-of-type(-n+2){border-bottom:1px solid var(--line)}
-.contact-links a:hover{color:var(--green)}
-.contact-links a:active{opacity:.7}
-.contact-footer .footer-fine{padding-top:24px}
-@media(max-width:900px){.contact-main{padding-right:36px}.contact-links{padding-left:36px}.contact-links a{font-size:20px}.contact-links a:nth-of-type(even){padding-left:24px}}
-@media(max-width:640px){.contact-footer .contact-top{grid-template-columns:1fr;padding-bottom:32px}.contact-main{padding:0 0 32px;border-right:0;border-bottom:1px solid var(--line)}.contact-main .email-group{padding-top:28px;gap:16px}.contact-links{padding:24px 0 0}.contact-links-label{padding:0 0 12px}.contact-links a{font-size:18px;padding:16px 0}.contact-links a:nth-of-type(even){padding-left:20px}}
+/* Contact, Dec 2026: one slim band, the address and logo buttons. The last line stays on the left, clear of the chat button. */
+.contact-footer{padding:34px 0 36px}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 40px;align-items:center}
+.ct h2{font-size:24px;line-height:1.25}
+.ct-line{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;margin:0;font-size:17px;line-height:1.5;color:var(--muted)}
+.ct-mail{display:inline-flex;align-items:center;min-height:44px}
+.ct-mail a{font-weight:600;color:var(--green)}
+.ct-mail a:hover{text-decoration:underline;text-underline-offset:4px}
+.ct-mail button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--muted);cursor:pointer}
+.ct-mail button svg{width:17px;height:17px}
+.ct-mail button:hover{color:var(--ink)}
+.ct-mail [data-copy-status]{font-size:16px;color:var(--ink)}
+.ct-icons{display:flex;gap:10px;align-self:start}
+.ct-icons a{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;color:var(--ink);transition:color .2s ease,border-color .2s ease}
+.ct-icons a:hover{color:var(--green);border-color:var(--green)}
+.ct a:focus-visible,.ct button:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
+.ct-icons a:focus-visible{border-radius:50%}
+.contact-footer .footer-fine{grid-column:1/-1;justify-content:flex-start;flex-wrap:wrap;gap:4px 24px;margin:0;padding:0 80px 0 0;font-size:15px}
+.contact-footer .footer-fine a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.contact-footer .footer-fine a:hover{text-decoration-color:var(--green)}
+@media(max-width:760px){.ct{grid-template-columns:minmax(0,1fr);gap:10px}.ct-icons{margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){.ct-icons a{transition:none}}
 .try-it .try-label{font-size:16px;color:var(--muted);margin:22px 0 8px}.try-code{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px;overflow-x:auto;font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.6;white-space:pre;margin:0}.try-code code{font:inherit;color:var(--ink)}.card-code{margin-left:18px}
 
 /* Visitor-first redesign, Dec 2026: shared by home, All work and the case pages */
@@ -259,3 +261,22 @@ html,body{overflow-x:clip}
 .in-short{margin-bottom:28px}.in-short dl{grid-template-columns:minmax(0,1fr)}.in-short dl>div{padding-block:13px}
 }
 @media(prefers-reduced-motion:reduce){.mini h3{transition:none}}
+
+/* One soft coin, two tones and no lines: behind the photo, at the right of the page titles, and around the chat button at the end.
+   --rx and --ry are its centre, --rs its size. */
+:root{--coin:rgba(245,166,35,.12);--rim:rgba(245,166,35,.055)}
+[data-theme=light]{--coin:rgba(245,166,35,.2);--rim:rgba(245,166,35,.1)}
+.h-hero,.page-intro,.about-hero,.case-hero,.contact-footer{position:relative;isolation:isolate}
+.h-hero,.page-intro,.about-hero,.case-hero{clip-path:inset(0 -100vw)}
+.contact-footer{overflow:hidden}
+.h-hero::before,.page-intro::before,.about-hero::before,.case-hero::before,.contact-footer::before{content:"";position:absolute;z-index:-1;left:calc(var(--rx) - var(--rs)/2);top:calc(var(--ry) - var(--rs)/2);width:var(--rs);height:var(--rs);border-radius:50%;background:radial-gradient(closest-side,var(--coin) 0 78%,var(--rim) 78.4% 99.4%,transparent 100%);pointer-events:none}
+.h-hero{--rx:calc(100% - 150px);--ry:50%;--rs:434px}
+.about-hero{--rx:calc(100% - 185px);--ry:46%;--rs:640px}
+.page-intro{--rx:100%;--ry:50%;--rs:290px}
+.case-hero{--rx:100%;--ry:50%;--rs:370px}
+.contact-footer{--rx:calc(100% - 49px);--ry:calc(100% - 49px);--rs:300px}
+.ct-icons a{background:var(--pale)}
+@media(max-width:1100px){.h-hero{--rx:calc(100% - 120px);--rs:350px}}
+@media(max-width:900px){.about-hero{--rx:100%;--ry:0%;--rs:300px}}
+@media(max-width:700px){.h-hero{--rx:34px;--ry:58px;--rs:116px}.page-intro,.case-hero{--rx:100%;--ry:0%;--rs:260px}.contact-footer{--rs:250px}}
+@media(max-width:520px){.contact-footer{--rx:calc(100% - 39px);--ry:calc(100% - 39px)}}

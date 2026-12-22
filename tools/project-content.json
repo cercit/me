@@ -585,7 +585,7 @@
   },
   {
     "slug": "iitr",
-    "title": "Learning PM in public",
+    "title": "PM class notes",
     "category": "product",
     "status": "Live site",
     "kicker": "My IIT Roorkee × Masai course, class by class",
@@ -593,7 +593,7 @@
     "role": "",
     "image": "iitr.jpg",
     "image_dark": "iitr-dark.jpg",
-    "alt": "Course tracker home page: Learning product management, in public, with the module timeline",
+    "alt": "Course notes home page with the module timeline",
     "external": "https://samsm.vercel.app/IITR/",
     "links": [
       {

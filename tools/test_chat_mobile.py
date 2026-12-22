@@ -15,14 +15,15 @@ FAKE_KEYBOARD = """(() => {
     height: {get: () => innerHeight - kb}, offsetTop: {get: () => kb} });
   Object.defineProperty(window, 'visualViewport', { value: vv });
   const set = v => { if (v !== kb) { kb = v; vv.dispatchEvent(new Event('resize')); vv.dispatchEvent(new Event('scroll')); } };
-  const typing = e => e.target.matches && e.target.matches('textarea');
+  const typing = e => { const x = e.composedPath()[0]; return x.matches && x.matches('textarea'); };
   document.addEventListener('focusin', e => typing(e) && set(380));
   document.addEventListener('focusout', e => typing(e) && set(0));
 })()"""
 STATE = """() => { const vv = visualViewport, top = vv.offsetTop, end = top + vv.height;
-  const seen = s => { const r = [...document.querySelectorAll(s)].pop()?.getBoundingClientRect(); return !!r && r.top >= top - 1 && r.bottom <= end + 1; };
-  return { keyboard: vv.height < innerHeight, mine: seen('.cws-you'), reply: seen('.cws-me:not(.cws-dots)'), box: seen('.cws-form'),
-           header: seen('.cws-top'), focus: document.activeElement.id }; }"""
+  const chat = document.getElementById('cws-host').shadowRoot;
+  const seen = s => { const r = [...chat.querySelectorAll(s)].pop()?.getBoundingClientRect(); return !!r && r.top >= top - 1 && r.bottom <= end + 1; };
+  return { keyboard: vv.height < innerHeight, mine: seen('.cws-you'), reply: seen('.cws-me:not(.cws-dots):not(.cws-first)'), box: seen('.cws-form'),
+           header: seen('.cws-top'), focus: chat.activeElement?.id }; }"""
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -39,7 +40,7 @@ def run(browser, base, name, size, touch, how):
     page.fill("#cws-q", "hello")
     typing = page.evaluate(STATE)
     page.press("#cws-q", "Enter") if how == "enter" else page.click(".cws-send")
-    page.wait_for_selector(".cws-me:not(.cws-dots)")
+    page.wait_for_selector(".cws-me:not(.cws-dots):not(.cws-first)")
     page.wait_for_timeout(200)
     after = page.evaluate(STATE)
     if touch:

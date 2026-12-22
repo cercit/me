@@ -1,19 +1,27 @@
 // "Chat with Sameer": floating button + iMessage-style chat window on every page.
 // Talks to the ask-sameer Supabase Edge Function. No preloaded questions.
+// It lives in a shadow root, so the styles of the site it sits on (15 different sites) can't change how it looks,
+// and its own styles can't leak out. Keep every style in the css string below.
 (function () {
   var URL_ = 'https://brliajwgrhsnbgxaucsu.supabase.co/functions/v1/ask-sameer';
-  if (document.getElementById('cws')) return;
+  if (document.getElementById('cws-host')) return;
   var me = document.currentScript && document.currentScript.src;
   var PHOTO = me ? me.replace(/ask\.js.*$/, 'images/chat-avatar.jpg') : 'assets/images/chat-avatar.jpg';
 
+  var BASE = PHOTO.replace(/images\/chat-avatar\.jpg$/, '');
+  // The chat brings its own font: a sub-site may not have DM Sans.
+  try { new FontFace('DM Sans Chat', 'url("' + new URL(BASE + 'fonts/font-1.woff2', location.href).href + '") format("woff2")', { weight: '400 700' }).load().then(function (f) { document.fonts.add(f); }, function () {}); } catch (e) {}
+
   var css = '' +
-    '#cws-btn{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;border:0;border-radius:999px;background:#0a84ff;color:#fff;font:600 17px/1.2 var(--font,"DM Sans",Arial,sans-serif);box-shadow:0 10px 30px #0006;cursor:pointer;transition:transform .2s}' +
+    ':host{all:initial!important}*{box-sizing:border-box}button,textarea{margin:0;letter-spacing:normal;text-transform:none}svg{display:block;flex:none}img{max-width:none}' +
+    '.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
+    '#cws-btn{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;border:0;border-radius:999px;background:#0a84ff;color:#fff;font:600 17px/1.2 "DM Sans Chat","DM Sans",Arial,sans-serif;box-shadow:0 10px 30px #0006;cursor:pointer;transition:transform .2s}' +
     '#cws-btn:hover{transform:translateY(-2px)}#cws-btn img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center;border:2px solid #fff}' +
     '#cws-btn[aria-expanded=true]{display:none}' +
     '@media (min-width:521px){#cws-btn .cws-btn-t{max-width:170px;overflow:hidden;white-space:nowrap;transition:max-width .25s}#cws-btn.cws-small:not(:hover):not(:focus-visible){padding:8px;gap:0}#cws-btn.cws-small:not(:hover):not(:focus-visible) .cws-btn-t{max-width:0}}' +
     '#cws{--cws-bg:#000;--cws-head:rgba(28,28,30,.94);--cws-ink:#f5f5f7;--cws-muted:#98989f;--cws-line:#2c2c2e;--cws-them:#26252a;--cws-field:#1c1c1e;--cws-glass:rgba(255,255,255,.1);--cws-pill:rgba(70,70,74,.85);' +
-      'position:fixed;right:22px;bottom:22px;z-index:91;width:420px;height:min(660px,calc(100vh - 44px));display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--cws-bg);color:var(--cws-ink);box-shadow:0 24px 70px #0008;border:1px solid var(--cws-line);font-family:var(--font,"DM Sans",Arial,sans-serif)}' +
-    '[data-theme=light] #cws{--cws-bg:#fff;--cws-head:rgba(246,246,246,.96);--cws-ink:#111;--cws-muted:#6e6e73;--cws-line:#e0e0e4;--cws-them:#e9e9eb;--cws-field:#fff;--cws-glass:rgba(0,0,0,.06);--cws-pill:rgba(232,232,236,.95)}' +
+      'position:fixed;right:22px;bottom:22px;z-index:2147483000;width:420px;height:min(660px,calc(100vh - 44px));display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--cws-bg);color:var(--cws-ink);box-shadow:0 24px 70px #0008;border:1px solid var(--cws-line);font-size:18px;line-height:1.65;text-align:left;font-family:"DM Sans Chat","DM Sans",Arial,sans-serif}' +
+    '#cws.cws-light{--cws-bg:#fff;--cws-head:rgba(246,246,246,.96);--cws-ink:#111;--cws-muted:#6e6e73;--cws-line:#e0e0e4;--cws-them:#e9e9eb;--cws-field:#fff;--cws-glass:rgba(0,0,0,.06);--cws-pill:rgba(232,232,236,.95)}' +
     '#cws[hidden]{display:none}' +
     '#cws.cws-full{right:0;bottom:0;width:100%;height:100%;border-radius:0;border:0}' +
     '#cws.cws-full .cws-log,#cws.cws-full .cws-form{width:min(820px,100%);margin-inline:auto}' +
@@ -34,6 +42,7 @@
     '.cws-rows small{display:block;font-size:13px;color:var(--cws-muted)}.cws-rows span{display:block;font-size:17px;word-break:break-all}' +
     '.cws-log{flex:1;overflow-y:auto;padding:18px 14px 8px;display:flex;flex-direction:column;gap:4px;overscroll-behavior:contain}' +
     '.cws-m{max-width:80%;padding:10px 15px;border-radius:20px;font-size:17px;line-height:1.45;word-wrap:break-word}' +
+    '.cws-hi{align-self:center;max-width:92%;margin:0 0 14px;text-align:center;font-size:14px;line-height:1.45;color:var(--cws-muted)}' +
     '.cws-m p{margin:0}.cws-m p+p{margin-top:10px}' +
     '.cws-you{align-self:flex-end;background:#0b5cad;color:#fff;border-bottom-right-radius:6px}' +
     '.cws-tk{display:inline-flex;vertical-align:-1px;margin-left:8px;color:rgba(255,255,255,.55)}.cws-tk.cws-read{color:#7fd4ff}.cws-tk.cws-fail{color:#ff8a80}' +
@@ -52,7 +61,9 @@
     '.cws-form textarea:focus{border-color:#0a84ff}' +
     '.cws-send{width:38px;height:38px;flex:none;border:0;border-radius:50%;background:#0a84ff;color:#fff;display:grid;place-items:center;cursor:pointer}.cws-send:disabled{opacity:.4;cursor:default}' +
     '@media (max-width:520px){#cws{right:0;bottom:0;width:100%;height:100%;border-radius:0;border:0}#cws-btn{right:14px;bottom:14px;padding:6px;gap:0}#cws-btn .cws-btn-t{display:none}.cws-full-btn{visibility:hidden}}';
-  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  var host = document.createElement('div'); host.id = 'cws-host';
+  var root = host.attachShadow({ mode: 'open' });
+  var st = document.createElement('style'); st.textContent = css; root.appendChild(st);
 
   var ICON_X = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   var ICON_FULL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
@@ -90,12 +101,12 @@
     '<img src="' + PHOTO + '" alt="Sameer Mittimani" width="120" height="120"><h3>Sameer Mittimani</h3>' +
     '<div class="cws-acts"><a href="mailto:samsm@outlook.in" aria-label="Email">' + ICON_MAIL + '</a><a href="https://www.linkedin.com/in/sameersm" target="_blank" rel="noopener" aria-label="LinkedIn">' + ICON_IN + '</a><a href="https://github.com/cercit" target="_blank" rel="noopener" aria-label="GitHub">' + ICON_GH + '</a><a href="https://samsm.vercel.app" target="_blank" rel="noopener" aria-label="Website">' + ICON_WEB + '</a></div>' +
     '<div class="cws-rows">' + LINKS.map(function (l) { return '<a href="' + l[2] + '"' + (l[2].indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + '><small>' + l[0] + '</small><span>' + l[1] + '</span></a>'; }).join('') + '</div></div>' +
-    '<div class="cws-log" aria-live="polite"></div>' +
+    '<div class="cws-log" aria-live="polite"><p class="cws-hi">You are chatting with an AI version of Sameer.<br>It answers from his public work and notes.</p><div class="cws-m cws-me cws-first"><p>Hi! Ask me about my work, my projects or my class notes.</p></div></div>' +
     '<div class="cws-tools" hidden><button type="button" class="cws-dl">' + ICON_DL + 'Download chat</button><button type="button" class="cws-fb">' + ICON_FB + 'Give feedback</button></div>' +
     '<form class="cws-form"><label class="sr-only" for="cws-q">Message</label><textarea id="cws-q" rows="1" maxlength="500" placeholder="Message"></textarea>' +
     '<button class="cws-send" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>';
 
-  document.body.appendChild(btn); document.body.appendChild(box);
+  root.appendChild(btn); root.appendChild(box); document.body.appendChild(host);
 
   var log = box.querySelector('.cws-log'), form = box.querySelector('form'),
       input = box.querySelector('textarea'), send = box.querySelector('.cws-send'),
@@ -132,7 +143,19 @@
     fullBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
     fit();
   }
-  function open() { box.hidden = false; fit(); btn.setAttribute('aria-expanded', 'true'); if (!lockIfDone()) input.focus(); }
+  // A light page gets a light chat. Read the page's real background, because each site does its themes differently.
+  function pageIsLight() {
+    var els = [document.body, document.documentElement];
+    for (var i = 0; i < els.length; i++) {
+      var c = (getComputedStyle(els[i]).backgroundColor.match(/[\d.]+/g) || []).map(Number);
+      if (c.length >= 3 && (c.length < 4 || c[3] > .5)) return (.299 * c[0] + .587 * c[1] + .114 * c[2]) > 140;
+    }
+    var t = document.documentElement.dataset.theme;
+    return t ? t === 'light' : !getComputedStyle(document.body).backgroundImage.match(/gradient|url/);
+  }
+  function theme() { box.classList.toggle('cws-light', pageIsLight()); }
+  new MutationObserver(function () { if (!box.hidden) setTimeout(theme, 300); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] });
+  function open() { theme(); box.hidden = false; fit(); btn.setAttribute('aria-expanded', 'true'); if (!lockIfDone()) input.focus(); }
   function close() { card.hidden = true; box.hidden = true; setFull(false); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
   var card = box.querySelector('.cws-card');
   box.querySelector('.cws-id').addEventListener('click', function () { card.hidden = false; card.querySelector('.cws-back').focus(); });
@@ -140,7 +163,10 @@
   btn.addEventListener('click', open);
   box.querySelector('.cws-x').addEventListener('click', close);
   fullBtn.addEventListener('click', function () { setFull(!box.classList.contains('cws-full')); scroll(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) { if (!card.hidden) card.hidden = true; else close(); } });
+  function esc(e) { if (e.key === 'Escape' && !box.hidden) { if (!card.hidden) card.hidden = true; else close(); } }
+  document.addEventListener('keydown', esc);
+  // Typing in the chat must not set off the page's own keyboard shortcuts (search, slides, games).
+  box.addEventListener('keydown', function (e) { esc(e); e.stopPropagation(); });
 
   function scroll() { log.scrollTop = log.scrollHeight; }
   function add(role, text) {

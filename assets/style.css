@@ -262,21 +262,26 @@ html,body{overflow-x:clip}
 }
 @media(prefers-reduced-motion:reduce){.mini h3{transition:none}}
 
-/* One soft coin, two tones and no lines: behind the photo, at the right of the page titles, and around the chat button at the end.
+/* My photo: round like a coin, natural colour, one thin amber edge. Same on Home and About. */
+[data-theme] main .h-portrait img,[data-theme] main .h-portrait img:hover,[data-theme] main .about-hero .portrait img,[data-theme] main .about-hero .portrait img:hover{filter:none}
+.h-portrait,.about-hero .portrait{padding:12px}
+.h-portrait img,.about-hero .portrait img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 0 9px var(--canvas),0 0 0 12px var(--green)}
+.about-hero .portrait{width:100%;max-width:400px;justify-self:end;text-align:center}
+.about-hero .portrait figcaption{margin-top:28px;padding:0}
+
+/* A quiet grey coin at the right of the page titles and around the chat button at the end. No lines.
    --rx and --ry are its centre, --rs its size. */
-:root{--coin:rgba(245,166,35,.12);--rim:rgba(245,166,35,.055)}
-[data-theme=light]{--coin:rgba(245,166,35,.2);--rim:rgba(245,166,35,.1)}
-.h-hero,.page-intro,.about-hero,.case-hero,.contact-footer{position:relative;isolation:isolate}
-.h-hero,.page-intro,.about-hero,.case-hero{clip-path:inset(0 -100vw)}
-.contact-footer{overflow:hidden}
-.h-hero::before,.page-intro::before,.about-hero::before,.case-hero::before,.contact-footer::before{content:"";position:absolute;z-index:-1;left:calc(var(--rx) - var(--rs)/2);top:calc(var(--ry) - var(--rs)/2);width:var(--rs);height:var(--rs);border-radius:50%;background:radial-gradient(closest-side,var(--coin) 0 78%,var(--rim) 78.4% 99.4%,transparent 100%);pointer-events:none}
-.h-hero{--rx:calc(100% - 150px);--ry:50%;--rs:434px}
-.about-hero{--rx:calc(100% - 185px);--ry:46%;--rs:640px}
+:root{--coin:#1b1e29;--rim:#12141c}
+[data-theme=light]{--coin:#e4e8f0;--rim:#edf0f5}
+.contact-footer{--coin:#2a2e3c;--rim:#222531;overflow:hidden}
+[data-theme=light] .contact-footer{--coin:#dbe0ea;--rim:#e4e8ef}
+.page-intro,.case-hero,.contact-footer{position:relative;isolation:isolate}
+.page-intro,.case-hero{clip-path:inset(0 -100vw)}
+.page-intro::before,.case-hero::before,.contact-footer::before{content:"";position:absolute;z-index:-1;left:calc(var(--rx) - var(--rs)/2);top:calc(var(--ry) - var(--rs)/2);width:var(--rs);height:var(--rs);border-radius:50%;background:radial-gradient(closest-side,var(--coin) 0 78%,var(--rim) 78.4% 99.4%,transparent 100%);pointer-events:none}
 .page-intro{--rx:100%;--ry:50%;--rs:290px}
 .case-hero{--rx:100%;--ry:50%;--rs:370px}
 .contact-footer{--rx:calc(100% - 49px);--ry:calc(100% - 49px);--rs:300px}
 .ct-icons a{background:var(--pale)}
-@media(max-width:1100px){.h-hero{--rx:calc(100% - 120px);--rs:350px}}
-@media(max-width:900px){.about-hero{--rx:100%;--ry:0%;--rs:300px}}
-@media(max-width:700px){.h-hero{--rx:34px;--ry:58px;--rs:116px}.page-intro,.case-hero{--rx:100%;--ry:0%;--rs:260px}.contact-footer{--rs:250px}}
+@media(max-width:900px){.about-hero .portrait{justify-self:start;max-width:300px}}
+@media(max-width:700px){.page-intro,.case-hero{--ry:0%;--rs:240px}.contact-footer{--rs:240px}.h-portrait{padding:5px}.h-portrait img{box-shadow:0 0 0 3px var(--canvas),0 0 0 5px var(--green)}}
 @media(max-width:520px){.contact-footer{--rx:calc(100% - 39px);--ry:calc(100% - 39px)}}

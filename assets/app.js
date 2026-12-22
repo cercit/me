@@ -340,7 +340,7 @@
     const targets = [...document.querySelectorAll([
       '.selected-work .section-heading', '.selected-work .project-card', '.tile-grid .tile',
       '.ai-section .section-heading', '.ai-grid article',
-      '.lead', '.mini', '.h-story-intro', '.h-roles', '.kit',
+      '.lead', '.mini', '.h-story-intro', '.h-roles', '.kit', '.notes-pane',
       '.about-preview', '.career-section .section-heading', '.career-grid article',
       '.about-section', '.approach-section', '.offscreen', '.education',
       '.work-grid .project-card', '.case-facts', '.case-section', '.next-project'
@@ -380,7 +380,7 @@
     if (!window.matchMedia('(hover: none)').matches) return;
     let shown = null;
     document.querySelectorAll('main img').forEach((img) => {
-      if (img.closest('.tile, .lead, .mini, .row-list')) return; // tiles open their project on the first tap
+      if (img.closest('.tile, .lead, .mini, .row-list, .notes-pane')) return; // tiles open their project on the first tap
       img.addEventListener('click', (event) => {
         // First tap shows the picture; a second tap follows any link around it
         if (img !== shown && img.closest('a')) event.preventDefault();

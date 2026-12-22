@@ -62,7 +62,8 @@
           "These are the same figures as on my resume. Other company numbers and customer details stay private."
         ]
       }
-    ]
+    ],
+    "tile_text": "A lending product for fleet operators in North Karnataka, launched from zero. B2B lending grew to INR 10–11 crore a month."
   },
   {
     "slug": "cercit",
@@ -135,7 +136,7 @@
       }
     ],
     "featured": true,
-    "tile_text": "I turned my vehicle-finance experience into a working loan-review demo. It checks documents and lending rules, explains why, and leaves the final call with a credit officer.",
+    "tile_text": "A working loan-review demo. It checks documents and lending rules, and leaves the final call to a credit officer.",
     "repo": "https://github.com/cercit/CERCIT_autoloan",
     "try": [
       {
@@ -171,7 +172,7 @@
     "intro": "",
     "sections": [],
     "featured": false,
-    "tile_text": "Car loans at the showroom. I planned, built and tested it live in the five-day FinStack cohort. Two cases hit dead ends at the demo, so I fixed both.",
+    "tile_text": "Car loans at the showroom, built and tested live in a five-day cohort. Two cases hit dead ends, so I fixed both.",
     "tile_title": "DealerFinance",
     "repo": "https://github.com/cercit/finstack"
   },
@@ -196,7 +197,7 @@
     "intro": "",
     "sections": [],
     "featured": true,
-    "tile_text": "A group-ordering concept for Rapido's zero-commission food app. One link brings the group in, each person pays only their share, and I took it to a live, tested prototype.",
+    "tile_text": "A group-ordering concept for Rapido's food app: one link, and everyone pays their own share.",
     "repo": "https://github.com/cercit/ownly-together"
   },
   {
@@ -266,7 +267,7 @@
       }
     ],
     "featured": true,
-    "tile_text": "My own money app. It reads my statements and alerts from email every morning, gives each payment a reason and flags the rules I break, without me typing an expense.",
+    "tile_text": "My own money app. It reads my bank emails, explains each payment and flags broken rules.",
     "repo": "https://github.com/cercit/my-money-skill",
     "try": [
       {
@@ -294,7 +295,7 @@
     "title": "Ask Sameer",
     "home_tile": {
       "title": "Ask Sameer",
-      "text": "A chatbot on this site that answers questions about my work from my own public notes, then gives a button to the right page. It runs on free AI models.",
+      "text": "The chatbot on this site. It answers questions about my work, only from my own public notes.",
       "status": "Live chatbot"
     },
     "category": "tools",
@@ -449,7 +450,7 @@
       }
     ],
     "featured": true,
-    "tile_text": "After a wrong UPI payment, the sender needs a clear way to act. I designed a recovery request on the receipt, a return flow for the recipient and a status tracker.",
+    "tile_text": "Ask for your money back after a wrong UPI payment, right from the receipt, and track it.",
     "repo": "https://github.com/cercit/upi-wrong-payment-recovery",
     "try": [
       {
@@ -462,7 +463,8 @@
       "who": "The person who paid the wrong UPI ID, and the person who received the money.",
       "call": "Start from the payment receipt, because it already has the details. Give the recipient three answers: return it, return part of it, or say it was intentional.",
       "result": "Requirements, a clickable prototype, 9 user stories with 48 acceptance criteria and a nine-week plan. It is a concept: no bank connection or user interviews yet."
-    }
+    },
+    "tile_title": "UPI Recover"
   },
   {
     "slug": "hiremate",

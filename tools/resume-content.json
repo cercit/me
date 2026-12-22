@@ -11,7 +11,7 @@
   "contact_pdf_extra": ["+91 94488 00299"],
   "summary": [
     "Twelve years at Sundaram Finance. I joined as a Customer Support Executive, spent seven years running branch operations, and now sit in the National Retail Team at head office. So I have seen a loan from both sides: processing the application and chasing the repayment at branch, and now suggesting what the national team should see and when.",
-    "Today I work on Vahan market-share analysis, enquiry lifecycles and management reports in the National Retail Team, and take suggestions from that work to leadership. Before that I launched Bulk Diesel Finance in North Karnataka from zero and beat budget every quarter for two years. Since 2026 I have also been writing PRDs, designing data models and building AI products with coding agents. I want to do this full time in Digital Initiatives."
+    "Today I work on Vahan market-share analysis, enquiry lifecycles and management reports in the National Retail Team, and take suggestions from that work to leadership. Before that I launched Bulk Diesel Finance in North Karnataka from zero and beat budget every quarter for two years. Since 2026 I have also been writing PRDs, designing data models and building AI products with coding agents. I'm looking for a product role in lending or fintech."
   ],
   "skills": [
     {"label": "Product ownership", "text": "vision and roadmap, backlog and prioritisation, PRDs, 0-to-1 launch, metrics and KPIs, adoption and value tracking"},
@@ -87,7 +87,7 @@
       "url": "https://samsm.vercel.app/finstack/",
       "bullets": [
         "With one teammate, built a car-loan journey for Kia showrooms on FinStack's no-code platform: enquiry, KYC with consent, customer details, lender routing, approval and settlement. Demoed it end to end to the FinStack team on 13 Oct.",
-        "Wrote the PRD, sprint plan and launch plan, and published the full record with personal data removed. Fixing two cases found in testing: buyers with no credit history, and purchases without a vehicle exchange."
+        "Wrote the PRD, sprint plan and launch plan, and published the full record with personal data removed. Fixed two cases found in testing: buyers with no credit history, and purchases without a vehicle exchange."
       ]
     },
     {
@@ -103,7 +103,7 @@
       "meta": "2026",
       "url": "https://samsm.vercel.app/projects/samsmind.html",
       "bullets": [
-        "Built a chatbot that answers visitors' questions about my work from 162 public notes, my bio and project pages. It runs on free AI models, with usage limits, blocked private topics and only approved links. 43 fixed questions run against it every week."
+        "Built a chatbot that answers visitors' questions about my work from 162 public notes, my bio and project pages. It runs on free AI models, with usage limits, blocked private topics and only approved links. 80 fixed questions run against it every week."
       ]
     }
   ],

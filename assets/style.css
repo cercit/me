@@ -159,6 +159,10 @@ main .visual-finstack img{filter:none}
 
 /* Course tracker screenshot keeps its own colours, like the other site screenshots */
 main .visual-iitr img,[data-theme=dark] main .visual-iitr img{filter:none}
+/* My Money, Ownly Together, GTA VI and the HireMate prototype: own colours too, light-only pictures dimmed a little in dark mode */
+main .visual-my-money img,main .visual-ownly-together img,main .visual-gtavi img,main .supplemental-image img{filter:none}
+[data-theme=dark] main .visual-my-money img,[data-theme=dark] main .visual-ownly-together img,[data-theme=dark] main .visual-gtavi img,[data-theme=dark] main .supplemental-image img{filter:brightness(.8) contrast(1.04)}
+[data-theme=dark] main .visual-my-money img:hover,[data-theme=dark] main .visual-ownly-together img:hover,[data-theme=dark] main .visual-gtavi img:hover,[data-theme=dark] main .supplemental-image img:hover,[data-theme=dark] main .visual-my-money img.img-reveal,[data-theme=dark] main .visual-ownly-together img.img-reveal,[data-theme=dark] main .visual-gtavi img.img-reveal,[data-theme=dark] main .supplemental-image img.img-reveal{filter:none}
 .education .text-link{margin-top:18px}
 
 /* Home: six illustrated tiles, 3 across on a laptop, 2 on a tablet, 1 on a phone */

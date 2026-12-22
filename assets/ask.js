@@ -50,7 +50,7 @@
     '.cws-form textarea{flex:1;resize:none;max-height:120px;min-height:40px;padding:9px 16px;border:1px solid var(--cws-line);border-radius:20px;background:var(--cws-field);color:var(--cws-ink);font-size:17px;line-height:1.35;font-family:inherit;outline:none;overflow:hidden}' +
     '.cws-form textarea:focus{border-color:#0a84ff}' +
     '.cws-send{width:38px;height:38px;flex:none;border:0;border-radius:50%;background:#0a84ff;color:#fff;display:grid;place-items:center;cursor:pointer}.cws-send:disabled{opacity:.4;cursor:default}' +
-    '@media (max-width:520px){#cws{right:0;bottom:0;width:100%;height:100%;border-radius:0;border:0}#cws-btn{right:14px;bottom:14px}.cws-full-btn{visibility:hidden}}';
+    '@media (max-width:520px){#cws{right:0;bottom:0;width:100%;height:100%;border-radius:0;border:0}#cws-btn{right:14px;bottom:14px;padding:6px;gap:0}#cws-btn .cws-btn-t{display:none}.cws-full-btn{visibility:hidden}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var ICON_X = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -73,8 +73,8 @@
 
   var btn = document.createElement('button');
   btn.id = 'cws-btn'; btn.type = 'button';
-  btn.setAttribute('aria-controls', 'cws'); btn.setAttribute('aria-expanded', 'false');
-  btn.innerHTML = '<img src="' + PHOTO + '" alt="" width="38" height="38"><span>Chat with Sameer</span>';
+  btn.setAttribute('aria-controls', 'cws'); btn.setAttribute('aria-label', 'Chat with Sameer'); btn.setAttribute('aria-expanded', 'false');
+  btn.innerHTML = '<img src="' + PHOTO + '" alt="" width="38" height="38"><span class="cws-btn-t">Chat with Sameer</span>';
 
   var box = document.createElement('section');
   box.id = 'cws'; box.hidden = true; box.setAttribute('aria-label', 'Chat with Sameer');

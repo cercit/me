@@ -514,7 +514,7 @@
       },
       {
         "label": "Tested with",
-        "value": "43 fixed questions, every week"
+        "value": "80 fixed questions, every Sunday"
       }
     ],
     "intro": "My notes, class notes and public repos are too much for anyone to read. So I put a chat on this site. You ask a question and an AI version of me answers, only from what is already public.",
@@ -549,7 +549,7 @@
       {
         "title": "How I test it",
         "paragraphs": [
-          "I test it with 43 fixed questions. All 43 run against the live chat every Sunday, after my notes are updated, and every link it gives has to open."
+          "I test it with 80 fixed questions. They run against the live chat every Sunday, after my notes are updated: 43 check that every link opens, 37 check what the answers say."
         ]
       },
       {

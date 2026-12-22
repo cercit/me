@@ -1,5 +1,70 @@
 [
   {
+    "slug": "bulk-diesel",
+    "title": "Bulk Diesel Finance",
+    "category": "product",
+    "status": "Launched at work, 2022 to 2024",
+    "kicker": "A lending product for a segment the region had never sold to",
+    "summary": "I launched Bulk Diesel Finance for fleet operators in North Karnataka, then grew B2B lending to INR 10–11 crore a month.",
+    "role": "I worked on segmentation, input on the scheme design, bringing in oil company partners, the regional rollout, branch training and weekly pipeline tracking.",
+    "image": "",
+    "alt": "Illustration of a diesel pump filling a tanker lorry",
+    "art": "bulk-diesel.jpg",
+    "art_size": [
+      1650,
+      720
+    ],
+    "featured": true,
+    "links": [
+      {
+        "label": "See it on my resume",
+        "url": "../resume.html"
+      }
+    ],
+    "facts": [],
+    "in_short": {
+      "problem": "Fleet operators were a segment the region had never sold to, and branch staff did not know who the product was for.",
+      "who": "Fleet operators in North Karnataka, and the branch teams who had to sell to them.",
+      "call": "Work on the branches, not only the customers: hands-on training, joint sales visits, and a pipeline check every week.",
+      "result": "Budget beaten every quarter for two years. B2B lending grew to INR 10–11 crore a month."
+    },
+    "intro": "From April 2022 to March 2024 I was a Deputy Manager in Working Capital Finance at Sundaram Finance, based in Bellary. This is the one lending product here that went to real customers.",
+    "sections": [
+      {
+        "title": "A segment nobody had sold to",
+        "paragraphs": [
+          "Bulk Diesel Finance is a working-capital product for fleet operators. The region had never sold to them, so it started from zero.",
+          "My part covered which operators to approach, input on the scheme design, bringing in the oil company partners and the rollout across the region."
+        ]
+      },
+      {
+        "title": "Two sides to win over",
+        "paragraphs": [
+          "The product needed oil companies as partners and fleet operators as customers. I built trust with the oil company officials and visited large fleet operators to sell it."
+        ]
+      },
+      {
+        "title": "The gap was inside the branches",
+        "paragraphs": [
+          "Branch staff did not know who the product was for. So I ran hands-on training and went with them on sales visits."
+        ]
+      },
+      {
+        "title": "Seeing stalled deals early",
+        "paragraphs": [
+          "I tracked the pipeline every week. A deal that had stopped moving showed up while there was still time to act, before month-end."
+        ]
+      },
+      {
+        "title": "What came of it",
+        "paragraphs": [
+          "We beat budget every quarter for two years, and B2B lending grew to INR 10–11 crore a month.",
+          "These are the same figures as on my resume. Other company numbers and customer details stay private."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "cercit",
     "title": "cercit",
     "category": "product",
@@ -77,14 +142,20 @@
         "label": "Run it on your computer (Node.js 20+). Add your own Supabase URL and anon key to .env.",
         "code": "git clone https://github.com/cercit/CERCIT_autoloan.git\ncd CERCIT_autoloan\nnpm install\ncp .env.example .env\nnpm run dev"
       }
-    ]
+    ],
+    "in_short": {
+      "problem": "Loan files arrive with documents missing or disagreeing, and the officer has to spot it before deciding.",
+      "who": "A credit officer reviewing 25 to 40 files a day, who needs reasons and not a black box.",
+      "call": "I tested two risk models on about 17,000 made-up records. I chose the one that ranked slightly lower (AUC 0.741 against 0.754) because its probabilities were closer to the truth (Brier 0.0146 against 0.0155). A lending decision depends on that.",
+      "result": "Working customer and staff sides, with every release checked by 40 policy cases and 28 browser tests. No lender has tried it yet."
+    }
   },
   {
     "slug": "finstack",
-    "title": "FinStack cohort: DealerFinance",
+    "title": "DealerFinance",
     "category": "product",
     "status": "Cohort project",
-    "kicker": "A loan journey for new-car buyers",
+    "kicker": "A loan journey for new-car buyers, built in the FinStack cohort",
     "summary": "In a five-day fintech product cohort I planned, built and live-tested a dealer loan journey on a no-code lending platform, then fixed what broke.",
     "role": "",
     "image": "finstack.jpg",
@@ -100,8 +171,8 @@
     "intro": "",
     "sections": [],
     "featured": false,
-    "tile_text": "In a five-day fintech cohort I planned, built and live-tested a dealer loan journey on a no-code lending platform. At the demo two cases hit dead ends, so I fixed both.",
-    "tile_title": "FinStack cohort",
+    "tile_text": "Car loans at the showroom. I planned, built and tested it live in the five-day FinStack cohort. Two cases hit dead ends at the demo, so I fixed both.",
+    "tile_title": "DealerFinance",
     "repo": "https://github.com/cercit/finstack"
   },
   {
@@ -127,31 +198,6 @@
     "featured": true,
     "tile_text": "A group-ordering concept for Rapido's zero-commission food app. One link brings the group in, each person pays only their share, and I took it to a live, tested prototype.",
     "repo": "https://github.com/cercit/ownly-together"
-  },
-  {
-    "slug": "gtavi",
-    "title": "9 Rockstar products",
-    "category": "product",
-    "status": "Live series",
-    "kicker": "A 9-day product breakdown before GTA VI's launch",
-    "summary": "A countdown to GTA VI: one Rockstar product a day, broken down the way a product manager would, from GTA V and GTA Online to Shark Cards and GTA+. Each day has its own design and one PM concept, from the BCG matrix to churn.",
-    "role": "",
-    "image": "gtavi.jpg",
-    "alt": "9 Rockstar products: the series home page, with the GTA VI artwork and the countdown to launch",
-    "external": "https://samsm.vercel.app/GTAVI/",
-    "links": [
-      {
-        "label": "Code on GitHub",
-        "url": "https://github.com/cercit/GTAVI"
-      }
-    ],
-    "facts": [],
-    "intro": "",
-    "sections": [],
-    "featured": true,
-    "tile_title": "9 Rockstar products",
-    "tile_text": "A countdown to GTA VI: one Rockstar product a day, broken down as a product manager would, each with its own design and one PM concept.",
-    "repo": "https://github.com/cercit/GTAVI"
   },
   {
     "slug": "my-money",
@@ -235,7 +281,99 @@
         "label": "Then, in Claude Code: see the demo first, or start your own setup interview",
         "code": "/money demo\n/money setup"
       }
-    ]
+    ],
+    "in_short": {
+      "problem": "Bank apps list transactions. They don't say why the money went, whether it broke a rule I set, or what is due next week.",
+      "who": "Me first. Now anyone who installs it from GitHub.",
+      "call": "It only reads email and everything stays on my laptop. If its balance and the bank's differ, it shows the gap instead of hiding it.",
+      "result": "It runs every morning at 5:45 and 6:00. 99 tests pass, and it installs in Claude Code, Codex and Antigravity."
+    }
+  },
+  {
+    "slug": "samsmind",
+    "title": "Ask Sameer",
+    "home_tile": {
+      "title": "Ask Sameer",
+      "text": "A chatbot on this site that answers questions about my work from my own public notes, then gives a button to the right page. It runs on free AI models.",
+      "status": "Live chatbot"
+    },
+    "category": "tools",
+    "status": "Live chatbot",
+    "kicker": "A chatbot on this site that answers questions about my work",
+    "summary": "Ask about my work and get an answer from my 162 public notes, my bio and my project pages, with a button to the right page. It runs on free AI models.",
+    "role": "I decided what the chat can answer, what it must refuse and how it is tested, then reviewed the implementation built with AI tools.",
+    "image": "ask-sameer.jpg",
+    "image_dark": "ask-sameer-dark.jpg",
+    "alt": "The chat window on this site, answering a question about cercit with a button to the cercit project page",
+    "links": [
+      {
+        "label": "Watch the 67-second video",
+        "url": "#ask-sameer"
+      }
+    ],
+    "facts": [
+      {
+        "label": "Answers from",
+        "value": "162 public notes, my bio and project pages"
+      },
+      {
+        "label": "Runs on",
+        "value": "Free AI models"
+      },
+      {
+        "label": "Tested with",
+        "value": "80 fixed questions, every Sunday"
+      }
+    ],
+    "intro": "My notes, class notes and public repos are too much for anyone to read. So I put a chat on this site. You ask a question and an AI version of me answers, only from what is already public.",
+    "sections": [
+      {
+        "id": "ask-sameer",
+        "title": "What it does",
+        "paragraphs": [
+          "Ask about a project, a skill or my background, and it answers in my voice with a button to the page that has more. Ask to talk to me or for my resume, and it passes the message to me.",
+          "To try it, use the chat button at the bottom right of this page."
+        ],
+        "video": {
+          "src": "ask-sameer.mp4",
+          "poster": "ask-sameer.jpg",
+          "label": "Video: how the Ask Sameer chatbot works",
+          "caption": "How Ask Sameer works, in 67 seconds."
+        }
+      },
+      {
+        "title": "How an answer is made",
+        "paragraphs": [
+          "A question first goes through a gate that limits use and blanks out phone numbers before anything is saved. The chat then searches my notes by meaning and by keyword, and a free AI model writes the answer from what it found. If that model is busy, a backup takes over.",
+          "It is built with gte-small embeddings, Supabase (pgvector, keyword search and an Edge Function) and free models on OpenRouter."
+        ]
+      },
+      {
+        "title": "What it must refuse",
+        "paragraphs": [
+          "A last check asks for a rewrite when the answer sounds like AI, and removes any link to my site or GitHub that isn't on my approved list. Most of the product work was here: deciding what the chat must refuse, such as guessed links, private repos and work numbers."
+        ]
+      },
+      {
+        "title": "How I test it",
+        "paragraphs": [
+          "I test it with 80 fixed questions. They run against the live chat every Sunday, after my notes are updated: 43 check that every link opens, 37 check what the answers say."
+        ]
+      },
+      {
+        "title": "Where it came from",
+        "paragraphs": [
+          "It grew out of SamsMind, a notes app I built for myself, with a public map of 47 notes. In December 2026 I retired the app and the map, and kept the part that runs this chat."
+        ]
+      }
+    ],
+    "featured": false,
+    "in_short": {
+      "problem": "My notes, class notes and public projects are too much for anyone to read.",
+      "who": "A visitor who wants one answer about my work.",
+      "call": "Decide what it must refuse before what it can say: guessed links, private projects and work numbers.",
+      "result": "Live on every page of this site, answering from 162 public notes. 80 fixed questions test it every Sunday."
+    }
   },
   {
     "slug": "upi-recovery",
@@ -318,7 +456,13 @@
         "label": "Run the prototype (Node.js 20+)",
         "code": "git clone https://github.com/cercit/upi-wrong-payment-recovery.git\ncd upi-wrong-payment-recovery\nnpm install\nnpm run dev"
       }
-    ]
+    ],
+    "in_short": {
+      "problem": "After a wrong UPI payment, the sender has no clear way to act.",
+      "who": "The person who paid the wrong UPI ID, and the person who received the money.",
+      "call": "Start from the payment receipt, because it already has the details. Give the recipient three answers: return it, return part of it, or say it was intentional.",
+      "result": "Requirements, a clickable prototype, 9 user stories with 48 acceptance criteria and a nine-week plan. It is a concept: no bank connection or user interviews yet."
+    }
   },
   {
     "slug": "hiremate",
@@ -406,7 +550,62 @@
         "label": "Static site: clone and serve it, then open http://localhost:8000",
         "code": "git clone https://github.com/cercit/hiremate-survey.git\ncd hiremate-survey\npython -m http.server 8000"
       }
-    ]
+    ],
+    "in_short": {
+      "problem": "Candidates for bank and NBFC jobs walk in unprepared, and nobody tells them why they were rejected.",
+      "who": "Indian freshers and early-career switchers going for collections, field sales, credit and data roles.",
+      "call": "Make practice specific to the role, and keep AI-made interviews separate from the real survey.",
+      "result": "14 real survey responses, 48 practice scenarios, a clickable prototype and a launch plan. The sample is too small to settle demand or price."
+    }
+  },
+  {
+    "slug": "gtavi",
+    "title": "9 Rockstar products",
+    "category": "product",
+    "status": "Live series",
+    "kicker": "A 9-day product breakdown before GTA VI's launch",
+    "summary": "A countdown to GTA VI: one Rockstar product a day, broken down the way a product manager would, from GTA V and GTA Online to Shark Cards and GTA+. Each day has its own design and one PM concept, from the BCG matrix to churn.",
+    "role": "",
+    "image": "gtavi.jpg",
+    "alt": "9 Rockstar products: the series home page, with the GTA VI artwork and the countdown to launch",
+    "external": "https://samsm.vercel.app/GTAVI/",
+    "links": [
+      {
+        "label": "Code on GitHub",
+        "url": "https://github.com/cercit/GTAVI"
+      }
+    ],
+    "facts": [],
+    "intro": "",
+    "sections": [],
+    "featured": true,
+    "tile_title": "9 Rockstar products",
+    "tile_text": "A countdown to GTA VI: one Rockstar product a day, broken down as a product manager would, each with its own design and one PM concept.",
+    "repo": "https://github.com/cercit/GTAVI"
+  },
+  {
+    "slug": "iitr",
+    "title": "Learning PM in public",
+    "category": "product",
+    "status": "Live site",
+    "kicker": "My IIT Roorkee × Masai course, class by class",
+    "summary": "A roadmap for my Product Management with Applied AI course: a short readable note for each class, the assignments I've finished and the projects they turned into.",
+    "role": "",
+    "image": "iitr.jpg",
+    "image_dark": "iitr-dark.jpg",
+    "alt": "Course tracker home page: Learning product management, in public, with the module timeline",
+    "external": "https://samsm.vercel.app/IITR/",
+    "links": [
+      {
+        "label": "Code on GitHub",
+        "url": "https://github.com/cercit/IITR"
+      }
+    ],
+    "facts": [],
+    "intro": "",
+    "sections": [],
+    "featured": false,
+    "repo": "https://github.com/cercit/IITR"
   },
   {
     "slug": "pagefit",
@@ -479,163 +678,13 @@
         "label": "Optional: print a web page instead",
         "code": "python -m playwright install chromium\npython src/pagefit/web.py https://example.com -o out.pdf --selector main"
       }
-    ]
-  },
-  {
-    "slug": "samsmind",
-    "title": "Ask Sameer",
-    "home_tile": {
-      "title": "Ask Sameer",
-      "text": "A chatbot on this site that answers questions about my work from my own public notes, then gives a button to the right page. It runs on free AI models.",
-      "status": "Live chatbot"
-    },
-    "category": "tools",
-    "status": "Live chatbot",
-    "kicker": "A chatbot on this site that answers questions about my work",
-    "summary": "Ask about my work and get an answer from my 162 public notes, my bio and my project pages, with a button to the right page. It runs on free AI models.",
-    "role": "I decided what the chat can answer, what it must refuse and how it is tested, then reviewed the implementation built with AI tools.",
-    "image": "ask-sameer.jpg",
-    "image_dark": "ask-sameer-dark.jpg",
-    "alt": "The chat window on this site, answering a question about cercit with a button to the cercit project page",
-    "links": [
-      {
-        "label": "Watch the 67-second video",
-        "url": "#ask-sameer"
-      }
     ],
-    "facts": [
-      {
-        "label": "Answers from",
-        "value": "162 public notes, my bio and project pages"
-      },
-      {
-        "label": "Runs on",
-        "value": "Free AI models"
-      },
-      {
-        "label": "Tested with",
-        "value": "80 fixed questions, every Sunday"
-      }
-    ],
-    "intro": "My notes, class notes and public repos are too much for anyone to read. So I put a chat on this site. You ask a question and an AI version of me answers, only from what is already public.",
-    "sections": [
-      {
-        "id": "ask-sameer",
-        "title": "What it does",
-        "paragraphs": [
-          "Ask about a project, a skill or my background, and it answers in my voice with a button to the page that has more. Ask to talk to me or for my resume, and it passes the message to me.",
-          "To try it, use the chat button at the bottom right of this page."
-        ],
-        "video": {
-          "src": "ask-sameer.mp4",
-          "poster": "ask-sameer.jpg",
-          "label": "Video: how the Ask Sameer chatbot works",
-          "caption": "How Ask Sameer works, in 67 seconds."
-        }
-      },
-      {
-        "title": "How an answer is made",
-        "paragraphs": [
-          "A question first goes through a gate that limits use and blanks out phone numbers before anything is saved. The chat then searches my notes by meaning and by keyword, and a free AI model writes the answer from what it found. If that model is busy, a backup takes over.",
-          "It is built with gte-small embeddings, Supabase (pgvector, keyword search and an Edge Function) and free models on OpenRouter."
-        ]
-      },
-      {
-        "title": "What it must refuse",
-        "paragraphs": [
-          "A last check asks for a rewrite when the answer sounds like AI, and removes any link to my site or GitHub that isn't on my approved list. Most of the product work was here: deciding what the chat must refuse, such as guessed links, private repos and work numbers."
-        ]
-      },
-      {
-        "title": "How I test it",
-        "paragraphs": [
-          "I test it with 80 fixed questions. They run against the live chat every Sunday, after my notes are updated: 43 check that every link opens, 37 check what the answers say."
-        ]
-      },
-      {
-        "title": "Where it came from",
-        "paragraphs": [
-          "It grew out of SamsMind, a notes app I built for myself, with a public map of 47 notes. In December 2026 I retired the app and the map, and kept the part that runs this chat."
-        ]
-      }
-    ],
-    "featured": false
-  },
-  {
-    "slug": "coins",
-    "title": "World of Coins",
-    "category": "personal",
-    "status": "Personal project",
-    "kicker": "Browse my collection by country and issuer",
-    "summary": "I organised my coin collection into an interactive catalogue. A map and flag grid lead to each country, then its issuers and coins. I also record when a specimen differs from the catalogue type.",
-    "role": "I curate the collection, define its organisation and correct specimen details. AI tools helped build the site and process images.",
-    "image": "coins.jpg",
-    "image_dark": "coins-dark.jpg",
-    "alt": "World of Coins catalogue with world-map navigation and curated exhibitions",
-    "links": [
-      {
-        "label": "Browse the collection",
-        "url": "https://samsm.vercel.app/coins/"
-      },
-      {
-        "label": "View code",
-        "url": "https://github.com/cercit/coins"
-      }
-    ],
-    "facts": [
-      {
-        "label": "Navigation",
-        "value": "World map and flags"
-      },
-      {
-        "label": "Hierarchy",
-        "value": "Country, issuer, authority"
-      },
-      {
-        "label": "Data source",
-        "value": "Numista collection export"
-      }
-    ],
-    "intro": "World of Coins is my personal collection catalogue. I wanted the structure to retain who issued each coin, including dynasties and princely states that sit within a modern country.",
-    "sections": [
-      {
-        "title": "Country is only the first level",
-        "paragraphs": [
-          "The catalogue groups coins by country, issuer and ruling authority. India, for example, includes historical issues as well as the Republic.",
-          "The map and flag grid open the same view. Search helps reach countries that are hard to select on the map."
-        ]
-      },
-      {
-        "title": "Describe the piece I own",
-        "paragraphs": [
-          "A Numista entry describes a coin type. My specimen may be a restrike, replica or have a different composition.",
-          "I added specimen notes so those differences are visible. An unknown material stays unknown rather than inheriting a figure that belongs to the original type."
-        ]
-      },
-      {
-        "title": "Update the collection without rebuilding the layout",
-        "paragraphs": [
-          "The site builds its catalogue from a Numista export. An image-processing step crops coin photographs and removes backgrounds.",
-          "Checks compare the country write-ups against the collection records, including material claims and fixed counts."
-        ]
-      },
-      {
-        "title": "Still cataloguing",
-        "paragraphs": [
-          "The catalogue is a working personal project. I continue adding images and specimen corrections as I catalogue the collection.",
-          "The code is public, with source credits for the catalogue data and photographs."
-        ]
-      }
-    ],
-    "featured": false,
-    "tile_text": "My coin collection as an interactive catalogue. A map and flag grid lead to each country, then its issuers and coins, with notes where my coin differs from the catalogue.",
-    "repo": "https://github.com/cercit/coins",
-    "try": [
-      {
-        "label": "Run the site, then open http://localhost:4321",
-        "code": "git clone https://github.com/cercit/coins.git\ncd coins\nnpm install\nnpm run serve"
-      }
-    ]
+    "in_short": {
+      "problem": "Generated PDFs leave big gaps or push a small section onto another page.",
+      "who": "Anyone turning Markdown, Typst or a web page into a PDF.",
+      "call": "Measure how full each page is after it is made, and stop before the text gets too small to read.",
+      "result": "One study document went from 26 pages to 17, with average page fill up from 72% to 96%. That result belongs to that document."
+    }
   },
   {
     "slug": "wpl",
@@ -716,31 +765,95 @@
         "label": "Download the dataset with the Kaggle CLI (needs a free Kaggle API token)",
         "code": "pip install kaggle\nkaggle datasets download cercit/womens-premier-league-complete-dataset-20232026 --unzip"
       }
-    ]
+    ],
+    "in_short": {
+      "problem": "WPL match, squad and auction records use different names for the same player, so they do not join.",
+      "who": "Anyone asking who was worth the money in the league.",
+      "call": "Use fixed player IDs where they exist and checked name matches elsewhere. Explain the blanks instead of filling them with averages.",
+      "result": "Nine files public on Kaggle for the 2023 to 2026 seasons, with a notebook of 11 charts."
+    }
   },
   {
-    "slug": "iitr",
-    "title": "Learning PM in public",
-    "category": "product",
-    "status": "Live site",
-    "kicker": "My IIT Roorkee × Masai course, class by class",
-    "summary": "A roadmap for my Product Management with Applied AI course: a short readable note for each class, the assignments I've finished and the projects they turned into.",
-    "role": "",
-    "image": "iitr.jpg",
-    "image_dark": "iitr-dark.jpg",
-    "alt": "Course tracker home page: Learning product management, in public, with the module timeline",
-    "external": "https://samsm.vercel.app/IITR/",
+    "slug": "coins",
+    "title": "World of Coins",
+    "category": "personal",
+    "status": "Personal project",
+    "kicker": "Browse my collection by country and issuer",
+    "summary": "I organised my coin collection into an interactive catalogue. A map and flag grid lead to each country, then its issuers and coins. I also record when a specimen differs from the catalogue type.",
+    "role": "I curate the collection, define its organisation and correct specimen details. AI tools helped build the site and process images.",
+    "image": "coins.jpg",
+    "image_dark": "coins-dark.jpg",
+    "alt": "World of Coins catalogue with world-map navigation and curated exhibitions",
     "links": [
       {
-        "label": "Code on GitHub",
-        "url": "https://github.com/cercit/IITR"
+        "label": "Browse the collection",
+        "url": "https://samsm.vercel.app/coins/"
+      },
+      {
+        "label": "View code",
+        "url": "https://github.com/cercit/coins"
       }
     ],
-    "facts": [],
-    "intro": "",
-    "sections": [],
+    "facts": [
+      {
+        "label": "Navigation",
+        "value": "World map and flags"
+      },
+      {
+        "label": "Hierarchy",
+        "value": "Country, issuer, authority"
+      },
+      {
+        "label": "Data source",
+        "value": "Numista collection export"
+      }
+    ],
+    "intro": "World of Coins is my personal collection catalogue. I wanted the structure to retain who issued each coin, including dynasties and princely states that sit within a modern country.",
+    "sections": [
+      {
+        "title": "Country is only the first level",
+        "paragraphs": [
+          "The catalogue groups coins by country, issuer and ruling authority. India, for example, includes historical issues as well as the Republic.",
+          "The map and flag grid open the same view. Search helps reach countries that are hard to select on the map."
+        ]
+      },
+      {
+        "title": "Describe the piece I own",
+        "paragraphs": [
+          "A Numista entry describes a coin type. My specimen may be a restrike, replica or have a different composition.",
+          "I added specimen notes so those differences are visible. An unknown material stays unknown rather than inheriting a figure that belongs to the original type."
+        ]
+      },
+      {
+        "title": "Update the collection without rebuilding the layout",
+        "paragraphs": [
+          "The site builds its catalogue from a Numista export. An image-processing step crops coin photographs and removes backgrounds.",
+          "Checks compare the country write-ups against the collection records, including material claims and fixed counts."
+        ]
+      },
+      {
+        "title": "Still cataloguing",
+        "paragraphs": [
+          "The catalogue is a working personal project. I continue adding images and specimen corrections as I catalogue the collection.",
+          "The code is public, with source credits for the catalogue data and photographs."
+        ]
+      }
+    ],
     "featured": false,
-    "repo": "https://github.com/cercit/IITR"
+    "tile_text": "My coin collection as an interactive catalogue. A map and flag grid lead to each country, then its issuers and coins, with notes where my coin differs from the catalogue.",
+    "repo": "https://github.com/cercit/coins",
+    "try": [
+      {
+        "label": "Run the site, then open http://localhost:4321",
+        "code": "git clone https://github.com/cercit/coins.git\ncd coins\nnpm install\nnpm run serve"
+      }
+    ],
+    "in_short": {
+      "problem": "A plain country list loses who issued a coin, such as dynasties and princely states inside today's countries.",
+      "who": "Collectors, starting with me.",
+      "call": "Sort by country, then issuer, then ruling authority, and note where my coin differs from the catalogue.",
+      "result": "My collection, browsable by map and flag. I am still cataloguing."
+    }
   },
   {
     "slug": "pm-portfolio",
@@ -818,6 +931,7 @@
         "label": "Static site: clone and serve it, then open http://localhost:8000",
         "code": "git clone https://github.com/cercit/IITR.git\ncd IITR\npython -m http.server 8000"
       }
-    ]
+    ],
+    "unlisted": true
   }
 ]

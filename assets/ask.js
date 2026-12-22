@@ -10,6 +10,7 @@
     '#cws-btn{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;border:0;border-radius:999px;background:#0a84ff;color:#fff;font:600 17px/1.2 var(--font,"DM Sans",Arial,sans-serif);box-shadow:0 10px 30px #0006;cursor:pointer;transition:transform .2s}' +
     '#cws-btn:hover{transform:translateY(-2px)}#cws-btn img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center;border:2px solid #fff}' +
     '#cws-btn[aria-expanded=true]{display:none}' +
+    '@media (min-width:521px){#cws-btn .cws-btn-t{max-width:170px;overflow:hidden;white-space:nowrap;transition:max-width .25s}#cws-btn.cws-small:not(:hover):not(:focus-visible){padding:8px;gap:0}#cws-btn.cws-small:not(:hover):not(:focus-visible) .cws-btn-t{max-width:0}}' +
     '#cws{--cws-bg:#000;--cws-head:rgba(28,28,30,.94);--cws-ink:#f5f5f7;--cws-muted:#98989f;--cws-line:#2c2c2e;--cws-them:#26252a;--cws-field:#1c1c1e;--cws-glass:rgba(255,255,255,.1);--cws-pill:rgba(70,70,74,.85);' +
       'position:fixed;right:22px;bottom:22px;z-index:91;width:420px;height:min(660px,calc(100vh - 44px));display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--cws-bg);color:var(--cws-ink);box-shadow:0 24px 70px #0008;border:1px solid var(--cws-line);font-family:var(--font,"DM Sans",Arial,sans-serif)}' +
     '[data-theme=light] #cws{--cws-bg:#fff;--cws-head:rgba(246,246,246,.96);--cws-ink:#111;--cws-muted:#6e6e73;--cws-line:#e0e0e4;--cws-them:#e9e9eb;--cws-field:#fff;--cws-glass:rgba(0,0,0,.06);--cws-pill:rgba(232,232,236,.95)}' +
@@ -75,6 +76,9 @@
   btn.id = 'cws-btn'; btn.type = 'button';
   btn.setAttribute('aria-controls', 'cws'); btn.setAttribute('aria-label', 'Chat with Sameer'); btn.setAttribute('aria-expanded', 'false');
   btn.innerHTML = '<img src="' + PHOTO + '" alt="" width="38" height="38"><span class="cws-btn-t">Chat with Sameer</span>';
+  // The full label greets the visitor, then shrinks to the photo so it stops covering the page. Hover or Tab brings it back.
+  var small = function () { btn.classList.add('cws-small'); window.removeEventListener('scroll', small); };
+  setTimeout(small, 5000); window.addEventListener('scroll', small, { passive: true });
 
   var box = document.createElement('section');
   box.id = 'cws'; box.hidden = true; box.setAttribute('aria-label', 'Chat with Sameer');

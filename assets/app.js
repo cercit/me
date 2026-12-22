@@ -65,6 +65,38 @@
     applyTheme(theme);
   }
 
+  // The top bar slides away when you scroll down and comes back when you scroll up.
+  function initTopBar() {
+    const bar = document.querySelector('.site-header');
+    if (!bar) return;
+    const root = document.documentElement;
+    let last = Math.max(0, window.scrollY);
+    let waiting = false;
+
+    function show(on) {
+      bar.classList.toggle('is-away', !on);
+      root.classList.toggle('bar-over-page', on && window.scrollY > bar.offsetHeight);
+    }
+
+    function update() {
+      waiting = false;
+      const y = Math.max(0, window.scrollY); // a phone can bounce above the top
+      const moved = y - last;
+      if (y <= bar.offsetHeight) show(true); // near the top it always stays
+      else if (Math.abs(moved) < 8) return; // a tiny movement should not make it flicker
+      else show(moved < 0);
+      last = y;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (waiting) return;
+      waiting = true;
+      window.requestAnimationFrame(update);
+    }, { passive: true });
+    bar.addEventListener('focusin', () => show(true)); // someone moving by keyboard must see where they are
+    update();
+  }
+
   function initMenu() {
     const dialog = document.getElementById('menuDialog');
     const toggle = document.getElementById('menuToggle');
@@ -395,6 +427,7 @@
     initImageReveal();
     initTheme();
     initReveal();
+    initTopBar();
     initMenu();
     initWorkFilters();
     initCopyEmail();

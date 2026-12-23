@@ -189,9 +189,7 @@ html,body{overflow-x:clip}
 
 /* Contact, Dec 2026: what I'm open to on the left, one row of equal-height controls on the right, then a quiet end strip.
    Everything lines up with the page's own left and right edges. The strip keeps its right side free for the chat button. */
-:root{--strip:#11121a}
-[data-theme=light]{--strip:#e0e4ec}
-.contact-footer{padding:0}
+.contact-footer{padding:0;background:none}
 .ct{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;padding-block:40px}
 .ct-main{flex:1 1 340px;min-width:0}
 .ct h2{font-size:26px;line-height:1.2}
@@ -205,12 +203,11 @@ html,body{overflow-x:clip}
 .ct-pill button svg{width:17px;height:17px}
 .ct-pill button:hover{color:var(--green)}
 .ct-pill [data-copy-status]{position:absolute;inset:0 48px 0 0;display:flex;align-items:center;padding-left:18px;border-radius:999px 0 0 999px;font-size:16px;font-weight:600;color:var(--ink);pointer-events:none}
-.ct-pill [data-copy-status]:not(:empty){background:var(--pale)}
+.ct-pill [data-copy-status]:not(:empty){background:var(--canvas)}
 .ct-icons{display:flex;gap:12px}
 .ct-icons a{display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;color:var(--ink);transition:color .2s ease,border-color .2s ease}
 .ct-icons a:hover{color:var(--green);border-color:var(--green)}
 .contact-footer a:focus-visible,.contact-footer button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-.ct-end{background:var(--strip)}
 .contact-footer .footer-fine{justify-content:flex-start;flex-wrap:wrap;gap:4px 24px;margin-block:0;padding:19px 80px 19px 0;font-size:15px;line-height:1.5}
 .contact-footer .footer-fine a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
 .contact-footer .footer-fine a:hover{text-decoration-color:var(--green)}
@@ -300,7 +297,7 @@ html,body{overflow-x:clip}
    (tools/make-textures.py). Gold with dark text is the button we want clicked, in both themes and on every sub-site. */
 :root{--grain:url(textures/grain-dark.png);--act:#f5a623;--act-ink:#14110a}
 [data-theme=light]{--grain:url(textures/grain-light.png)}
-body,.contact-footer,.ct-end,dialog{background-image:var(--grain)}
+body,dialog{background-image:var(--grain)}
 .enhanced .site-header{background:none;box-shadow:none}
 .enhanced .site-header::before{content:"";position:absolute;z-index:-1;inset:0 -100vmax;background:var(--canvas) var(--grain)}
 [data-theme] .button:not(.button-secondary),[data-theme] .desktop-nav .resume-link{background:var(--act);border-color:var(--act);color:var(--act-ink)}

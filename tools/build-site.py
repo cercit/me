@@ -37,7 +37,7 @@ def short_desc(p):
 
 # Sub-site pages listed in sitemap.xml (canonical addresses; noindexed pages left out)
 SUBSITE_URLS = [
-    'IITR/', 'IITR/roadmap.html', 'IITR/projects.html',
+    'IITR/', 'IITR/roadmap.html', 'IITR/projects.html', 'IITR/tasks.html', 'IITR/learning.html',
     'GTAVI/'] + [f'GTAVI/day-{i:02}.html' for i in range(1, 10)] + [
     'finstack/', 'finstack/about/', 'finstack/selection/', 'finstack/launch/',
     'finstack/built/', 'finstack/built/idea-and-market.html', 'finstack/built/prd.html', 'finstack/built/sprint-plan.html', 'finstack/built/wireframe.html', 'finstack/built/decisions-log.html',
@@ -64,6 +64,10 @@ ICONS = {
     'github': _icon('<path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>'),
     'kaggle': _icon('<path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.358"/>'),
 }
+# the shared bar and contact band for the sub-sites (assets/frame.js) use the same icons
+_frame = Path(__file__).resolve().parents[1] / 'assets' / 'frame.js'
+_frame.write_text(re.sub(r'/\*ICONS\*/.*?/\*END\*/', lambda m: '/*ICONS*/' + json.dumps(ICONS) + '/*END*/', _frame.read_text(encoding='utf-8'), flags=re.S), encoding='utf-8', newline='\n')
+
 def contact_icons(prefix):
     links = (('linkedin', 'LinkedIn', 'https://www.linkedin.com/in/sameersm'), ('github', 'GitHub', 'https://github.com/cercit'), ('kaggle', 'Kaggle', 'https://www.kaggle.com/cercit'), ('resume', 'Resume (PDF)', prefix + 'assets/Resume_Sameer_Mittimani_PM.pdf'))
     return ''.join(f'<a href="{url}" aria-label="{name}" title="{name}">{ICONS[key]}</a>' for key, name, url in links)
@@ -94,7 +98,7 @@ def page(title, desc, body, active='', prefix='', base='', path=None, share=None
 <meta name="author" content="Sameer Shreenivas Mittimani">
 <meta name="theme-color" content="#0a0a0f"><meta property="og:title" content="{e(full_title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website">
 {canon}<meta property="og:image" content="{ORIGIN}{share[0] if share else 'assets/images/sameer.jpg'}"><meta property="og:image:width" content="900"><meta property="og:image:height" content="900"><meta property="og:image:alt" content="{e(share[1]) if share else 'Sameer Shreenivas Mittimani'}"><meta name="twitter:card" content="summary_large_image">{schema}
-<script>try{{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}}catch(e){{}}</script><link rel="icon" type="image/svg+xml" href="{prefix}assets/favicon.svg"><link rel="stylesheet" href="{prefix}assets/fonts.css"><link rel="stylesheet" href="{prefix}assets/style.css?v=40">{'<link rel="stylesheet" href="assets/home.css?v=40">' if active == 'home' else ''}<script defer src="{prefix}assets/app.js?v=40"></script><script defer src="{prefix}assets/ask.js?v=40"></script></head>
+<script>try{{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}}catch(e){{}}</script><link rel="icon" type="image/svg+xml" href="{prefix}assets/favicon.svg"><link rel="stylesheet" href="{prefix}assets/fonts.css"><link rel="stylesheet" href="{prefix}assets/style.css?v=41">{'<link rel="stylesheet" href="assets/home.css?v=41">' if active == 'home' else ''}<script defer src="{prefix}assets/app.js?v=41"></script><script defer src="{prefix}assets/ask.js?v=41"></script></head>
 <body>{GTM_BODY}{LOADER if active == 'home' else ''}<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header wrap"><a class="brand" href="{prefix or './'}" aria-label="Sameer Mittimani, home"><span class="monogram" aria-hidden="true"><span>S</span>ameer</span></a><nav class="desktop-nav" aria-label="Main navigation">{navlinks()}<a class="resume-link" href="{prefix}assets/Resume_Sameer_Mittimani_PM.pdf">Resume {ARROW}<span class="sr-only"> (PDF)</span></a></nav><div class="header-tools"><button class="icon-button theme-button" data-theme-toggle aria-label="Switch to light theme"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button id="menuToggle" class="menu-toggle" aria-controls="menuDialog" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button></div></header>
 <dialog id="menuDialog" aria-label="Navigation"><div class="dialog-top"><span class="eyebrow">Navigation</span><button id="menuClose" class="icon-button" aria-label="Close menu">×</button></div><nav aria-label="Mobile navigation">{navlinks()}<a href="{prefix}assets/Resume_Sameer_Mittimani_PM.pdf">Resume (PDF) {ARROW}</a></nav><p>Chennai, India</p></dialog>
@@ -227,7 +231,7 @@ def section_video(s):
     return f'<figure class="supplemental-image"><video src="../assets/video/{v["src"]}" poster="../assets/video/{v["poster"]}" aria-label="{e(v["label"])}" controls playsinline preload="none" width="1920" height="1080" style="display:block;width:100%;height:auto"></video><figcaption>{e(v["caption"])}</figcaption></figure>' if v else ''
 for n,p in enumerate(LOCAL):
     facts = ''.join(f'<div><dt>{e(f["label"])}</dt><dd>{e(f["value"])}</dd></div>' for f in p['facts'])
-    links = actions(p['links'],'button button-secondary')
+    links = actions(p['links'][:1],'button') + actions(p['links'][1:],'button button-secondary')  # the first link is the one we want clicked
     source_note = ''
     toc = ''.join(f'<a href="#{s.get('id') or f'section-{i}'}"><span>{i:02}</span>{e(s["title"])}</a>' for i,s in enumerate(p['sections'],1))
     sections = ''.join(f'<section id="{s.get('id') or f'section-{i}'}" class="case-section"><span class="section-number">{i:02}</span><h2>{e(s["title"])}</h2>'+''.join(f'<p>{e(text)}</p>' for text in s['paragraphs'])+section_video(s)+'</section>' for i,s in enumerate(p['sections'],1))

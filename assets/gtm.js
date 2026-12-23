@@ -3,4 +3,4 @@
 
 /* "Chat with Sameer" on every sub-site too: load the same widget the main pages use, once the page is ready.
    Main pages load ask.js themselves (and not this file); the check below stops a second copy anyway. */
-(function(d){function go(){if(d.getElementById('cws-host')||d.querySelector('script[src*="/assets/ask.js"]'))return;var s=d.createElement('script');s.defer=true;s.src='https://samsm.vercel.app/assets/ask.js?v=40';d.body.appendChild(s);}if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',go);else go();})(document);
+(function(d){function go(){if(d.getElementById('cws-host')||d.querySelector('script[src*="/assets/ask.js"]'))return;var s=d.createElement('script');s.defer=true;s.src='https://samsm.vercel.app/assets/ask.js?v=41';d.body.appendChild(s);}if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',go);else go();})(document);

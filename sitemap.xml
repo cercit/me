@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://samsm.vercel.app/</loc></url>
   <url><loc>https://samsm.vercel.app/work.html</loc></url>
+  <url><loc>https://samsm.vercel.app/analytics/</loc></url>
+  <url><loc>https://samsm.vercel.app/product/</loc></url>
   <url><loc>https://samsm.vercel.app/about.html</loc></url>
   <url><loc>https://samsm.vercel.app/projects/bulk-diesel.html</loc></url>
   <url><loc>https://samsm.vercel.app/projects/cercit.html</loc></url>

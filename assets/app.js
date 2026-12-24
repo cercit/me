@@ -20,7 +20,7 @@
     function applyTheme(nextTheme, persist = false) {
       theme = nextTheme;
       root.dataset.theme = theme;
-      if (themeColor) themeColor.content = theme === 'dark' ? '#0a0a0f' : '#f6f7fa';
+      if (themeColor) themeColor.content = theme === 'dark' ? '#1b1c21' : '#e7e5e1';
       const next = theme === 'light' ? 'dark' : 'light';
       const label = `Switch to ${next} theme`;
 
@@ -43,6 +43,8 @@
 
     buttons.forEach((button) => {
       button.addEventListener('click', () => {
+        root.classList.add('s-fade');
+        window.setTimeout(() => root.classList.remove('s-fade'), 700);
         applyTheme(theme === 'light' ? 'dark' : 'light', true);
       });
     });
@@ -104,7 +106,7 @@
     if (!dialog || !toggle) return;
 
     const supportsModal = typeof dialog.showModal === 'function';
-    const desktop = window.matchMedia('(min-width: 901px)');
+    const desktop = window.matchMedia('(min-width: 1001px)');
     let focusDestination = null;
     let restoreTrigger = true;
 
@@ -342,7 +344,17 @@
       status.textContent = message;
       statusTimers.set(status, window.setTimeout(() => {
         status.textContent = '';
-      }, 6500));
+      }, 2600));
+    }
+
+    // On success the ring closes around the button and ends in a tick, like the sign-in in the reel
+    function celebrate(button) {
+      if (!button.querySelector('.copy-ring')) {
+        button.insertAdjacentHTML('beforeend', '<svg class="copy-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" pathLength="100"/></svg><svg class="copy-tick" viewBox="0 0 44 44" aria-hidden="true"><path pathLength="24" d="M14.5 22.8l5 5 10-10.6"/></svg>');
+        void button.offsetWidth;
+      }
+      button.classList.add('is-copied');
+      window.setTimeout(() => button.classList.remove('is-copied'), 2600);
     }
 
     buttons.forEach((button) => {
@@ -357,6 +369,7 @@
 
         try {
           await navigator.clipboard.writeText(emailAddress);
+          celebrate(button);
           showStatus(status, 'Email copied.');
         } catch (_) {
           showStatus(status, `Copy failed. Email: ${emailAddress}.`);
@@ -369,25 +382,21 @@
     const motionOk = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
     if (!motionOk || !('IntersectionObserver' in window)) return;
 
-    const targets = [...document.querySelectorAll([
-      '.selected-work .section-heading', '.selected-work .project-card', '.tile-grid .tile',
-      '.ai-section .section-heading', '.ai-grid article',
-      '.lead', '.mini', '.h-story-intro', '.h-roles', '.kit', '.notes-pane',
-      '.about-preview', '.career-section .section-heading', '.career-grid article',
-      '.about-section', '.approach-section', '.offscreen', '.education',
-      '.work-grid .project-card', '.case-facts', '.case-section', '.next-project'
-    ].join(','))];
+    const cards = '.lead, .mini > a, .h-roles, .kit, .notes-pane, .row-list a, .career-list, .approach-grid, .education, .next-card, .ct';
+    const flat = '.h-story-intro, .about-section > div:first-child, .offscreen, .case-section';
+    const targets = [...document.querySelectorAll(`${cards}, ${flat}`)];
     if (!targets.length) return;
 
     targets.forEach((el, i) => {
       el.classList.add('reveal');
+      if (el.matches(flat)) el.classList.add('flat');
       el.style.setProperty('--reveal-delay', `${(i % 4) * 70}ms`);
     });
 
     // The class is only needed while the element fades in. Removing it
     // afterwards leaves hover and filter styles to the normal rules.
     function settle(el) {
-      el.classList.remove('reveal', 'is-visible');
+      el.classList.remove('reveal', 'is-visible', 'flat');
       el.style.removeProperty('--reveal-delay');
     }
 
@@ -408,23 +417,7 @@
     }, 4000);
   }
 
-  function initImageReveal() {
-    if (!window.matchMedia('(hover: none)').matches) return;
-    let shown = null;
-    document.querySelectorAll('main img').forEach((img) => {
-      if (img.closest('.tile, .lead, .mini, .row-list, .notes-pane')) return; // tiles open their project on the first tap
-      img.addEventListener('click', (event) => {
-        // First tap shows the picture; a second tap follows any link around it
-        if (img !== shown && img.closest('a')) event.preventDefault();
-        if (shown && shown !== img) shown.classList.remove('img-reveal');
-        img.classList.toggle('img-reveal', img !== shown);
-        shown = img === shown ? null : img;
-      });
-    });
-  }
-
   function init() {
-    initImageReveal();
     initTheme();
     initReveal();
     initTopBar();

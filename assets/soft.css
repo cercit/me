@@ -1,0 +1,191 @@
+/* Soft UI kit, Dec 2026. One material for every site: page, cards and controls share one colour, and depth comes
+   only from two shadows (light from the top left, shade at the bottom right). Measured from the reference reel:
+   surface #e7e5e1 / #1b1c21, card shadow 18px 18px 30px, field shadow inset 5px 5px 10px, groove 8px 8px 16px.
+   Colours, shadows and sizes are the --s-* variables. Every site uses these names, so a change here reaches all of them. */
+
+/* Registered as colours, so a change of theme fades instead of jumping */
+@property --s-bg { syntax: '<color>'; inherits: true; initial-value: #e7e5e1; }
+@property --s-face { syntax: '<color>'; inherits: true; initial-value: #eeece8; }
+@property --s-lo { syntax: '<color>'; inherits: true; initial-value: rgb(139 129 122 / .4); }
+@property --s-hi { syntax: '<color>'; inherits: true; initial-value: rgb(255 255 255 / .85); }
+@property --s-ink { syntax: '<color>'; inherits: true; initial-value: #29282a; }
+@property --s-ink-2 { syntax: '<color>'; inherits: true; initial-value: #494642; }
+@property --s-label { syntax: '<color>'; inherits: true; initial-value: #57534e; }
+@property --s-accent { syntax: '<color>'; inherits: true; initial-value: #ff5a36; }
+@property --s-accent-ink { syntax: '<color>'; inherits: true; initial-value: #b3320f; }
+@property --s-rim { syntax: '<color>'; inherits: true; initial-value: rgb(255 255 255 / 0); }
+
+:root, [data-theme=light] {
+  --s-bg: #e7e5e1;          /* the material: page, cards, controls */
+  --s-face: #eeece8;        /* a touch lighter: the raised part of a switch or a tab */
+  --s-lo: rgb(139 129 122 / .4);    /* shade */
+  --s-hi: rgb(255 255 255 / .85);   /* highlight */
+  --s-rim: rgb(255 255 255 / 0);    /* the rim of light on a raised button: only needed in the dark */
+  --s-ink: #29282a;         /* headings and strong text */
+  --s-ink-2: #494642;       /* body text */
+  --s-label: #57534e;       /* small labels, icons at rest */
+  --s-accent: #ff5a36;      /* ring, dots, tick, active icon. Never for small text */
+  --s-accent-ink: #b3320f;  /* the accent when it is text */
+  --s-act: #ff5a36;         /* the one button we want clicked */
+  --s-act-ink: #1f0a04;
+  --s-off: #bdb7b2;         /* a dot that is not on */
+  --s-line-lo: rgb(139 129 122 / .34);
+  --s-line-hi: rgb(255 255 255 / .9);
+  --s-window-lo: rgb(60 48 40 / .34);
+  --s-window-hi: rgb(255 255 255 / .3);
+  --s-ok: #226b40; --s-warn: #8a5a00; --s-bad: #b3261e;
+  color-scheme: light;
+}
+[data-theme=dark] {
+  --s-bg: #1b1c21;
+  --s-face: #26272c;
+  --s-lo: rgb(0 0 0 / .46);
+  --s-hi: rgb(255 255 255 / .055);
+  --s-rim: rgb(255 255 255 / .06);
+  --s-ink: #ecebe6;
+  --s-ink-2: #c6c5c2;
+  --s-label: #aeadaf;
+  --s-accent: #ff5a36;
+  --s-accent-ink: #ff8568;
+  --s-act: #ff5a36;
+  --s-act-ink: #1f0a04;
+  --s-off: #43444a;
+  --s-line-lo: rgb(0 0 0 / .5);
+  --s-line-hi: rgb(255 255 255 / .07);
+  --s-window-lo: rgb(0 0 0 / .5);
+  --s-window-hi: rgb(255 255 255 / .1);
+  --s-ok: #7ccf9c; --s-warn: #f0c05a; --s-bad: #ff9a90;
+  color-scheme: dark;
+}
+:root { --s-k: 1; }                                   /* shadow size: smaller on a phone */
+@media (max-width: 700px) { :root { --s-k: .68; } }
+
+:root, [data-theme] {
+  /* raised, from a chip to the main card */
+  --s-up-1: calc(3px * var(--s-k)) calc(3px * var(--s-k)) calc(7px * var(--s-k)) var(--s-lo), calc(-3px * var(--s-k)) calc(-3px * var(--s-k)) calc(7px * var(--s-k)) var(--s-hi);
+  --s-up-2: calc(6px * var(--s-k)) calc(6px * var(--s-k)) calc(14px * var(--s-k)) var(--s-lo), calc(-6px * var(--s-k)) calc(-6px * var(--s-k)) calc(14px * var(--s-k)) var(--s-hi);
+  --s-up-3: calc(11px * var(--s-k)) calc(11px * var(--s-k)) calc(24px * var(--s-k)) var(--s-lo), calc(-11px * var(--s-k)) calc(-11px * var(--s-k)) calc(24px * var(--s-k)) var(--s-hi);
+  --s-up-4: calc(18px * var(--s-k)) calc(18px * var(--s-k)) calc(34px * var(--s-k)) var(--s-lo), calc(-18px * var(--s-k)) calc(-18px * var(--s-k)) calc(34px * var(--s-k)) var(--s-hi);
+  /* pressed in: a tab track, a field, the deep groove of the dial */
+  --s-in-1: inset 2.5px 2.5px 5px var(--s-lo), inset -2.5px -2.5px 5px var(--s-hi);
+  --s-in-2: inset 5px 5px 10px var(--s-lo), inset -5px -5px 10px var(--s-hi);
+  --s-in-3: inset 8px 8px 16px var(--s-lo), inset -8px -8px 16px var(--s-hi);
+  /* the rim: all round, twice as bright at the top left where the light comes from. Add it after the raised shadow of a button: box-shadow: var(--s-up-2), var(--s-edge) */
+  --s-edge: inset 0 0 0 1px var(--s-rim), inset 1px 1px 1px var(--s-rim);
+  --s-knob: 2px 2px 5px var(--s-lo), -1px -1px 3px var(--s-hi);
+  /* a line pressed into the surface: shade above, light below */
+  --s-groove: linear-gradient(var(--s-line-lo) 0 1px, var(--s-line-hi) 1px 2px);
+  --s-r-xl: 44px; --s-r-l: 32px; --s-r-m: 22px; --s-r-s: 14px; --s-r-pill: 999px;
+  --s-ease: cubic-bezier(.3, .7, .2, 1);
+  --s-focus: 3px solid var(--s-accent-ink);
+}
+@media (max-width: 700px) { :root, [data-theme] { --s-r-xl: 34px; --s-r-l: 26px; --s-r-m: 18px; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* only while the switch is being used (the class is there for that moment), so a page never fades in from the wrong theme */
+  :root.s-fade { transition: --s-bg .5s ease, --s-face .5s ease, --s-lo .5s ease, --s-hi .5s ease, --s-rim .5s ease, --s-ink .5s ease, --s-ink-2 .5s ease, --s-label .5s ease, --s-accent-ink .5s ease; }
+}
+
+/* ---------- Pieces. Use the class, or give your own selector the same three lines. ---------- */
+
+.s-card { background: var(--s-bg); border: 0; border-radius: var(--s-r-l); box-shadow: var(--s-up-3); }
+.s-card-xl { border-radius: var(--s-r-xl); box-shadow: var(--s-up-4); }
+.s-well { background: var(--s-bg); border: 0; border-radius: var(--s-r-m); box-shadow: var(--s-in-2); }
+.s-line { height: 2px; border: 0; background: var(--s-groove); }
+
+/* A picture set into the surface: the edge throws a little shade on it */
+.s-window { position: relative; display: block; overflow: hidden; border-radius: var(--s-r-m); box-shadow: -1px -1px 2px var(--s-lo), 2px 2px 4px var(--s-hi); isolation: isolate; }
+.s-window > img, .s-window > picture > img, .s-window > video { display: block; width: 100%; height: auto; }
+.s-window::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 5px 5px 11px var(--s-window-lo), inset -3px -3px 8px var(--s-window-hi); pointer-events: none; }
+
+/* Buttons: raised, and really pressed while the finger is down */
+.s-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px;
+  border: 0; border-radius: var(--s-r-pill); background: var(--s-bg); color: var(--s-ink); box-shadow: var(--s-up-2), var(--s-edge);
+  font: 600 16px/1.2 var(--font, 'DM Sans', Arial, sans-serif); letter-spacing: -.01em; text-align: center; text-decoration: none; cursor: pointer;
+  transition: box-shadow .22s var(--s-ease), color .2s ease, transform .22s var(--s-ease);
+}
+.s-btn:hover { color: var(--s-accent-ink); }
+.s-btn:active { box-shadow: var(--s-in-2); transform: scale(.985); }
+.s-btn-main, .s-btn-main:hover {
+  background: var(--s-act); color: var(--s-act-ink); font-weight: 700;
+  box-shadow: var(--s-up-2), inset 1.5px 1.5px 2px rgb(255 255 255 / .38), inset -2px -2px 5px rgb(0 0 0 / .16);
+}
+.s-btn-main:hover { filter: brightness(1.05); }
+.s-btn-main:active { box-shadow: inset 4px 4px 9px rgb(0 0 0 / .32), inset -3px -3px 7px rgb(255 255 255 / .25); }
+.s-disc {
+  display: grid; place-items: center; flex: none; width: 50px; height: 50px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--s-bg); color: var(--s-ink); box-shadow: var(--s-up-2), var(--s-edge); cursor: pointer; text-decoration: none;
+  transition: box-shadow .22s var(--s-ease), color .2s ease;
+}
+.s-disc:hover { color: var(--s-accent-ink); }
+.s-disc:active { box-shadow: var(--s-in-2); }
+
+/* Tabs: a pressed track, the chosen one raised. soft.js slides the pill; without it the chosen tab is simply raised */
+.s-seg { position: relative; display: inline-flex; align-items: center; padding: 5px; border-radius: var(--s-r-pill); background: var(--s-bg); box-shadow: var(--s-in-1); }
+.s-seg > a, .s-seg > button {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 20px; border: 0; border-radius: var(--s-r-pill);
+  background: none; color: var(--s-label); font: 600 16px/1.2 var(--font, 'DM Sans', Arial, sans-serif); letter-spacing: -.01em; white-space: nowrap; text-decoration: none; cursor: pointer; transition: color .25s ease;
+}
+.s-seg > a:hover, .s-seg > button:hover { color: var(--s-ink); }
+.s-seg > [aria-current], .s-seg > [aria-pressed=true], .s-seg > [aria-selected=true] { color: var(--s-ink); }
+.s-seg:not(.has-pill) > [aria-current], .s-seg:not(.has-pill) > [aria-pressed=true], .s-seg:not(.has-pill) > [aria-selected=true] { background: var(--s-face); box-shadow: var(--s-knob), var(--s-edge); }
+.s-pill { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: var(--s-r-pill); background: var(--s-face); box-shadow: var(--s-knob), var(--s-edge); opacity: 0; transition: transform .42s var(--s-ease), width .42s var(--s-ease), opacity .25s ease; pointer-events: none; }
+
+/* A field: icon, small label, value */
+.s-field { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 8px 22px; border: 0; border-radius: var(--s-r-pill); background: var(--s-bg); color: var(--s-ink); box-shadow: var(--s-in-2); }
+.s-field > svg { flex: none; color: var(--s-label); }
+.s-field small, .s-label { display: block; font-size: 14px; line-height: 1.4; color: var(--s-label); }
+input.s-field, textarea.s-field, select.s-field { font: inherit; }
+
+/* A label: a small fact you cannot press ("Notes", "Working demo"). It lies flat: a dot and words, no shape, so nobody tries to press it.
+   Another meaning, another dot: .s-chip.done::before { background: var(--s-ok); }. A chip that is a link or a button is raised. */
+.s-chip { display: inline-flex; align-items: center; gap: 8px; color: var(--s-ink-2); font-size: 14.5px; font-weight: 600; line-height: 1.4; vertical-align: middle; }
+:root :has(> .s-chip + .s-chip) { align-items: center; column-gap: 18px; }
+a.s-chip, button.s-chip { padding: 6px 14px; border: 0; border-radius: var(--s-r-pill); background: var(--s-bg); box-shadow: var(--s-up-1), var(--s-edge); text-decoration: none; cursor: pointer; }
+a.s-chip:hover, button.s-chip:hover { color: var(--s-accent-ink); }
+a.s-chip:active, button.s-chip:active { box-shadow: var(--s-in-1); }
+.s-chip::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--s-accent); }
+
+/* Step dots: the current one stretches into a dash */
+.s-dots { display: flex; align-items: center; gap: 9px; }
+.s-dots i { width: 7px; height: 7px; border-radius: 9px; background: var(--s-off); transition: width .35s var(--s-ease), background-color .35s ease; }
+.s-dots i.on { width: 20px; background: var(--s-accent); }
+.s-dots i.done { background: var(--s-accent); }
+
+/* The dial: a round groove, a raised disc in the middle, and one short orange arc travelling in the groove */
+.s-dial { --size: 160px; position: relative; display: grid; place-items: center; flex: none; width: var(--size); height: var(--size); border-radius: 50%; background: var(--s-bg); box-shadow: inset calc(var(--size) * .05) calc(var(--size) * .05) calc(var(--size) * .1) var(--s-lo), inset calc(var(--size) * -.05) calc(var(--size) * -.05) calc(var(--size) * .1) var(--s-hi); }
+.s-dial-disc { position: relative; z-index: 1; display: grid; place-items: center; width: 66%; height: 66%; border-radius: 50%; overflow: hidden; background: var(--s-bg); color: var(--s-ink); box-shadow: calc(var(--size) * .05) calc(var(--size) * .05) calc(var(--size) * .1) var(--s-lo), calc(var(--size) * -.05) calc(var(--size) * -.05) calc(var(--size) * .1) var(--s-hi); }
+.s-dial-disc img { width: 100%; height: 100%; object-fit: cover; }
+.s-dial-arc { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.s-dial-arc circle { fill: none; stroke: var(--s-accent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 100; }
+/* the ring draws itself once, like a loading ring, and stays a full circle. A ring that shows a value sets --ring to it and stops there. */
+@media (prefers-reduced-motion: no-preference) { .s-dial-arc circle { animation: s-ring 1.7s cubic-bezier(.6, 0, .3, 1) .25s both; } }
+@keyframes s-ring { from { stroke-dashoffset: var(--ring, 100); } to { stroke-dashoffset: 0; } }
+/* only for waiting signs (Resume Tailor) */
+@keyframes s-turn { from { transform: rotate(-90deg); } to { transform: rotate(270deg); } }
+
+/* The sun and moon switch */
+.s-switch { position: relative; flex: none; width: 70px; height: 38px; padding: 0; border: 0; border-radius: var(--s-r-pill); background: var(--s-bg); box-shadow: var(--s-in-1); cursor: pointer; }
+.s-switch::before { content: ""; position: absolute; inset: -4px; } /* 46px tall for a finger */
+.s-knob { position: absolute; top: 4px; left: 4px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--s-face); color: var(--s-accent); box-shadow: var(--s-knob); transition: transform .45s var(--s-ease); }
+.s-knob svg { grid-area: 1 / 1; width: 17px; height: 17px; transition: opacity .3s ease, transform .45s var(--s-ease); }
+[data-theme=dark] .s-knob { transform: translateX(32px); }
+[data-theme=dark] .s-sun, :root:not([data-theme=dark]) .s-moon { opacity: 0; transform: rotate(-90deg) scale(.6); }
+
+/* For anyone: a clear focus ring, and real edges when the system asks for more contrast */
+/* The trail at the top left: Sameer > section > this page, at most three buttons. Raised = you can go there, pressed in = you are here.
+   assets/frame.js draws the same one on the sub-sites. */
+.s-trail, .s-rest { display: flex; align-items: center; gap: 10px; }
+.s-trail { flex: none; margin-right: auto; }
+.s-trail .s-btn { flex: none; min-height: 48px; padding: 0 20px; font-size: 16px; line-height: 1.2; white-space: nowrap; }
+.s-trail .s-btn[aria-current] { color: var(--s-accent-ink); box-shadow: var(--s-in-1); }
+.s-name { font-size: 23px; font-weight: 700; letter-spacing: -.06em; line-height: 1; color: var(--s-ink); }
+.s-name span { color: var(--s-accent-ink); }
+.s-chev { flex: none; width: 15px; height: 15px; color: var(--s-label); }
+@media (max-width: 1000px) { .s-trail .s-btn { min-height: 44px; padding: 0 18px; } }
+
+.s-btn:focus-visible, .s-disc:focus-visible, .s-seg > :focus-visible, .s-switch:focus-visible, a.s-card:focus-visible, .s-field:focus-visible, .s-field:has(:focus-visible) { outline: var(--s-focus); outline-offset: 3px; }
+@media (prefers-contrast: more) { .s-card, .s-btn, .s-disc, .s-field, .s-seg, .s-switch, a.s-chip, button.s-chip { border: 1px solid var(--s-ink-2); } }
+@media (forced-colors: active) { .s-card, .s-btn, .s-disc, .s-field, .s-seg, .s-switch, a.s-chip, button.s-chip { border: 1px solid ButtonText; } }
+@media (prefers-reduced-motion: reduce) { .s-btn, .s-disc, .s-pill, .s-knob, .s-knob svg, .s-seg > *, .s-dots i { transition: none; } }
+@media print { :root, [data-theme] { --s-bg: #fff; --s-up-1: none; --s-up-2: none; --s-up-3: none; --s-up-4: none; --s-in-1: none; --s-in-2: none; --s-in-3: none; --s-ink: #000; --s-ink-2: #222; --s-label: #444; } }

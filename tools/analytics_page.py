@@ -80,4 +80,4 @@ def body(prefix='../', V=51):
 {card('Old or new?', 'Share of people who took a serious step. Only while an A/B test runs.', slot('m-ab', False), LIVE, '')}
 {card('Behind the scenes', 'Is the counter itself healthy?', slot('m-box', False), LIVE, '')}
 </section>
-</div><script defer src="{prefix}assets/analytics.js?v={V}"></script>'''
+</div><script defer src="{prefix}assets/analytics.js?v={V}-2"></script>'''

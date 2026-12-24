@@ -14,23 +14,13 @@
 @property --s-accent { syntax: '<color>'; inherits: true; initial-value: #ff5a36; }
 @property --s-accent-ink { syntax: '<color>'; inherits: true; initial-value: #b3320f; }
 @property --s-rim { syntax: '<color>'; inherits: true; initial-value: rgb(255 255 255 / 0); }
-@property --s-lift { syntax: '<color>'; inherits: true; initial-value: rgb(255 255 255 / 0); }
-@property --s-lift-2 { syntax: '<color>'; inherits: true; initial-value: rgb(255 255 255 / 0); }
-@property --s-tile { syntax: '<color>'; inherits: true; initial-value: #e7e5e1; }
-@property --s-pit { syntax: '<color>'; inherits: true; initial-value: #e7e5e1; }
-@property --s-sink { syntax: '<color>'; inherits: true; initial-value: rgb(0 0 0 / 0); }
 
 :root, [data-theme=light] {
   --s-bg: #e7e5e1;          /* the material: page, cards, controls */
   --s-face: #eeece8;        /* a touch lighter: the raised part of a switch or a tab */
   --s-lo: rgb(139 129 122 / .4);    /* shade */
   --s-hi: rgb(255 255 255 / .85);   /* highlight */
-  --s-rim: rgb(255 255 255 / 0);    /* the rim of light on a raised piece: only needed in the dark */
-  /* The layers. On light, the two shadows are enough. On dark, a weak screen swallows them, so there every layer has its own shade:
-     page < tile (lift) < button (lift-2), and pressed pieces are darker than the page (sink). They are part of the shadows below, so every raised or pressed piece gets them by itself. */
-  --s-lift: rgb(255 255 255 / 0); --s-lift-2: rgb(255 255 255 / 0); --s-sink: rgb(0 0 0 / 0);
-  --s-top: #eeece8;   /* like --s-face, for a piece that also has a raised shadow (--s-up-1, --s-up-2): on dark that shadow already makes it lighter */
-  --s-tile: #e7e5e1; --s-pit: #e7e5e1;   /* the finished colour of a tile and of a pressed field: for a dialog, or for a piece that covers something inside a tile or a field */
+  --s-rim: rgb(255 255 255 / 0);    /* the rim of light on a raised button: only needed in the dark */
   --s-ink: #29282a;         /* headings and strong text */
   --s-ink-2: #494642;       /* body text */
   --s-label: #57534e;       /* small labels, icons at rest */
@@ -48,20 +38,18 @@
 }
 [data-theme=dark] {
   --s-bg: #1b1c21;
-  --s-face: #3d3e44;
+  --s-face: #26272c;
   --s-lo: rgb(0 0 0 / .46);
   --s-hi: rgb(255 255 255 / .055);
-  --s-rim: rgb(255 255 255 / .1);
-  --s-lift: rgb(255 255 255 / .09); --s-lift-2: rgb(255 255 255 / .155); --s-sink: rgb(0 0 0 / .36);
-  --s-top: #1b1c21; --s-tile: #303035; --s-pit: #111215;
+  --s-rim: rgb(255 255 255 / .06);
   --s-ink: #ecebe6;
   --s-ink-2: #c6c5c2;
   --s-label: #aeadaf;
   --s-accent: #ff5a36;
-  --s-accent-ink: #ff8c71;
+  --s-accent-ink: #ff8568;
   --s-act: #ff5a36;
   --s-act-ink: #1f0a04;
-  --s-off: #63646b;
+  --s-off: #43444a;
   --s-line-lo: rgb(0 0 0 / .5);
   --s-line-hi: rgb(255 255 255 / .07);
   --s-window-lo: rgb(0 0 0 / .5);
@@ -74,15 +62,14 @@
 
 :root, [data-theme] {
   /* raised, from a chip to the main card */
-  --s-up-1: calc(3px * var(--s-k)) calc(3px * var(--s-k)) calc(7px * var(--s-k)) var(--s-lo), calc(-3px * var(--s-k)) calc(-3px * var(--s-k)) calc(7px * var(--s-k)) var(--s-hi), inset 0 0 0 100vmax var(--s-lift-2);
-  --s-cast-2: calc(6px * var(--s-k)) calc(6px * var(--s-k)) calc(14px * var(--s-k)) var(--s-lo), calc(-6px * var(--s-k)) calc(-6px * var(--s-k)) calc(14px * var(--s-k)) var(--s-hi);   /* only what falls on the page: for a button with a colour of its own */
-  --s-up-2: var(--s-cast-2), inset 0 0 0 100vmax var(--s-lift-2);
-  --s-up-3: calc(11px * var(--s-k)) calc(11px * var(--s-k)) calc(24px * var(--s-k)) var(--s-lo), calc(-11px * var(--s-k)) calc(-11px * var(--s-k)) calc(24px * var(--s-k)) var(--s-hi), inset 0 0 0 1px var(--s-rim), inset 0 0 0 100vmax var(--s-lift);
-  --s-up-4: calc(18px * var(--s-k)) calc(18px * var(--s-k)) calc(34px * var(--s-k)) var(--s-lo), calc(-18px * var(--s-k)) calc(-18px * var(--s-k)) calc(34px * var(--s-k)) var(--s-hi), inset 0 0 0 1px var(--s-rim), inset 0 0 0 100vmax var(--s-lift);
+  --s-up-1: calc(3px * var(--s-k)) calc(3px * var(--s-k)) calc(7px * var(--s-k)) var(--s-lo), calc(-3px * var(--s-k)) calc(-3px * var(--s-k)) calc(7px * var(--s-k)) var(--s-hi);
+  --s-up-2: calc(6px * var(--s-k)) calc(6px * var(--s-k)) calc(14px * var(--s-k)) var(--s-lo), calc(-6px * var(--s-k)) calc(-6px * var(--s-k)) calc(14px * var(--s-k)) var(--s-hi);
+  --s-up-3: calc(11px * var(--s-k)) calc(11px * var(--s-k)) calc(24px * var(--s-k)) var(--s-lo), calc(-11px * var(--s-k)) calc(-11px * var(--s-k)) calc(24px * var(--s-k)) var(--s-hi);
+  --s-up-4: calc(18px * var(--s-k)) calc(18px * var(--s-k)) calc(34px * var(--s-k)) var(--s-lo), calc(-18px * var(--s-k)) calc(-18px * var(--s-k)) calc(34px * var(--s-k)) var(--s-hi);
   /* pressed in: a tab track, a field, the deep groove of the dial */
-  --s-in-1: inset 2.5px 2.5px 5px var(--s-lo), inset -2.5px -2.5px 5px var(--s-hi), inset 0 0 0 100vmax var(--s-sink);
-  --s-in-2: inset 5px 5px 10px var(--s-lo), inset -5px -5px 10px var(--s-hi), inset 0 0 0 100vmax var(--s-sink);
-  --s-in-3: inset 8px 8px 16px var(--s-lo), inset -8px -8px 16px var(--s-hi), inset 0 0 0 100vmax var(--s-sink);
+  --s-in-1: inset 2.5px 2.5px 5px var(--s-lo), inset -2.5px -2.5px 5px var(--s-hi);
+  --s-in-2: inset 5px 5px 10px var(--s-lo), inset -5px -5px 10px var(--s-hi);
+  --s-in-3: inset 8px 8px 16px var(--s-lo), inset -8px -8px 16px var(--s-hi);
   /* the rim: all round, twice as bright at the top left where the light comes from. Add it after the raised shadow of a button: box-shadow: var(--s-up-2), var(--s-edge) */
   --s-edge: inset 0 0 0 1px var(--s-rim), inset 1px 1px 1px var(--s-rim);
   --s-knob: 2px 2px 5px var(--s-lo), -1px -1px 3px var(--s-hi);
@@ -95,7 +82,7 @@
 @media (max-width: 700px) { :root, [data-theme] { --s-r-xl: 34px; --s-r-l: 26px; --s-r-m: 18px; } }
 @media (prefers-reduced-motion: no-preference) {
   /* only while the switch is being used (the class is there for that moment), so a page never fades in from the wrong theme */
-  :root.s-fade { transition: --s-bg .5s ease, --s-face .5s ease, --s-lo .5s ease, --s-hi .5s ease, --s-rim .5s ease, --s-lift .5s ease, --s-lift-2 .5s ease, --s-sink .5s ease, --s-tile .5s ease, --s-pit .5s ease, --s-ink .5s ease, --s-ink-2 .5s ease, --s-label .5s ease, --s-accent-ink .5s ease; }
+  :root.s-fade { transition: --s-bg .5s ease, --s-face .5s ease, --s-lo .5s ease, --s-hi .5s ease, --s-rim .5s ease, --s-ink .5s ease, --s-ink-2 .5s ease, --s-label .5s ease, --s-accent-ink .5s ease; }
 }
 
 /* ---------- Pieces. Use the class, or give your own selector the same three lines. ---------- */
@@ -121,7 +108,7 @@
 .s-btn:active { box-shadow: var(--s-in-2); transform: scale(.985); }
 .s-btn-main, .s-btn-main:hover {
   background: var(--s-act); color: var(--s-act-ink); font-weight: 700;
-  box-shadow: var(--s-cast-2), inset 1.5px 1.5px 2px rgb(255 255 255 / .38), inset -2px -2px 5px rgb(0 0 0 / .16);
+  box-shadow: var(--s-up-2), inset 1.5px 1.5px 2px rgb(255 255 255 / .38), inset -2px -2px 5px rgb(0 0 0 / .16);
 }
 .s-btn-main:hover { filter: brightness(1.05); }
 .s-btn-main:active { box-shadow: inset 4px 4px 9px rgb(0 0 0 / .32), inset -3px -3px 7px rgb(255 255 255 / .25); }
@@ -166,8 +153,8 @@ a.s-chip:active, button.s-chip:active { box-shadow: var(--s-in-1); }
 .s-dots i.done { background: var(--s-accent); }
 
 /* The dial: a round groove, a raised disc in the middle, and one short orange arc travelling in the groove */
-.s-dial { --size: 160px; position: relative; display: grid; place-items: center; flex: none; width: var(--size); height: var(--size); border-radius: 50%; background: var(--s-bg); box-shadow: inset calc(var(--size) * .05) calc(var(--size) * .05) calc(var(--size) * .1) var(--s-lo), inset calc(var(--size) * -.05) calc(var(--size) * -.05) calc(var(--size) * .1) var(--s-hi), inset 0 0 0 100vmax var(--s-sink); }
-.s-dial-disc { position: relative; z-index: 1; display: grid; place-items: center; width: 66%; height: 66%; border-radius: 50%; overflow: hidden; background: var(--s-bg); color: var(--s-ink); box-shadow: calc(var(--size) * .05) calc(var(--size) * .05) calc(var(--size) * .1) var(--s-lo), calc(var(--size) * -.05) calc(var(--size) * -.05) calc(var(--size) * .1) var(--s-hi), inset 0 0 0 100vmax var(--s-lift-2); }
+.s-dial { --size: 160px; position: relative; display: grid; place-items: center; flex: none; width: var(--size); height: var(--size); border-radius: 50%; background: var(--s-bg); box-shadow: inset calc(var(--size) * .05) calc(var(--size) * .05) calc(var(--size) * .1) var(--s-lo), inset calc(var(--size) * -.05) calc(var(--size) * -.05) calc(var(--size) * .1) var(--s-hi); }
+.s-dial-disc { position: relative; z-index: 1; display: grid; place-items: center; width: 66%; height: 66%; border-radius: 50%; overflow: hidden; background: var(--s-bg); color: var(--s-ink); box-shadow: calc(var(--size) * .05) calc(var(--size) * .05) calc(var(--size) * .1) var(--s-lo), calc(var(--size) * -.05) calc(var(--size) * -.05) calc(var(--size) * .1) var(--s-hi); }
 .s-dial-disc img { width: 100%; height: 100%; object-fit: cover; }
 .s-dial-arc { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
 .s-dial-arc circle { fill: none; stroke: var(--s-accent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 100; }
@@ -201,4 +188,4 @@ a.s-chip:active, button.s-chip:active { box-shadow: var(--s-in-1); }
 @media (prefers-contrast: more) { .s-card, .s-btn, .s-disc, .s-field, .s-seg, .s-switch, a.s-chip, button.s-chip { border: 1px solid var(--s-ink-2); } }
 @media (forced-colors: active) { .s-card, .s-btn, .s-disc, .s-field, .s-seg, .s-switch, a.s-chip, button.s-chip { border: 1px solid ButtonText; } }
 @media (prefers-reduced-motion: reduce) { .s-btn, .s-disc, .s-pill, .s-knob, .s-knob svg, .s-seg > *, .s-dots i { transition: none; } }
-@media print { :root, [data-theme] { --s-bg: #fff; --s-up-1: none; --s-up-2: none; --s-cast-2: none; --s-up-3: none; --s-up-4: none; --s-in-1: none; --s-in-2: none; --s-in-3: none; --s-ink: #000; --s-ink-2: #222; --s-label: #444; } }
+@media print { :root, [data-theme] { --s-bg: #fff; --s-up-1: none; --s-up-2: none; --s-up-3: none; --s-up-4: none; --s-in-1: none; --s-in-2: none; --s-in-3: none; --s-ink: #000; --s-ink-2: #222; --s-label: #444; } }

@@ -72,14 +72,14 @@
     D.forEach(function (x) { at[x[0]] = x[1]; }); for (d = first; d <= g.last; d = back(d, -1)) if (g.skip.indexOf(d) < 0) L.push([date(d), at[d] || 0]);
     var F = [['People', s ? nf(s.people) : few, time], ['Visits', s ? nf(s.visits) : few, 'one person can come twice'], ['Page views', nf(views), 'on all twelve sites'], ['Stayed', s ? share(s.stayed, s.visits) : '–', 'of the visits'], ['Time on the site', s ? secs(s.secs) : '–', 'on average per person']];
     put('ga-tiles', F.map(function (f) { return tile(f[0], f[1], f[2]); }).join('')); put('ga-now', '<dl class="an-facts an-five">' + F.map(function (f) { return '<div><dt>' + f[1] + '</dt><dd>' + f[0].toLowerCase() + (f[0] === 'Stayed' ? ', of the visits' : f[0] === 'Time on the site' ? ', on average' : '') + '</dd></div>'; }).join('') + '</dl>', date(first) + ' to ' + date(g.last, 1) + '.');
-    var old = Math.round((noon(J.now.slice(0, 10)) - noon(g.last)) / 864e5), all = g.whole ? 'All days since ' + date(g.first) + '. ' : '', name = function (z) { return AREA[z[0]] || z[0]; }, stay = function (z) { return '<b>' + nf(z[1]) + '</b>' + (z[2] ? ', ' + nf(z[2]) + ' stayed' : ''); };
+    var old = Math.round((noon(J.now.slice(0, 10)) - noon(g.last)) / 864e5), all = g.whole ? 'All days since ' + date(g.first) + '. ' : '', name = function (z) { return AREA[z[0]] || z[0]; }, stay = function (z) { return '<b>' + nf(z[1]) + '</b>' + (z[2] ? ', ' + nf(z[2]) + ' stayed' : ''); }, folk = function (z) { return '<b>' + nf(z[1]) + '</b>' + (z[2] ? ', ' + some(z[2], 'visit', 'visits') + ' stayed' : ''); };
     put('ga-days', L.length ? cols(L, 'Page views', [L[0][0], L[L.length - 1][0]]) : none(), (best ? 'Best day: ' + date(best[0]) + ', ' + nf(best[1]) + ' page views. ' : '') + 'Last full day from Google: ' + date(g.last) + '.' + (old > 4 ? ' ▲ That is ' + old + ' days ago: the reading has stopped.' : ''));
     put('ga-from', g.sources.length ? rows(g.sources, stay) : none(), all + '"Direct" means typed in, or opened from an app that doesn\'t say.');
     var few7 = function (L) { var A = L.filter(function (z) { return z[0] !== 'Other'; }), rest = L.filter(function (z) { return z[0] === 'Other'; }).concat(A.slice(7)); return A.slice(0, 7).map(function (z) { return [name(z), z[1]]; }).concat(rest.length ? [['Everything else', rest.reduce(function (n, z) { return n + z[1]; }, 0)]] : []); };
     put('ga-areas', g.areas.length ? rows(few7(g.areas)) : none(), all.trim());
     var robots = g.countries.filter(function (z) { return z[0] !== 'Other' && z[0] !== '??' && z[1] >= 15 && (z[2] || 0) < z[1] * .1; }).map(function (z) { return land(z[0]); });
-    put('ga-lands', g.countries.length ? rows(g.countries.slice(0, 8).map(function (z) { return [land(z[0]), z[1], z[2]]; }), stay) : none(), all + (robots.length ? robots.join(' and ') + ': hardly any of these visits lasted, so most of them are robots.' : ''));
-    put('ga-devices', g.devices.length ? rows(g.devices.map(function (z) { return [DEV[z[0]] || z[0], z[1], z[2]]; }), stay) : none(), all.trim());
+    put('ga-lands', g.countries.length ? rows(g.countries.slice(0, 8).map(function (z) { return [land(z[0]), z[1], z[2]]; }), folk) : none(), all + (robots.length ? robots.join(' and ') + ': hardly any of these visits lasted, so most of them are robots.' : ''));
+    put('ga-devices', g.devices.length ? rows(g.devices.map(function (z) { return [DEV[z[0]] || z[0], z[1], z[2]]; }), folk) : none(), all.trim());
   }
   // the table of measures: always there, a number as soon as there is one
   function measures() {

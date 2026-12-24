@@ -112,6 +112,7 @@
     put('m-box', table(['What', 'Now'], [['Events kept', nf(x.rows) + ' of 3,00,000' + (x.rows > 240000 ? ' ▲ nearly full' : '')], ['Counting since', J.since ? date(J.since, 1) : 'not started'], ['Kinds of errors', x.kinds.length ? x.kinds.map(function (k) { return k[0] + ' ' + k[1]; }).join(', ') : 'none']], true));
   }
   function when(bad) {
+    root.classList.remove('an-wait');   // everything is in place now: show it in one go, so nothing jumps
     var t = J ? J.now.slice(11, 16) : '', here = LOCAL ? 'On this laptop, only test visits. ' : ''; [].forEach.call(root.querySelectorAll('.an-f.live'), function (e) { e.textContent = J && J.own ? 'Live' : 'Up to yesterday'; }); root.classList.toggle('empty', !(J && J.all)); root.classList.toggle('own', !!(J && J.own));
     $('when').textContent = !J ? 'The numbers can\'t be reached right now. The page tries again every minute.' : bad ? 'No connection. These numbers are from ' + t + '.' : here + (!J.since ? 'Counting began on 24 December 2026. The first numbers show up a day later.' : J.own ? 'Exact numbers, only for you: ' + date(J.from) + ' to ' + date(J.to, 1) + ', updated at ' + t + '.' : !J.all ? 'Counting started on ' + date(J.since, 1) + '. The first numbers appear from 10 people on.' : date(J.from) + ' to ' + date(J.to, 1) + ', rounded down to fives.');
     if (bad) $('live').textContent = 'No connection.';

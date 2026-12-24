@@ -14,7 +14,7 @@ def body(prefix='../', V=51):
     f = FACTS; n = lambda x: f'{x:,}'
     facts = [(n(f['pages']), 'pages'), (str(f['sites']), 'small sites in one'), (f"{f['classes']} + {f['workshops']}", 'classes and workshops with notes'), (n(round(f['words'], -3)), 'words, about'), (str(f['countries']), 'countries in the coin collection'), (str(f['github']), 'public projects on GitHub')]
     return f'''<link rel="stylesheet" href="{prefix}assets/analytics.css?v={V}">
-<div class="an wrap" id="an"><div class="an-head"><div><h1>Site analytics</h1><p class="an-lead">What happens on this site, counted without names. I look at it once a week and change what doesn't work.</p></div>
+<div class="an wrap an-wait" id="an"><div class="an-head"><div><h1>Site analytics</h1><p class="an-lead">What happens on this site, counted without names. I look at it once a week and change what doesn't work.</p></div>
 <span class="s-seg an-days" data-seg id="an-days" role="group" aria-label="Period">{''.join(f'<button type="button" data-d="{d}" aria-label="{t}" aria-pressed="{str(d == 30).lower()}">{t if not d else str(d) + chr(60) + "i> days" + chr(60) + "/i>"}</button>' for d, t in ((7, '7 days'), (14, '14 days'), (30, '30 days'), (90, '90 days'), (0, 'All time')))}</span></div>
 <nav class="s-seg an-tabs" data-seg id="an-tabs" aria-label="Parts of this page"><a href="#overview" aria-current="true">Overview</a><a href="#visitors">Visitors</a><a href="#github">GitHub</a><a href="#linkedin">LinkedIn</a><a href="#quality">Quality</a><a href="#about">About</a><a href="#private" hidden>Private</a></nav>
 <p class="an-when" id="an-when"><noscript>The numbers need JavaScript.</noscript></p><p class="sr-only" role="status" id="an-live"></p>
@@ -80,4 +80,4 @@ def body(prefix='../', V=51):
 {card('Old or new?', 'Share of people who took a serious step. Only while an A/B test runs.', slot('m-ab', False), LIVE, '')}
 {card('Behind the scenes', 'Is the counter itself healthy?', slot('m-box', False), LIVE, '')}
 </section>
-</div><script defer src="{prefix}assets/analytics.js?v={V}-2"></script>'''
+</div><script defer src="{prefix}assets/analytics.js?v={V}"></script>'''

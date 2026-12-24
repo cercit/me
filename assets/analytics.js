@@ -81,11 +81,12 @@
     put('ga-lands', g.countries.length ? rows(g.countries.slice(0, 8).map(function (z) { return [land(z[0]), z[1], z[2]]; }), folk) : none(), all + (robots.length ? robots.join(' and ') + ': hardly any of these visits lasted, so most of them are robots.' : ''));
     put('ga-devices', g.devices.length ? rows(g.devices.map(function (z) { return [DEV[z[0]] || z[0], z[1], z[2]]; }), folk) : none(), all.trim());
   }
+  function tested(no, more) { var t = J.rag && J.rag.test; return t && t.answers ? t.answers.first + ' of ' + t.answers.n + (more ? ' test questions right at the first try, ' + date(t.day) : '') : no; }
   // the table of measures: always there, a number as soon as there is one
   function measures() {
     var a = J.all, p = a ? a.people : 0, wait = 'not yet', s = J.speed.phone || J.speed.pc || J.speed.tablet, g = J.github, e = J.errors;
     var N = { serious: !a ? wait : a.serious != null ? share(a.serious, p) : p < 30 ? 'from 30 people on' : 'under 10 people', stayed: !a ? wait : a.engaged == null ? 'under 10 people' : share(a.engaged, p), projects: !a ? wait : a.projects == null ? 'under 10 people' : share(a.projects, p),
-      lcp: s && s.lcp != null ? (s.lcp / 1000).toFixed(1) + ' seconds' : wait, errors: !J.since ? wait : e.n === 0 ? 'none' : e.n == null ? 'a few' : nf(e.n), github: g && g.days.length ? nf(g.days.reduce(function (n, d) { return n + d[1]; }, 0)) + ' since ' + date(g.days[0][0]) : wait };
+      lcp: s && s.lcp != null ? (s.lcp / 1000).toFixed(1) + ' seconds' : wait, errors: !J.since ? wait : e.n === 0 ? 'none' : e.n == null ? 'a few' : nf(e.n), github: g && g.days.length ? nf(g.days.reduce(function (n, d) { return n + d[1]; }, 0)) + ' since ' + date(g.days[0][0]) : wait, chat: tested(wait) };
     Object.keys(N).forEach(function (i) { put('n-' + i, esc(N[i])); $('n-' + i).classList.toggle('no', N[i] === wait); });
   }
   function visitors() {
@@ -97,7 +98,7 @@
     put('devices', J.devices.length ? rows(J.devices.map(function (z) { return [DEV[z[0]] || z[0], z[1], z[2], z[3]]; }), extra) : none(), biggest(J.devices, p, function (n) { return DEV[n] || n; }, function (n) { return 'More than half come on a ' + n.toLowerCase() + ', so I test that first.'; }, function (n) { return 'The biggest group: ' + n.toLowerCase() + '.'; }));
     put('countries', J.countries.length ? rows(J.countries.map(function (z) { return [land(z[0]), z[1]]; })) : none());
     put('back', a && a.back != null ? '<p class="an-big">' + share(a.back, p) + '</p>' : none(), a && a.back != null ? 'At least: some browsers forget the random number after a week. No goal, because a recruiter may need one visit only.' : '');
-    var c = J.chat, few = 'by under 10 people'; put('chat', c ? table(['Question', 'Answer'], [['Is it used?', some(c.people, 'person', 'people') + ' opened it'], ['Do people ask?', c.asked == null ? few : some(c.asked, 'question', 'questions') + (own ? ', ' + c.good + ' good and ' + c.bad + ' bad marks' : '')], ['Does it work?', (c.ms != null ? 'answers in ' + (c.ms / 1000).toFixed(1) + ' seconds, ' : '') + (c.failed === 0 ? 'none failed' : c.failed == null ? 'a few failed' : nf(c.failed) + ' failed')], ['Is it right?', root.dataset.chat]], true) : none());
+    var c = J.chat, few = 'by under 10 people'; put('chat', c ? table(['Question', 'Answer'], [['Is it used?', some(c.people, 'person', 'people') + ' opened it'], ['Do people ask?', c.asked == null ? few : some(c.asked, 'question', 'questions') + (own ? ', ' + c.good + ' good and ' + c.bad + ' bad marks' : '')], ['Does it work?', (c.ms != null ? 'answers in ' + (c.ms / 1000).toFixed(1) + ' seconds, ' : '') + (c.failed === 0 ? 'none failed' : c.failed == null ? 'a few failed' : nf(c.failed) + ' failed')], ['Is it right?', tested('not tested yet', 1)]], true) : none());
   }
   function github() {
     var g = J.github; if (!g) { put('gh-tiles', ''); ['gh-days', 'gh-repos', 'gh-from'].forEach(function (i) { put(i, none('No numbers yet. My laptop brings them once a day.')); }); return; }
@@ -118,6 +119,25 @@
     put('li-days', D.length ? cols(D.map(function (d) { return [date(d[0]), d[1]]; }), 'Times shown', [date(D[0][0]), date(D[D.length - 1][0])]) : none(P.length ? 'No numbers per day yet, only for single posts.' : wait), D.length ? 'Best day: ' + date(top[0]) + ', shown ' + nf(top[1]) + ' times. Last day in the file: ' + date(l.day) + '.' + (J.own && old > 14 ? ' ▲ Time for a new export.' : '') : '');
     put('li-posts', P.length ? table(['Post of', 'Shown', 'Reached', 'Reactions', 'New followers'], P.slice(0, 8).map(function (z) { return [date(z[0]), nf(z[1]), nf(z[2]), nf(z[3]), nf(z[4])]; })) : none(wait));
     put('li-here', src ? '<p class="an-big">' + nf(src[1]) + '</p>' : none(J.own ? 'Nobody yet.' : null), (src ? (src[2] != null ? nf(src[2]) + ' of them stayed' : '') + (J.own && src[3] != null ? ', ' + nf(src[3]) + ' took a serious step' : '') + '. ' : '') + 'LinkedIn counts how often a post is shown, this site counts people. So the two don\'t make a funnel.');
+  }
+  // the AI chat is a RAG: the search first, the answer after. Test results come from the laptop, real questions only as totals
+  function aichat() {
+    var r = J.rag || {}, t = r.test, u = r.use, was = t && t.before || {}, N = {}, G = t || {};
+    var of = function (a, n) { return nf(a) + ' of ' + nf(n) + (n >= 100 && a && a < n ? ' (' + Math.floor(100 * a / n) + '%)' : ''); }, sec = function (x) { return Math.round(x.half) + ' and ' + Math.round(x.slow) + ' seconds'; };
+    // name, group, the number, of how many, good if this is true
+    [['found', 'search', 'found', 'n', function (q) { return q >= .9; }], ['useful', 'search', 'right', 'pieces', function (q) { return q >= .5; }], ['right', 'answers', 'first', 'n', function (q) { return q === 1; }], ['faith', 'faith', 'ok', 'n', function (q) { return q >= .95; }], ['read', 'read', 'ok', 'n', function (q) { return q >= .95; }],
+      ['traps', 'traps', 'ok', 'n', function (q) { return q === 1; }], ['quiet', 'quiet', 'no', 'n', function (q) { return q < .02; }], ['failed', 'failed', 'no', 'n', function (q) { return q < .02; }]].forEach(function (z) {
+      var x = G[z[1]], b = was[z[1]]; if (x && x[z[3]]) N[z[0]] = [of(x[z[2]], x[z[3]]), z[4](x[z[2]] / x[z[3]]), b && b[z[3]] && z[0] !== 'read' ? of(b[z[2]], b[z[3]]) : ''];
+    });
+    if (G.time) N.time = [sec(G.time), Math.round(G.time.half) <= 6 && Math.round(G.time.slow) <= 15, was.time ? sec(was.time) : '']; if (t) N.cost = ['₹0', true, '']; if (N.read) N.read[3] = 'read on ' + date(G.read.day);
+    if (u) [['missing', .2], ['broke', .02]].forEach(function (z) { var n = u[z[0] === 'broke' ? 'failed' : 'missing'], top = n == null ? 9 : n; N[z[0]] = [n == null ? 'under 10 of ' + nf(u.asked) : of(n, u.asked), top / u.asked < z[1] ? true : n == null ? null : false, '']; });
+    if (u && u.up != null && u.up + u.down) N.thumbs = [of(u.up, u.up + u.down), u.up + u.down < 10 ? null : u.up / (u.up + u.down) >= .8, ''];
+    ['found', 'useful', 'right', 'faith', 'read', 'traps', 'quiet', 'time', 'failed', 'cost', 'missing', 'broke', 'thumbs'].forEach(function (i) {
+      var x = N[i], few = i === 'thumbs' ? 'from 10 marks on' : 'not yet'; put('r-' + i, x ? esc(x[0]) + (x[1] == null ? '' : '<small class="' + (x[1] ? 'an-ok">✓ good' : 'an-bad">▲ not yet') + '</small>') + (x[3] ? '<small>' + esc(x[3]) + '</small>' : '') + (x[2] ? '<small>before: ' + esc(x[2]) + '</small>' : '') : few); $('r-' + i).classList.toggle('no', !x);
+    });
+    $('r-missed').textContent = t && t.missed && t.missed.length ? 'The right note didn\'t come for: ' + t.missed.map(function (q) { return '"' + q + '"'; }).join(', ') + '.' : '';
+    $('r-asked').textContent = u ? some(u.asked, 'question', 'questions') + ' in this time' + (J.own ? '.' : ', rounded down.') : 'Appears from 10 people on.';
+    [].forEach.call(root.querySelectorAll('.an-f.test'), function (e) { e.textContent = t ? 'Tested on ' + date(t.day) : 'Tested every Sunday'; });
   }
   function quality() {
     var LIM = [['lcp', 'Page opens in', 2500, 4000, function (v) { return (v / 1000).toFixed(1) + ' s'; }], ['inp', 'Reacts to a tap', 200, 500, function (v) { return v + ' ms'; }], ['cls', 'Jumps', 100, 250, function (v) { return (v / 1000).toFixed(2); }]], html = '', bad = {}, first;
@@ -140,7 +160,7 @@
     $('when').textContent = !J ? 'The numbers can\'t be reached right now. The page tries again every minute.' : bad ? 'No connection. These numbers are from ' + t + '.' : here + (!J.since ? 'Counting began on 24 December 2026. The first numbers show up a day later.' : J.own ? 'Exact numbers, only for you: ' + date(J.from) + ' to ' + date(J.to, 1) + ', updated at ' + t + '.' : !J.all ? 'Counting started on ' + date(J.since, 1) + '. The first numbers appear from 10 people on.' : date(J.from) + ' to ' + date(J.to, 1) + ', rounded down to fives.');
     if (bad) $('live').textContent = 'No connection.';
   }
-  function draw() { [overview, measures, visitors, google, github, linkedin, quality, mine].forEach(function (f) { try { f(); } catch (e) { setTimeout(function () { throw e; }); } }); when(); if (location.hash === '#private' && J.mine && document.getElementById('private').hidden) show(document.getElementById('private')); }
+  function draw() { [overview, measures, visitors, google, github, linkedin, aichat, quality, mine].forEach(function (f) { try { f(); } catch (e) { setTimeout(function () { throw e; }); } }); when(); if (location.hash === '#private' && J.mine && document.getElementById('private').hidden) show(document.getElementById('private')); }
   function load(say) {
     var my = ++asked; last = Date.now();
     return fetch(FROM, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ days: days, key: key }) }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { if (my !== asked) return j; J = j; draw(); if (say) $('live').textContent = say; return j; }, function () { if (my === asked) when(true); });
@@ -154,7 +174,7 @@
   }
   addEventListener('hashchange', function () { route(); }); addEventListener('popstate', function () { route(); });
   $('tabs').addEventListener('click', function (e) { var a = e.target.closest('a'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (location.hash !== a.hash) history.pushState(null, '', a.hash); route(); });
-  root.addEventListener('click', function (e) { if (!e.target.closest('a.an-go')) return; e.preventDefault(); history.pushState(null, '', '#google'); route(); scrollTo(0, 0); });
+  root.addEventListener('click', function (e) { var a = e.target.closest('a.an-go'); if (!a) return; e.preventDefault(); history.pushState(null, '', a.hash); route(); scrollTo(0, 0); });
   $('days').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; days = +b.dataset.d; [].forEach.call(this.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b); }); load('Numbers for ' + (days ? days + ' days.' : 'all time.')); });
   // off switch
   function off(set) { try { if (set != null) localStorage.setItem('sm-off', set ? '1' : ''); return !!localStorage.getItem('sm-off'); } catch (e) { return false; } }

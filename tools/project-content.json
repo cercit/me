@@ -310,6 +310,10 @@
       {
         "label": "Watch the 67-second video",
         "url": "#ask-sameer"
+      },
+      {
+       "label": "See the test results",
+       "url": "../analytics/#ai-chat"
       }
     ],
     "facts": [
@@ -323,7 +327,7 @@
       },
       {
         "label": "Tested with",
-        "value": "80 fixed questions, every Sunday"
+        "value": "204 fixed questions, every Sunday"
       }
     ],
     "intro": "My notes, class notes and public repos are too much for anyone to read. So I put a chat on this site. You ask a question and an AI version of me answers, only from what is already public.",
@@ -332,7 +336,7 @@
         "id": "ask-sameer",
         "title": "What it does",
         "paragraphs": [
-          "Ask about a project, a skill or my background, and it answers in my voice with a button to the page that has more. Ask to talk to me or for my resume, and it passes the message to me.",
+          "Ask about a project, a skill or my background, and it answers in my voice with a button to the page that has more. Ask for my resume or my contact, and it gives you the page. Ask to talk to me, and it passes the message on.",
           "To try it, use the chat button at the bottom right of this page."
         ],
         "video": {
@@ -352,13 +356,13 @@
       {
         "title": "What it must refuse",
         "paragraphs": [
-          "A last check asks for a rewrite when the answer sounds like AI, and removes any link to my site or GitHub that isn't on my approved list. Most of the product work was here: deciding what the chat must refuse, such as guessed links, private repos and work numbers."
+          "A last check asks for a rewrite when the answer sounds like AI or repeats a mistake it once made about me, and removes any link to my site or GitHub that isn't on my approved list. Most of the product work was here: deciding what the chat must refuse, such as guessed links, private repos and work numbers."
         ]
       },
       {
         "title": "How I test it",
         "paragraphs": [
-          "I test it with 80 fixed questions. They run against the live chat every Sunday, after my notes are updated: 43 check that every link opens, 37 check what the answers say."
+          "I test it with 204 fixed questions. They run against the live chat every Sunday, after my notes are updated: 46 check that every link opens, 68 check what the answers say, 60 check that the right note is found, and 30 are traps my notes can't answer. The results are on Site analytics."
         ]
       },
       {
@@ -373,7 +377,7 @@
       "problem": "My notes, class notes and public projects are too much for anyone to read.",
       "who": "A visitor who wants one answer about my work.",
       "call": "Decide what it must refuse before what it can say: guessed links, private projects and work numbers.",
-      "result": "Live on every page of this site, answering from 162 public notes. 80 fixed questions test it every Sunday."
+      "result": "Live on every page of this site, answering from 162 public notes. 204 fixed questions test it every Sunday."
     }
   },
   {

@@ -253,9 +253,9 @@ assert sorted(sum(GROUPS, ()) + (WIDE,)) == sorted(p['slug'] for p in LISTED), '
 LOGO = ('<svg class="logo" viewBox="0 0 100 100"><g transform="translate(50 50.5) scale(.93) translate(-50.5 -47)" fill="#17191c"><path d="M21 51C16 27 31 11 53 11c22 0 34 16 28 40-3-3-5-8-6-13-4-1-7-3-9-6-8 8-23 11-37 10-3 3-5 5-8 9z"/>'
         '<g stroke="#17191c" stroke-width="4.4" stroke-linecap="round" fill="#fdf6e8"><circle cx="37.500" cy="57" r="12"/><circle cx="63.500" cy="57" r="12"/><path d="M49.500 55.500c.6-.7 1.400-.7 2 0M25.500 55l-4-2M75.500 55l4-2" fill="none"/></g><path d="M34.500 79c4-7 11-8 16-5 5-3 12-2 16 5-5 3-12 2-16-1-4 3-11 4-16 1z"/></g></svg>')
 work = f'<section class="page-intro wrap">{dial(LOGO, "intro-dial")}<h1>My work.</h1><p>{len(LISTED)} projects. Some run today, others are concepts, and each page says which. Start with the lending work.</p></section>'
-work += '<section class="w-group wrap"><h2>Lending</h2><div class="mini-grid">' + ''.join(mini(x) for x in GROUPS[0]) + '</div></section>'
-work += '<section class="w-group wrap"><h2>Other products</h2><div class="mini-grid mini-grid-4">' + ''.join(mini(x) for x in GROUPS[1]) + mini(WIDE, 'Read the case study') + '</div></section>'
-work += '<section class="w-group wrap"><h2>Smaller and earlier work</h2><ul class="row-list">' + ''.join(row(x) for x in GROUPS[2]) + '</ul></section>'
+work += '<section class="w-group wrap"><h2>Lending, the job I know.</h2><div class="mini-grid">' + ''.join(mini(x) for x in GROUPS[0]) + '</div></section>'
+work += '<section class="w-group wrap"><h2>Everyday problems, my answers.</h2><div class="mini-grid mini-grid-4">' + ''.join(mini(x) for x in GROUPS[1]) + mini(WIDE, 'Read the case study') + '</div></section>'
+work += '<section class="w-group wrap"><h2>Built to learn, and for fun.</h2><ul class="row-list">' + ''.join(row(x) for x in GROUPS[2]) + '</ul></section>'
 
 (SITE / 'work.html').write_text(page('Product projects and case studies', 'Product projects, tools and analytics by Sameer Mittimani. Read the decisions, evidence and honest limitations behind each project.',work,'work',path='work.html'),encoding='utf-8')
 

@@ -19,7 +19,7 @@ h1, h2, h3 { font-family: var(--font); font-weight: 700; color: var(--s-ink); te
 h1, h2 { letter-spacing: -.045em; line-height: 1.06; }
 h3 { letter-spacing: -.03em; line-height: 1.22; }
 a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: var(--s-focus); outline-offset: 4px; border-radius: 8px; }
-.s-btn:focus-visible, .s-disc:focus-visible, .s-switch:focus-visible, .s-seg > :focus-visible { border-radius: 999px; }
+.s-btn:focus-visible, .s-disc:focus-visible, .s-switch :focus-visible, .s-seg > :focus-visible { border-radius: 999px; }
 [hidden] { display: none !important; }
 ::selection { background: var(--s-accent); color: #1f0a04; }
 .wrap { width: min(1240px, calc(100% - 96px)); margin-inline: auto; }

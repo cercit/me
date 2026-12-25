@@ -4,67 +4,47 @@
   const emailAddress = 'samsm@outlook.in';
   const themeStorageKey = 'sameer-portfolio-theme';
 
+  // Light and dark: the browser decides until somebody chooses, then the choice is remembered. Neon: only by hand and only
+  // for this visit (sessionStorage), its style file is fetched the moment it is chosen. assets/frame.js does the same on the small sites.
   function initTheme() {
     const root = document.documentElement;
-    const buttons = [...document.querySelectorAll('[data-theme-toggle]')];
+    const buttons = [...document.querySelectorAll('[data-pick]')];
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    let theme = root.dataset.theme === 'dark' ? 'dark' : 'light';
+    const known = (t) => t === 'light' || t === 'dark';
+    const saved = () => { try { return localStorage.getItem(themeStorageKey); } catch (_) { return null; } };
+    const deviceLight = window.matchMedia('(prefers-color-scheme: light)');
+    const isNeon = () => root.dataset.look === 'neon';
 
-    try {
-      const savedTheme = window.localStorage.getItem(themeStorageKey);
-      if (savedTheme === 'light' || savedTheme === 'dark') theme = savedTheme;
-    } catch (_) {
-      // The theme still works when browser storage is unavailable.
+    function show(theme) {
+      const neon = theme === 'neon';
+      root.dataset.theme = neon ? 'dark' : theme;
+      if (neon) root.dataset.look = 'neon'; else delete root.dataset.look;
+      if (themeColor) themeColor.content = neon ? '#070d12' : theme === 'dark' ? '#1b1c21' : '#e7e5e1';
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === theme)));
     }
-
-    function applyTheme(nextTheme, persist = false) {
-      theme = nextTheme;
-      root.dataset.theme = theme;
-      if (themeColor) themeColor.content = theme === 'dark' ? '#1b1c21' : '#e7e5e1';
-      const next = theme === 'light' ? 'dark' : 'light';
-      const label = `Switch to ${next} theme`;
-
-      buttons.forEach((button) => {
-        button.setAttribute('aria-label', label);
-        button.setAttribute('title', label);
-        button.dataset.nextTheme = next;
-        const textLabel = button.querySelector('[data-theme-label]');
-        if (textLabel) textLabel.textContent = label;
-      });
-
-      if (persist) {
-        try {
-          window.localStorage.setItem(themeStorageKey, theme);
-        } catch (_) {
-          // A blocked storage setting should not block the control.
-        }
+    function pick(theme) {
+      try {
+        if (theme === 'neon') sessionStorage.setItem('sameer-neon', '1');
+        else { sessionStorage.removeItem('sameer-neon'); localStorage.setItem(themeStorageKey, theme); }
+      } catch (_) { /* the switch works without storage too */ }
+      if (theme !== 'neon') {
+        if (!isNeon()) { root.classList.add('s-fade'); setTimeout(() => root.classList.remove('s-fade'), 700); }
+        show(theme); return;
       }
+      if (isNeon()) return;
+      const on = () => { root.classList.add('neon-on'); show('neon'); setTimeout(() => root.classList.remove('neon-on'), 700); };
+      let css = document.getElementById('neon-css');
+      if (css) { on(); return; }
+      css = document.createElement('link'); css.id = 'neon-css'; css.rel = 'stylesheet';
+      css.href = document.querySelector('link[href*="assets/soft.css"]').href.replace('soft.css', 'neon.css');
+      css.onload = on; document.head.append(css);
     }
-
-    buttons.forEach((button) => {
-      button.addEventListener('click', () => {
-        root.classList.add('s-fade');
-        window.setTimeout(() => root.classList.remove('s-fade'), 700);
-        applyTheme(theme === 'light' ? 'dark' : 'light', true);
-      });
-    });
+    buttons.forEach((b) => b.addEventListener('click', () => pick(b.dataset.pick)));
 
     // No saved choice: keep following the device setting live
-    const deviceLight = window.matchMedia('(prefers-color-scheme: light)');
-    deviceLight.addEventListener('change', (event) => {
-      let saved = null;
-      try { saved = window.localStorage.getItem(themeStorageKey); } catch (_) {}
-      if (saved !== 'light' && saved !== 'dark') applyTheme(event.matches ? 'light' : 'dark');
-    });
-
-    window.addEventListener('storage', (event) => {
-      if (event.key !== themeStorageKey) return;
-      if (event.newValue === 'light' || event.newValue === 'dark') {
-        applyTheme(event.newValue);
-      }
-    });
-
-    applyTheme(theme);
+    deviceLight.addEventListener('change', (event) => { if (!isNeon() && !known(saved())) show(event.matches ? 'light' : 'dark'); });
+    window.addEventListener('storage', (event) => { if (event.key === themeStorageKey && known(event.newValue) && !isNeon()) show(event.newValue); });
+    show(isNeon() ? 'neon' : known(saved()) ? saved() : root.dataset.theme === 'dark' ? 'dark' : 'light');
   }
 
   // The top bar slides away when you scroll down and comes back when you scroll up.

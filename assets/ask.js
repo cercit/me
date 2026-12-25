@@ -22,6 +22,8 @@
     '#cws-btn,#cws{--bg:#1b1c21;--face:#26272c;--lo:rgb(0 0 0 / .46);--hi:rgb(255 255 255 / .055);--rim:rgb(255 255 255 / .06);color-scheme:dark;--ink:#ecebe6;--ink2:#c6c5c2;--muted:#aeadaf;--accent:#ff5a36;--ain:#ff8568;--line:linear-gradient(rgb(0 0 0 / .5) 0 1px,rgb(255 255 255 / .07) 1px 2px)}' +
     '#cws-btn.cws-light,#cws.cws-light{--bg:#e7e5e1;--face:#eeece8;--lo:rgb(139 129 122 / .42);--hi:rgb(255 255 255 / .85);--rim:rgb(255 255 255 / 0);color-scheme:light;--ink:#29282a;--ink2:#494642;--muted:#57534e;--ain:#b3320f;--line:linear-gradient(rgb(139 129 122 / .34) 0 1px,rgb(255 255 255 / .9) 1px 2px)}' +
     '#cws-btn,#cws{--up1:3px 3px 7px var(--lo),-3px -3px 7px var(--hi);--up2:5px 5px 12px var(--lo),-5px -5px 12px var(--hi);--in1:inset 2.5px 2.5px 5px var(--lo),inset -2.5px -2.5px 5px var(--hi);--in2:inset 4px 4px 9px var(--lo),inset -4px -4px 9px var(--hi)}' +
+    // neon (assets/neon.css): thin teal lines instead of shadows, green for what you press
+    '#cws-btn.cws-neon,#cws.cws-neon{--bg:#070d12;--face:#0e2228;--lo:rgb(0 0 0 / .5);--hi:rgb(79 216 208 / .03);--rim:rgb(255 255 255 / 0);--ink:#f2fbf8;--ink2:#c5d6d3;--muted:#97b1af;--accent:#55f0a0;--ain:#55f0a0;--line:linear-gradient(transparent 0 1px,rgb(79 216 208 / .24) 1px 2px);--up1:inset 0 0 0 1px rgb(79 216 208 / .5);--up2:inset 0 0 0 1.5px rgb(79 216 208 / .6),0 0 14px rgb(79 216 208 / .16);--in1:inset 0 0 0 1px rgb(79 216 208 / .4);--in2:inset 0 0 0 1px rgb(79 216 208 / .4)}@media (min-width:521px){#cws.cws-neon:not(.cws-full){box-shadow:0 0 0 1.5px rgb(79 216 208 / .6),0 0 30px rgb(85 240 160 / .16),0 26px 70px rgb(0 0 0 / .5)}}#cws.cws-neon .cws-you{background:rgb(85 240 160 / .1);box-shadow:inset 0 0 0 1px rgb(85 240 160 / .5)}#cws.cws-neon .cws-send{color:#04140d;box-shadow:0 0 14px rgb(85 240 160 / .4)}' +
     '#cws-btn{position:fixed;right:clamp(8px,calc(50vw - 698px),22px);bottom:22px;z-index:90;display:flex;align-items:center;gap:11px;padding:7px 22px 7px 7px;border:0;border-radius:999px;background:var(--bg);color:var(--ink);font:600 16.5px/1.2 ' + FONT + ';box-shadow:var(--up2),0 10px 26px rgb(0 0 0 / .16),inset 0 0 0 1px var(--rim),inset 1px 1px 1px var(--rim);cursor:pointer;transition:box-shadow .22s ease,color .2s ease,transform .28s ease}' +
     '#cws-btn:hover{color:var(--ain)}#cws-btn:active{box-shadow:var(--in2)}#cws-btn img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:center;box-shadow:0 0 0 2.5px var(--bg),0 0 0 4.5px var(--accent)}#cws-btn .cws-btn-t{padding-left:4px}' +
     '#cws-btn:focus-visible,#cws button:focus-visible,#cws a:focus-visible{outline:3px solid var(--ain);outline-offset:3px}' +
@@ -195,9 +197,9 @@
     var t = document.documentElement.dataset.theme;
     return t ? t === 'light' : !getComputedStyle(document.body).backgroundImage.match(/gradient|url/);
   }
-  function theme() { var l = pageIsLight(); box.classList.toggle('cws-light', l); btn.classList.toggle('cws-light', l); }
+  function theme() { var l = pageIsLight(); var n = document.documentElement.dataset.look === 'neon'; [box, btn].forEach(function (x) { x.classList.toggle('cws-light', l && !n); x.classList.toggle('cws-neon', n); }); }
   theme(); window.addEventListener('load', theme);
-  new MutationObserver(function () { theme(); setTimeout(theme, 300); setTimeout(theme, 700); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] });
+  new MutationObserver(function () { theme(); setTimeout(theme, 300); setTimeout(theme, 700); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-look', 'class', 'style'] });
   // On a computer the cursor stands in the message box at once. On a phone that would bring up the keyboard, and half the
   // screen would be gone before anybody has read a word: there it comes when the box is tapped.
   if (TOUCH) box.tabIndex = -1;

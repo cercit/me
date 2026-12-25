@@ -29,8 +29,8 @@
     '@media (max-width:1000px){#cws-btn.cws-tuck:not(:focus-visible){transform:translateX(calc(50% + 8px))}#cws-btn.cws-away:not(:focus-visible){transform:translateY(calc(100% + 44px))}}' + // no free margin here: on the first screen of a page only half of it looks in from the edge, and it leaves while you read on
     '@media (min-width:521px){#cws-btn .cws-btn-t{max-width:180px;overflow:hidden;white-space:nowrap;transition:max-width .25s,padding .25s}#cws-btn.cws-small:not(:hover):not(:focus-visible){padding:7px;gap:0}#cws-btn.cws-small:not(:hover):not(:focus-visible) .cws-btn-t{max-width:0;padding:0}}' +
     '#cws{position:fixed;right:22px;bottom:22px;z-index:2147483000;width:420px;height:min(660px,calc(100vh - 44px));display:flex;flex-direction:column;border-radius:36px;overflow:hidden;background:var(--bg);color:var(--ink);box-shadow:0 26px 70px rgb(0 0 0 / .34),inset 1px 1px 1px var(--hi);border:0;font-size:18px;line-height:1.65;text-align:left;font-family:' + FONT + '}' +
-    '#cws[hidden]{display:none}' +
-    '#cws.cws-full{right:0;bottom:0;width:100%;height:100%;border-radius:0}' +
+    '#cws[hidden]{display:none}#cws:focus{outline:0}' +
+    '#cws.cws-full{right:0;bottom:0;width:100%;height:100%;border-radius:0;box-shadow:none}' +
     '#cws.cws-full .cws-log,#cws.cws-full .cws-form{width:min(820px,100%);margin-inline:auto}' +
     '#cws>.cws-card{border-radius:inherit}' +
     '.cws-top{position:absolute;inset:0 0 auto;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;padding:12px 12px 0;pointer-events:none}.cws-top>*{pointer-events:auto}' +   // floats over the messages, like in a message app: the text scrolls away under it
@@ -68,8 +68,11 @@
     '.cws-form textarea{flex:1;resize:none;max-height:120px;min-height:48px;padding:12px 54px 12px 20px;border:0;border-radius:24px;background:var(--bg);color:var(--ink);box-shadow:var(--in2);font-size:17px;line-height:1.4;font-family:inherit;outline:none;overflow:hidden}.cws-form textarea::placeholder{color:var(--muted);opacity:1}' +
     '.cws-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px}' +
     '.cws-send{position:absolute;right:5px;bottom:5px;width:38px;height:38px;border:0;border-radius:50%;background:var(--accent);color:#1f0a04;box-shadow:2px 2px 6px var(--lo),inset 1.5px 1.5px 2px rgb(255 255 255 / .38),inset -2px -2px 5px rgb(0 0 0 / .16);display:grid;place-items:center;cursor:pointer}.cws-send::before{content:"";position:absolute;inset:-5px}.cws-send:active{box-shadow:inset 3px 3px 7px rgb(0 0 0 / .32),inset -2px -2px 6px rgb(255 255 255 / .25)}.cws-send:disabled{background:none;color:var(--muted);box-shadow:none;cursor:default}' +
+    // little height (keyboard open, phone on its side): picture and name share one line with the cross, the messages get the room
+    '.cws-low .cws-top{padding-top:8px}.cws-low .cws-id{flex-direction:row;gap:10px;height:44px;padding:0 15px 0 7px;background:var(--face);box-shadow:var(--up1)}.cws-low .cws-id img{width:30px;height:30px}.cws-low .cws-pill{margin:0;padding:0;background:none;box-shadow:none}.cws-low .cws-top::before{inset:0 0 -16px;background:linear-gradient(var(--bg) 66%,transparent);-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}.cws-low .cws-log{padding-top:66px}.cws-low .cws-form{padding:6px 12px 8px}' +
     '@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}' +
-    '@media (max-width:520px){#cws{right:0;bottom:0;width:100%;height:100%;border-radius:0}#cws-btn{right:14px;bottom:14px;padding:6px;gap:0}#cws-btn img{width:44px;height:44px}#cws-btn .cws-btn-t{display:none}.cws-full-btn{visibility:hidden}}';
+    '@media (max-width:520px){#cws{right:0;bottom:0;width:100%;height:100%;border-radius:0;box-shadow:none}#cws-btn{right:14px;bottom:14px;padding:6px;gap:0}#cws-btn img{width:44px;height:44px}#cws-btn .cws-btn-t{display:none}.cws-full-btn{visibility:hidden}}' +
+    '@media (max-height:520px) and (pointer:coarse){#cws{right:0;bottom:0;width:100%;height:100%;border-radius:0;box-shadow:none}.cws-full-btn{visibility:hidden}}'; // a phone on its side
   var host = document.createElement('div'); host.id = 'cws-host';
   var root = host.attachShadow({ mode: 'open' });
   var st = document.createElement('style'); st.textContent = css; root.appendChild(st);
@@ -163,12 +166,18 @@
 
   // On a phone the keyboard covers the page instead of shrinking it, so a full-height chat box ends up half
   // hidden. Keep the box exactly on the part of the screen that is visible.
+  // iPhone (iOS 26): the page shines through the address bar and the bar above the keyboard, and nothing of a fixed box is
+  // drawn there. So as long as the chat fills the screen, the page itself is out of sight; only its background stays.
   var TOUCH = window.matchMedia('(pointer:coarse)').matches, vv = window.visualViewport;
+  var FILLS = window.matchMedia('(max-width:520px),(max-height:520px) and (pointer:coarse)'); // the same two sizes as in the css above
+  var hush = document.createElement('style'); hush.textContent = '@media screen{body *:not(#cws-host){visibility:hidden!important}}';
   function fit() {
-    var on = vv && TOUCH && !box.hidden && vv.scale < 1.05 && (window.innerWidth <= 520 || box.classList.contains('cws-full'));
+    var full = TOUCH && !box.hidden && (FILLS.matches || box.classList.contains('cws-full')), on = full && vv && vv.scale < 1.05;
     box.style.top = on ? vv.offsetTop + 'px' : ''; box.style.bottom = on ? 'auto' : ''; box.style.height = on ? vv.height + 'px' : '';
+    box.classList.toggle('cws-low', !!on && vv.height < 480);
+    if (!full) hush.remove(); else if (!hush.parentNode) document.head.appendChild(hush);
   }
-  if (vv) { vv.addEventListener('resize', function () { fit(); scroll(); }); vv.addEventListener('scroll', fit); }
+  if (vv) { vv.addEventListener('resize', function () { fit(); if (!box.hidden) grow(); scroll(); }); vv.addEventListener('scroll', fit); }
 
   function setFull(on) {
     box.classList.toggle('cws-full', on);
@@ -189,11 +198,15 @@
   function theme() { var l = pageIsLight(); box.classList.toggle('cws-light', l); btn.classList.toggle('cws-light', l); }
   theme(); window.addEventListener('load', theme);
   new MutationObserver(function () { theme(); setTimeout(theme, 300); setTimeout(theme, 700); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] });
-  function open() { theme(); box.hidden = false; fit(); btn.setAttribute('aria-expanded', 'true'); if (!lockIfDone()) input.focus(); }
+  // On a computer the cursor stands in the message box at once. On a phone that would bring up the keyboard, and half the
+  // screen would be gone before anybody has read a word: there it comes when the box is tapped.
+  if (TOUCH) box.tabIndex = -1;
+  function ready() { if (TOUCH) box.focus({ preventScroll: true }); else input.focus(); }
+  function open() { theme(); box.hidden = false; fit(); btn.setAttribute('aria-expanded', 'true'); if (!lockIfDone()) ready(); }
   function close() { card.hidden = true; box.hidden = true; setFull(false); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
   var card = box.querySelector('.cws-card');
   box.querySelector('.cws-id').addEventListener('click', function () { card.hidden = false; card.querySelector('.cws-back').focus(); });
-  card.querySelector('.cws-back').addEventListener('click', function () { card.hidden = true; input.focus(); });
+  card.querySelector('.cws-back').addEventListener('click', function () { card.hidden = true; ready(); });
   btn.addEventListener('click', open);
   box.querySelector('.cws-x').addEventListener('click', close);
   fullBtn.addEventListener('click', function () { setFull(!box.classList.contains('cws-full')); scroll(); });
@@ -212,7 +225,8 @@
       m.appendChild(p);
     });
     log.appendChild(m); scroll();
-    if (role === 'me' && m.offsetHeight > log.clientHeight - 108) log.scrollTop = m.offsetTop - 100; // a long answer starts at its first line, just under the name
+    var top = parseFloat(getComputedStyle(log).paddingTop); // room for the name above the messages
+    if (role === 'me' && m.offsetHeight > log.clientHeight - top - 6) log.scrollTop = m.offsetTop - top + 2; // a long answer starts at its first line, just under the name
     transcript.push({ who: role === 'you' ? 'Query' : 'Response', t: new Date(), text: String(text).trim() });
     tools.querySelector('.cws-dl').disabled = false;
     return m;
@@ -289,7 +303,8 @@
     el.innerHTML = state === 'fail' ? '<b aria-hidden="true">!</b>' : TICK2;
     el.setAttribute('aria-label', state === 'read' ? 'Read' : state === 'fail' ? 'Not delivered' : 'Sent');
   }
-  function grow() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; }
+  // The message box grows with the text up to four lines, less where the keyboard leaves hardly any height.
+  function grow() { var most = box.clientHeight < 180 ? 48 : box.clientHeight < 240 ? 96 : 120; input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, most) + 'px'; }
 
   // What the typing bubble says while the answer is on its way (often 20 to 50 seconds on the free models),
   // in milliseconds from Send. Short lines only, so each fits on one line even on a phone.

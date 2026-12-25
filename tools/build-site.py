@@ -135,7 +135,7 @@ def page(title, desc, body, active='', prefix='', base='', path=None, share=None
 <meta name="author" content="Sameer Shreenivas Mittimani">
 <meta name="theme-color" content="#1b1c21"><meta property="og:title" content="{e(full_title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website">
 {canon}<meta property="og:image" content="{ORIGIN}{share[0] if share else 'assets/images/sameer.jpg?v=2'}"><meta property="og:image:width" content="900"><meta property="og:image:height" content="900"><meta property="og:image:alt" content="{e(share[1]) if share else 'Sameer Shreenivas Mittimani'}"><meta name="twitter:card" content="summary_large_image">{schema}
-<script>document.documentElement.classList.add('enhanced');try{{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}}catch(e){{}}</script><link rel="icon" type="image/svg+xml" href="{prefix}assets/favicon.svg?v={V}"><link rel="stylesheet" href="{prefix}assets/fonts.css"><link rel="stylesheet" href="{prefix}assets/soft.css?v={V}"><link rel="stylesheet" href="{prefix}assets/style.css?v={V}"><script defer src="{prefix}assets/soft.js?v={V}"></script><script defer src="{prefix}assets/app.js?v={V}" onerror="document.documentElement.classList.remove('enhanced')"></script><script defer src="{prefix}assets/ask.js?v={V}"></script><script defer src="{prefix}assets/count.js?v={V}"></script></head>
+<script>document.documentElement.classList.add('enhanced');try{{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}}catch(e){{}}</script><link rel="icon" type="image/svg+xml" href="{prefix}assets/favicon.svg?v={V}"><link rel="stylesheet" href="{prefix}assets/fonts.css"><link rel="stylesheet" href="{prefix}assets/soft.css?v={V}"><link rel="stylesheet" href="{prefix}assets/style.css?v={V}-1"><script defer src="{prefix}assets/soft.js?v={V}"></script><script defer src="{prefix}assets/app.js?v={V}" onerror="document.documentElement.classList.remove('enhanced')"></script><script defer src="{prefix}assets/ask.js?v={V}"></script><script defer src="{prefix}assets/count.js?v={V}"></script></head>
 <body>{GTM_BODY}{LOADER if active == 'home' else ''}<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="bar wrap{'' if active == 'home' else ' deep'}">{trail(active, prefix, path, title)}<nav class="desktop-nav" aria-label="Main navigation"><span class="s-seg" data-seg="hover"{' data-spy' if active == 'home' else ''}>{navlinks()}</span><a class="s-btn resume-link" href="{prefix}resume.html"{' aria-current="page"' if active == 'resume' else ''}>Resume</a></nav><div class="header-tools">{SWITCH}<button id="menuToggle" class="s-btn menu-toggle" aria-controls="menuDialog" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button></div></div></header>
 <dialog id="menuDialog" aria-label="Navigation"><div class="dialog-top"><span class="eyebrow">Navigation</span><button id="menuClose" class="s-disc" aria-label="Close menu">×</button></div><nav aria-label="Mobile navigation">{navlinks()}<a href="{prefix}resume.html"{' aria-current="page"' if active == 'resume' else ''}>Resume</a></nav><p>Chennai, India</p></dialog>
@@ -175,7 +175,7 @@ def card(p, number='', feature=False):
     return f'''<article class="project-card{' feature-card' if feature else ''}" data-project-card data-category="{p['category']}" data-search="{e(p['title']+' '+p['category']+' '+p['kicker']+' '+p['summary']+' '+p['status'])}"><a class="visual-link" tabindex="-1" aria-hidden="true" href="{href}">{visual(p)}</a><div class="card-copy"><div class="project-meta"><span>{number or p['category']}</span><span class="status{' status-wip' if p['status'] == 'In progress' else ''}">{p['status']}</span></div><h3><a href="{href}">{e(p['title'])}</a></h3><p class="card-kicker">{e(p['kicker'])}</p><p>{e(p['summary'])}</p><a class="text-link" href="{href}">Read the case study</a>{(' <a class="text-link card-code" href="'+e(p['repo'])+'">Code on GitHub</a>') if p.get('repo') else ''}</div></article>'''
 
 # ---- Visitor-first redesign (Dec 2026): three facts, three lending projects, then everything else. Plan: Vault/Website/Redesign-Plan-2026-12-23.md ----
-TILE = {'bulk-diesel': 'bulkdiesel', 'cercit': 'cercit', 'finstack': 'dealerfinance', 'ownly-together': 'ownly', 'my-money': 'mymoney', 'samsmind': 'asksameer', 'upi-recovery': 'upi', 'hiremate': 'hiremate', 'gtavi': 'gtavi', 'iitr': 'course', 'pagefit': 'pagefit', 'wpl': 'wpl', 'coins': 'coins'}
+TILE = {'bulk-diesel': 'bulkdiesel', 'cercit': 'cercit', 'finstack': 'dealerfinance', 'ownly-together': 'ownly', 'my-money': 'mymoney', 'samsmind': 'asksameer', 'upi-recovery': 'upi', 'hiremate': 'hiremate', 'gtavi': 'gtavi', 'iitr': 'course', 'pagefit': 'pagefit', 'wpl': 'wpl', 'coins': 'coins', 'site-as-a-product': 'siteproduct'}
 LISTED = [p for p in PROJECTS if not p.get('unlisted')]
 assert all(p['slug'] in TILE for p in LISTED), 'every listed project needs a tile'
 def href_of(p): return p.get('external') or f"projects/{p['slug']}.html"
@@ -204,9 +204,9 @@ def lead(i, slug, title, status, problem, call, result, links):
     p = P[slug]
     a = ''.join(f'<a class="s-btn" href="{u}">{e(t)}<span class="sr-only">: {e(title)}</span></a>' for t, u in links)
     return f'<article class="lead s-card s-card-xl"><a class="lead-art s-window" href="{links[0][1]}" tabindex="-1" aria-hidden="true">{art(p)}</a><div class="lead-copy"><p class="lead-status">{e(status)}{dots(i, len(LEADS))}</p><h3><a href="{links[0][1]}">{e(title)}</a></h3><dl><div><dt>Problem</dt><dd>{e(problem)}</dd></div><div><dt>My call</dt><dd>{e(call)}</dd></div><div><dt>Result</dt><dd>{e(result)}</dd></div></dl><div class="lead-links">{a}</div></div></article>'
-def mini(slug):
+def mini(slug, go=''):   # go: the words on the button, then the tile is as wide as the whole row
     p = P[slug]
-    return f'<article class="mini"><a class="s-card" href="{href_of(p)}"><div class="mini-art s-window">{art(p)}</div><div class="mini-copy"><h3>{e(name_of(p))}</h3><p>{e(text_of(p))}</p><p class="mini-status">{e((p.get("home_tile") or {}).get("status") or p["status"])}</p></div></a></article>'
+    return f'<article class="mini{" mini-wide" if go else ""}"><a class="s-card" href="{href_of(p)}"><div class="mini-art s-window">{art(p)}</div><div class="mini-copy"><h3>{e(name_of(p))}</h3><p>{e(text_of(p))}</p><p class="mini-status">{e((p.get("home_tile") or {}).get("status") or p["status"])}</p></div>' + (f'<span class="mini-go s-btn">{e(go)}</span>' if go else '') + '</a></article>'
 def row(slug):
     p = P[slug]
     return f'<li><a class="s-card" href="{href_of(p)}"><span class="row-art s-window">{art(p)}</span><span class="row-copy"><strong>{e(p["title"])}</strong><span>{e(p["kicker"])}</span></span><span class="row-status">{e(p["status"])}</span></a></li>'
@@ -247,10 +247,11 @@ home += f'<section class="h-free wrap" id="ai-utilities"><div class="h-head"><h2
 (SITE / 'index.html').write_text(page('Sameer Mittimani | Vehicle finance to product management',"Sameer Shreenivas Mittimani launched a lending product at Sundaram Finance and now designs and builds new ones with AI. Case studies, working demos and resume.",home,'home',path=''),encoding='utf-8')
 
 GROUPS = (('bulk-diesel', 'cercit', 'finstack'), ('ownly-together', 'my-money', 'samsmind', 'upi-recovery'), ('hiremate', 'gtavi', 'iitr', 'pagefit', 'wpl', 'coins'))
-assert sorted(sum(GROUPS, ())) == sorted(p['slug'] for p in LISTED), 'All work must list every project once'
+WIDE = 'site-as-a-product'   # one wide tile below the row of four
+assert sorted(sum(GROUPS, ()) + (WIDE,)) == sorted(p['slug'] for p in LISTED), 'All work must list every project once'
 work = f'<section class="page-intro wrap">{dial("<b>S</b>", "intro-dial")}<h1>My work.</h1><p>{len(LISTED)} projects. Some run today, others are concepts, and each page says which. Start with the lending work.</p></section>'
 work += '<section class="w-group wrap"><h2>Lending</h2><div class="mini-grid">' + ''.join(mini(x) for x in GROUPS[0]) + '</div></section>'
-work += '<section class="w-group wrap"><h2>Other products</h2><div class="mini-grid mini-grid-4">' + ''.join(mini(x) for x in GROUPS[1]) + '</div></section>'
+work += '<section class="w-group wrap"><h2>Other products</h2><div class="mini-grid mini-grid-4">' + ''.join(mini(x) for x in GROUPS[1]) + mini(WIDE, 'Read the case study') + '</div></section>'
 work += '<section class="w-group wrap"><h2>Smaller and earlier work</h2><ul class="row-list">' + ''.join(row(x) for x in GROUPS[2]) + '</ul></section>'
 
 (SITE / 'work.html').write_text(page('Product projects and case studies', 'Product projects, tools and analytics by Sameer Mittimani. Read the decisions, evidence and honest limitations behind each project.',work,'work',path='work.html'),encoding='utf-8')
@@ -320,7 +321,7 @@ rb += f'<h2>Certifications</h2><p>{e(R["certifications"])}</p><h2>Languages</h2>
 
 (SITE / '404.html').write_text(page('Page not found','Find your way back to the portfolio of Sameer Mittimani.',error,base='https://samsm.vercel.app/'),encoding='utf-8')
 (SITE / 'assets' / 'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#1b1c21"/><text x="8" y="44" font-family="Arial,sans-serif" font-weight="700" font-size="34" fill="#ecebe6">sm</text><circle cx="56" cy="43" r="3.500" fill="#ff5a36"/></svg>',encoding='utf-8')
-print(f'Built {len(PROJECTS)+4} pages in {SITE}')
+print(f'Built {len(LOCAL)+7} pages in {SITE}')
 
 # sitemap and robots: every page built with a path above
 (SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{ORIGIN}{u}</loc></url>\n' for u in PAGES + SUBSITE_URLS) + '</urlset>\n', encoding='utf-8')

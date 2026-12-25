@@ -565,6 +565,27 @@
     }
   },
   {
+    "slug": "site-as-a-product",
+    "title": "Site as a product",
+    "category": "product",
+    "status": "Live case study",
+    "kicker": "How I planned, built and tested this website",
+    "summary": "How I planned, built and tested this website like a product: user stories, PRD, sprints and numbers.",
+    "role": "",
+    "external": "https://samsm.vercel.app/product/",
+    "links": [
+      {
+        "label": "Code on GitHub",
+        "url": "https://github.com/cercit/me"
+      }
+    ],
+    "facts": [],
+    "intro": "",
+    "sections": [],
+    "featured": false,
+    "repo": "https://github.com/cercit/me"
+  },
+  {
     "slug": "gtavi",
     "title": "9 Rockstar products",
     "category": "product",

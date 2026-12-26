@@ -19,7 +19,7 @@ LOADER_PIC = base64.b64encode((TOOLS / 'loader.webp').read_bytes()).decode()   #
 LOADER = '<div class="loader" id="loader" aria-hidden="true"><div class="s-dial"><div class="s-dial-disc"><img src="data:image/webp;base64,' + LOADER_PIC + '" alt="" width="212" height="212"></div><svg class="s-dial-arc" viewBox="0 0 160 160" focusable="false"><circle cx="80" cy="80" r="69" pathLength="100"/></svg></div></div><script>try{if(sessionStorage.getItem(\'sIntro\'))document.getElementById(\'loader\').remove();else sessionStorage.setItem(\'sIntro\',\'1\')}catch(e){}</script>'
 
 ORIGIN = 'https://samsm.vercel.app/'
-V = 55
+V = 56
 # ---- pieces of the soft design (assets/soft.css) ----
 ARC = '<svg class="s-dial-arc" viewBox="0 0 160 160" aria-hidden="true" focusable="false"><circle cx="80" cy="80" r="69" pathLength="100"/></svg>'
 GO = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>'

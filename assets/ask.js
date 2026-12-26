@@ -100,8 +100,8 @@
 
   var btn = document.createElement('button');
   btn.id = 'cws-btn'; btn.type = 'button';
-  btn.setAttribute('aria-controls', 'cws'); btn.setAttribute('aria-label', 'Ask Sameer\u2019s AI'); btn.setAttribute('aria-expanded', 'false');
-  btn.innerHTML = '<img src="' + PHOTO + '" alt="" width="38" height="38"><span class="cws-btn-t">Ask Sameer\u2019s AI</span>';
+  btn.setAttribute('aria-controls', 'cws'); btn.setAttribute('aria-label', 'Chat with Sameer'); btn.setAttribute('aria-expanded', 'false');
+  btn.innerHTML = '<img src="' + PHOTO + '" alt="" width="38" height="38"><span class="cws-btn-t">Chat with Sameer</span>';
   // It must not cover the page. PC: the pill with words greets you on the home page only, and becomes the round picture once you scroll;
   // everywhere else it is round from the start and stands in the free margin. Mouse over it, or Tab, and the words slide out.
   // Phone and tablet: on the first screen of every page but the home page only half of it looks in from the right edge (cws-tuck), so it covers no words;
@@ -123,7 +123,7 @@
   window.addEventListener('scroll', function () { if (!waiting) { waiting = true; requestAnimationFrame(place); } }, { passive: true });
 
   var box = document.createElement('section');
-  box.id = 'cws'; box.hidden = true; box.setAttribute('aria-label', 'Chat with Sameer\u2019s AI');
+  box.id = 'cws'; box.hidden = true; box.setAttribute('aria-label', 'Chat with Sameer');
   box.innerHTML =
     '<div class="cws-top"><button class="cws-ic cws-x" type="button" aria-label="Close chat">' + ICON_X + '</button>' +
     '<button class="cws-id" type="button" aria-label="Contact details for Sameer"><img src="' + PHOTO + '" alt="" width="52" height="52"><span class="cws-pill">Sameer <i>&rsaquo;</i></span></button>' +
@@ -239,7 +239,7 @@
   }
   // Built in the browser from this tab's messages; nothing is fetched from the server.
   function download() {
-    var now = new Date(), out = ['Chat with Sameer\u2019s AI (samsm.vercel.app)', 'Downloaded <' + stamp(now) + '>', ''];
+    var now = new Date(), out = ['Chat with Sameer (samsm.vercel.app)', 'Downloaded <' + stamp(now) + '>', ''];
     transcript.forEach(function (m) { out.push(m.who + ' <' + stamp(m.t) + '> ' + m.text.replace(/\s*\n\s*/g, ' '), ''); });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([out.join('\r\n')], { type: 'text/plain;charset=utf-8' }));

@@ -4,7 +4,7 @@
 
 /* "Chat with Sameer" on every sub-site too: load the same widget the main pages use, once the page is ready.
    Main pages load ask.js themselves (and not this file); the check below stops a second copy anyway. */
-(function(d){function go(){if(d.getElementById('cws-host')||d.querySelector('script[src*="/assets/ask.js"]'))return;var s=d.createElement('script');s.defer=true;s.src='https://samsm.vercel.app/assets/ask.js?v=56';d.body.appendChild(s);}if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',go);else go();})(document);
+(function(d){function go(){if(d.getElementById('cws-host')||d.querySelector('script[src*="/assets/ask.js"]'))return;var s=d.createElement('script');s.defer=true;s.src='https://samsm.vercel.app/assets/ask.js?v=57';d.body.appendChild(s);}if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',go);else go();})(document);
 
 /* The site's own counter (count.js): what happens, not who does it. */
-(function(d){var s=d.createElement('script');s.async=true;s.src='https://samsm.vercel.app/assets/count.js?v=56';d.head.appendChild(s);})(document);
+(function(d){var s=d.createElement('script');s.async=true;s.src='https://samsm.vercel.app/assets/count.js?v=57';d.head.appendChild(s);})(document);

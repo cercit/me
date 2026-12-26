@@ -1,5 +1,5 @@
 /* One top bar and one contact band for every site under samsm.vercel.app/<site>/.
-   Each page has one line, first thing in <body>:  <script src="https://samsm.vercel.app/assets/frame.js?v=56" data-site="iitr"></script>
+   Each page has one line, first thing in <body>:  <script src="https://samsm.vercel.app/assets/frame.js?v=57" data-site="iitr"></script>
    Menus, names and theme rules live in SITES below.
    The look is the soft kit (assets/soft.css): the same colours and shadows, repeated here because a shadow root cannot use the page's classes.
    Options: fixed 'dark'/'light' = the site has one theme; slim = one thin line instead of the bar (an app with

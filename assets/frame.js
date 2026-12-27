@@ -105,6 +105,7 @@
     '<button class="mt" type="button" aria-haspopup="dialog" aria-expanded="false">Menu <i aria-hidden="true">☰</i></button></header><dialog aria-label="Navigation"><div class="dt"><span>' + esc(site.name) + '</span><button class="disc" id="x" type="button" aria-label="Close menu">×</button></div><nav aria-label="Mobile navigation">' + links + '</nav></dialog></div>');
   if (site.slim) bar.className = 'slim';
   me.parentNode.insertBefore(bar, me);
+  bar.dataset.shared = '2026-12-28'; // day of the last shared change, so a check can see on any site which copy a browser has
   var $ = function (q) { return bar.shadowRoot.querySelector(q); }, foot;
 
   function theme() { return site.fixed || (root.dataset.theme === 'light' ? 'light' : 'dark'); }

@@ -263,11 +263,11 @@
       ]
     },
     {
-      "source": "/assets/gtm.js",
+      "source": "/assets/(frame.js|gtm.js|ask.js|count.js|soft.js|soft.css|neon.css)",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=3600, stale-while-revalidate=86400"
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     }

@@ -9,20 +9,27 @@
   function initTheme() {
     const root = document.documentElement;
     const buttons = [...document.querySelectorAll('[data-pick]')];
+    const sky = document.querySelector('[data-sky]');
+    const bolt = document.querySelector('.s-bolt');
     const themeColor = document.querySelector('meta[name="theme-color"]');
     const known = (t) => t === 'light' || t === 'dark';
     const saved = () => { try { return localStorage.getItem(themeStorageKey); } catch (_) { return null; } };
     const deviceLight = window.matchMedia('(prefers-color-scheme: light)');
     const isNeon = () => root.dataset.look === 'neon';
+    const home = () => known(saved()) ? saved() : deviceLight.matches ? 'light' : 'dark'; // where neon goes back to
 
     function show(theme) {
       const neon = theme === 'neon';
       root.dataset.theme = neon ? 'dark' : theme;
       if (neon) root.dataset.look = 'neon'; else delete root.dataset.look;
       if (themeColor) themeColor.content = neon ? '#070d12' : theme === 'dark' ? '#1b1c21' : '#e7e5e1';
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === theme)));
+      if (!sky) return;
+      sky.dataset.pick = neon ? home() : theme === 'dark' ? 'light' : 'dark'; sky.title = sky.dataset.pick === 'dark' ? 'Dark' : 'Light';
+      sky.setAttribute('aria-label', `${neon ? 'Leave neon, back to' : 'Change to'} ${sky.dataset.pick} theme`);
+      bolt.setAttribute('aria-pressed', String(neon));
     }
     function pick(theme) {
+      if (theme === 'neon' && isNeon()) theme = home(); // the bolt again: neon off
       try {
         if (theme === 'neon') sessionStorage.setItem('sameer-neon', '1');
         else { sessionStorage.removeItem('sameer-neon'); localStorage.setItem(themeStorageKey, theme); }
@@ -31,7 +38,6 @@
         if (!isNeon()) { root.classList.add('s-fade'); setTimeout(() => root.classList.remove('s-fade'), 700); }
         show(theme); return;
       }
-      if (isNeon()) return;
       const on = () => { root.classList.add('neon-on'); show('neon'); setTimeout(() => root.classList.remove('neon-on'), 700); };
       let css = document.getElementById('neon-css');
       if (css) { on(); return; }

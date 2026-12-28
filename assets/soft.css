@@ -164,22 +164,21 @@ a.s-chip:active, button.s-chip:active { box-shadow: var(--s-in-1); }
 /* only for waiting signs (Resume Tailor) */
 @keyframes s-turn { from { transform: rotate(-90deg); } to { transform: rotate(270deg); } }
 
-/* The theme switch, a little sky: day, night with moon and stars, or a neon city. A tap on the sky changes light and dark, the bolt is neon (always green, yellow ring when on). Same rules in frame.js */
-.s-switch { position: relative; display: inline-flex; flex: none; width: var(--w); height: var(--h); border-radius: 999px; box-shadow: 0 0 0 3px var(--s-bg), 3px 3px 9px 2px var(--s-lo), -3px -3px 9px 2px var(--s-hi); --w: 96px; --h: 40px; --d: 28px; --sun: 0px; --moon: 40px; --star: 0; --cloud: 0px; --hill: #e98f5f; --city: 40px; --night: 0; --neo: 0; }
-[data-theme=dark] .s-switch { --sun: 40px; --moon: 0px; --star: 1; --cloud: 84px; --hill: #11131f; --night: 1; }
-[data-look=neon] .s-switch { --moon: 40px; --star: 0; --hill: #061016; --city: 0px; --neo: 1; box-shadow: 0 0 0 1.5px rgb(79 216 208 / .55), 0 0 14px rgb(79 216 208 / .16); }
-.s-switch .sky { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: linear-gradient(#8fc7e8, #fbe3c6); }
+/* The theme switch, a little sky: day, night with moon and stars, or a neon city. A tap on the sky changes light and dark. The bolt beside it is neon: a plain sign outside the pill, no circle, so nobody takes it for the knob of a switch; green, yellow when on. Same rules in frame.js */
+.s-switch { position: relative; display: inline-flex; flex: none; width: var(--w); height: var(--h); --rim: 0 0 0 3px var(--s-bg), 3px 3px 9px 2px var(--s-lo), -3px -3px 9px 2px var(--s-hi); --bolt: #0b8a50; --w: 96px; --h: 40px; --d: 28px; --sun: 0px; --moon: 40px; --star: 0; --cloud: 0px; --hill: #e98f5f; --city: 40px; --night: 0; --neo: 0; }
+[data-theme=dark] .s-switch { --sun: 40px; --moon: 0px; --star: 1; --cloud: 84px; --hill: #11131f; --night: 1; --bolt: #55f0a0; }
+[data-look=neon] .s-switch { --moon: 40px; --star: 0; --hill: #061016; --city: 0px; --neo: 1; --bolt: #e4ff1a; --rim: 0 0 0 1.5px rgb(79 216 208 / .55), 0 0 14px rgb(79 216 208 / .16); }
+.s-switch .sky { position: absolute; inset: 0 var(--h) 0 0; overflow: hidden; border-radius: 999px; box-shadow: var(--rim); background: linear-gradient(#8fc7e8, #fbe3c6); }
 .s-switch .sky::before, .s-switch .sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#1b2147, #4a3560); opacity: var(--night); transition: opacity .6s ease; }
 .s-switch .sky::after { z-index: 0; background: #061016; opacity: var(--neo); }
 .s-switch .sky svg { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; }
 .k-sun, .k-moon, .k-cloud, .k-city { transition: transform .7s var(--s-ease); }
 .k-sun { transform: translateY(var(--sun)); } .k-moon { transform: translateY(var(--moon)); } .k-cloud { transform: translateX(var(--cloud)); } .k-city { transform: translateY(var(--city)); }
 .k-star { opacity: var(--star); transition: opacity .6s ease; } .k-hill { fill: var(--hill); transition: fill .6s ease; }
-.s-switch button { position: relative; z-index: 2; display: grid; place-items: center; width: var(--h); height: var(--h); padding: 0; border: 0; border-radius: 999px; background: none; color: #04140d; cursor: pointer; }
+.s-switch button { position: relative; z-index: 2; display: grid; place-items: center; width: var(--h); height: var(--h); padding: 0; border: 0; border-radius: 999px; background: none; color: var(--bolt); cursor: pointer; }
 .s-switch .k-tap { width: calc(var(--w) - var(--h)); } .s-switch button::before { content: ""; position: absolute; inset: -4px 0; }
-.s-bolt i { display: grid; place-items: center; width: var(--d); height: var(--d); border-radius: 50%; background: #55f0a0; box-shadow: 0 1px 4px rgb(0 0 0 / .35); transition: transform .3s var(--s-ease), box-shadow .3s ease; }
-.s-bolt:hover i { transform: scale(1.08); } .s-bolt svg { width: 58%; height: 58%; }
-.s-bolt[aria-pressed=true] i { box-shadow: 0 0 0 2px #061016, 0 0 0 3.5px #e4ff1a, 0 0 14px 2px rgb(85 240 160 / .6); }
+.s-bolt i { display: grid; place-items: center; width: var(--d); height: var(--d); transition: transform .3s var(--s-ease); }
+.s-bolt:hover i { transform: scale(1.12); } .s-bolt svg { width: 84%; height: 84%; }
 @media (max-width: 1000px) { .s-switch { --w: 112px; --h: 46px; --d: 32px; } }
 @media (max-width: 380px) { .s-switch { --w: 104px; --h: 44px; --d: 30px; } }
 @media (max-width: 350px) { .s-switch { --w: 92px; --h: 42px; --d: 28px; } }
@@ -197,7 +196,7 @@ a.s-chip:active, button.s-chip:active { box-shadow: var(--s-in-1); }
 @media (max-width: 1000px) { .s-trail .s-btn { min-height: 44px; padding: 0 18px; } }
 
 .s-btn:focus-visible, .s-disc:focus-visible, .s-seg > :focus-visible, .s-switch :focus-visible, a.s-card:focus-visible, .s-field:focus-visible, .s-field:has(:focus-visible) { outline: var(--s-focus); outline-offset: 3px; }
-@media (prefers-contrast: more) { .s-card, .s-btn, .s-disc, .s-field, .s-seg, .s-switch, a.s-chip, button.s-chip { border: 1px solid var(--s-ink-2); } }
-@media (forced-colors: active) { .s-card, .s-btn, .s-disc, .s-field, .s-seg, .s-switch, a.s-chip, button.s-chip { border: 1px solid ButtonText; } }
+@media (prefers-contrast: more) { .s-card, .s-btn, .s-disc, .s-field, .s-seg, .s-switch .sky, a.s-chip, button.s-chip { border: 1px solid var(--s-ink-2); } }
+@media (forced-colors: active) { .s-card, .s-btn, .s-disc, .s-field, .s-seg, .s-switch .sky, a.s-chip, button.s-chip { border: 1px solid ButtonText; } }
 @media (prefers-reduced-motion: reduce) { .s-btn, .s-disc, .s-pill, .s-seg > *, .s-dots i, .s-switch *, .s-switch .sky::before, .s-switch .sky::after { transition: none; } }
 @media print { :root, [data-theme] { --s-bg: #fff; --s-up-1: none; --s-up-2: none; --s-up-3: none; --s-up-4: none; --s-in-1: none; --s-in-2: none; --s-in-3: none; --s-ink: #000; --s-ink-2: #222; --s-label: #444; } }

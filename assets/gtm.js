@@ -8,3 +8,6 @@
 
 /* The site's own counter (count.js): what happens, not who does it. */
 (function(d){var s=d.createElement('script');s.async=true;s.src='https://samsm.vercel.app/assets/count.js';d.head.appendChild(s);})(document);
+
+/* Credit on copy (credit.js): copied text carries the author and the link. Nothing shows on the page. */
+(function(d){var s=d.createElement('script');s.async=true;s.src='https://samsm.vercel.app/assets/credit.js';d.head.appendChild(s);})(document);
